@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "Mi Mapa",
+  "short_name": "Mi Mapa",
+  "description": "Tu plan de vida: prioridades, tareas con pasos, horario, tablas y logros.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#191919",
+  "theme_color": "#191919",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "shortcuts": [
+    {
+      "name": "Hoy",
+      "url": "./#hoy"
+    },
+    {
+      "name": "Prioridades",
+      "url": "./#prioridades"
+    },
+    {
+      "name": "Mis tablas",
+      "url": "./#tablas"
+    }
+  ]
+}
