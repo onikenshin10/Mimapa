@@ -1,5 +1,5 @@
 // Mi Mapa: funciona sin internet. Siempre intenta la versión nueva y, si no hay internet, usa la guardada.
-const CACHE = "mimapa-v8";
+const CACHE = "mimapa-v9";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "letra.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
