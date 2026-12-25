@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="Mi Mapa: tus notas en una sola lista.">
+<title>Mi Mapa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F5F7FA">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<script>
+// El modo se pone antes de dibujar, para que la pantalla no parpadee.
+(function () {
+  var t = null; try { t = JSON.parse(localStorage.getItem("mimapa_tema") || "null"); } catch (e) {}
+  var m = t && t.modo;
+  if (m !== "dia" && m !== "noche") m = matchMedia("(prefers-color-scheme: dark)").matches ? "noche" : "dia";
+  document.documentElement.dataset.modo = m;
+})();
+</script>
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(letra.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#F5F7FA;--sheet:#FFFFFF;--field:#E9EDF2;--ink:#16202C;--mut:#53606F;--line:#D9DFE7;--ac:#1D5FC4;--onac:#FFFFFF;--box:#5C6B7D;--star:#B26A00;--bad:#B3261E;--bar:#1C2733;--onbar:#FFFFFF;--baract:#A9CBFF}
+:root[data-modo=noche]{color-scheme:dark;--bg:#12161B;--sheet:#1B2128;--field:#262E37;--ink:#E9EDF2;--mut:#A5B0BD;--line:#2F3843;--ac:#8DB8FF;--onac:#0D1B30;--box:#8B98A8;--star:#F2B544;--bad:#FF9C94;--bar:#E9EDF2;--onbar:#16202C;--baract:#164A99}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 "Hanken Grotesk",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;border-radius:10px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible,.texto:focus-visible{outline:3px solid var(--ac);outline-offset:1px}
+textarea,input{outline:0}
+textarea{display:block;resize:none;overflow:hidden}
+::placeholder{color:var(--mut);opacity:1}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icono{width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center}
+.azul{min-height:44px;padding:0 18px;background:var(--ac);color:var(--onac);font-weight:700}
+.enlace{min-height:44px;font-weight:600;color:var(--ac)}
+
+header{position:sticky;top:0;z-index:2;background:var(--bg);padding:max(12px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:2px}
+header h1{flex:1;font-size:24px;letter-spacing:-.01em}
+.busca{display:none;flex:1;min-width:0;height:44px;align-items:center;gap:8px;padding-left:12px;border-radius:10px;background:var(--field);color:var(--mut)}
+.busca:focus-within,.nueva:focus-within{outline:3px solid var(--ac);outline-offset:1px}
+.busca input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--ink)}
+.buscando header h1,.buscando header>.icono{display:none}
+.buscando .busca{display:flex;margin-right:8px}
+.palabra{display:none}
+main{max-width:760px;margin:0 auto;padding:6px max(20px,env(safe-area-inset-right)) 110px max(20px,env(safe-area-inset-left))}
+.nueva{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px;padding:6px 6px 6px 16px;border:2px solid var(--ac);border-radius:14px;background:var(--sheet)}
+.ed{position:relative;outline:0;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.ed.vacia::before{content:attr(data-pista);position:absolute;color:var(--mut);pointer-events:none}
+.nueva .ed{flex:1;min-width:0;min-height:44px;max-height:40vh;overflow-y:auto;padding:9px 0;font-size:18px}
+.ed ul,.ed ol,.texto ul,.texto ol{margin:0;padding-left:26px}
+.ed ul,.texto ul{list-style:disc}.ed ol,.texto ol{list-style:decimal}
+mark,.ed [style*="rgb(255, 226, 122)"]{background:rgb(255,226,122);color:#16202C}
+.barra{display:flex;flex:1 0 100%;margin:2px 0 0 -10px}
+.barra button{flex:0 1 44px;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:19px;line-height:1}
+.barra button[aria-pressed=true]{background:var(--field);color:var(--ink);box-shadow:inset 0 -3px var(--ac)}
+.fotos{display:flex;flex-wrap:wrap;gap:8px;flex:1 0 100%;padding:4px 0}
+.mini{position:relative;width:88px;height:88px;border-radius:10px;overflow:hidden;background:var(--field)}
+.mini img{width:100%;height:100%;object-fit:cover;display:block}
+.mini button{position:absolute;top:0;right:0;width:44px;height:44px;display:flex;align-items:flex-start;justify-content:flex-end;padding:5px}
+.mini .ic{width:24px;height:24px;padding:4px;border-radius:12px;background:var(--bar);color:var(--onbar)}
+.junto{flex:1;min-width:0}
+.fotitos{display:flex;flex-wrap:wrap;gap:8px;padding:0 4px 10px}
+.foto{height:120px;max-width:100%;overflow:hidden;background:var(--field);color:var(--mut);font-size:15px}
+.foto img{height:120px;width:auto;max-width:100%;object-fit:cover;display:block}
+.foto.falta{padding:0 14px}.foto.falta img{display:none}
+.foto.falta::after{content:"La foto está por llegar"}
+.grande{display:block;max-width:100%;max-height:74dvh;margin:0 auto;border-radius:10px}
+.rep{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:15px;white-space:nowrap}
+.rep .ic{width:16px;height:16px}
+#dictar{color:var(--mut)}
+#dictar.oye{background:var(--bad);color:var(--bg)}
+section{margin-top:22px}
+section>h2,.pliega{font-size:15px;font-weight:700;color:var(--mut)}
+section>h2{padding-bottom:6px;border-bottom:1px solid var(--line)}
+.pliega{min-height:44px;display:flex;align-items:center;gap:6px}
+.pliega .ic{width:18px;height:18px;transition:transform .15s}
+.pliega[aria-expanded=true] .ic{transform:rotate(90deg)}
+.nota{display:flex;align-items:flex-start;padding:4px 0;border-bottom:1px solid var(--line)}
+.nota .marca{margin-left:-10px}
+.nota .estrella{margin-right:-10px;color:var(--mut)}
+.nota .estrella[aria-pressed=true]{color:var(--star)}
+.nota .estrella[aria-pressed=true] .ic{fill:currentColor}
+.caja{width:22px;height:22px;border:2px solid var(--box);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--bg)}
+.caja .ic{width:16px;height:16px;stroke-width:3;display:none}
+.tachada .caja{background:var(--box)}.tachada .caja .ic{display:block}
+.texto{display:block;width:100%;cursor:pointer;border-radius:10px;min-height:44px;padding:10px 4px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.tachada .texto{text-decoration:line-through;color:var(--mut)}
+.edita{padding:10px 0;border-bottom:1px solid var(--line)}
+.edita .campo{padding:0 12px;border:2px solid var(--ac);border-radius:10px;background:var(--sheet)}
+.edita .ed{min-height:44px;padding:10px 0 4px}
+.fin{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.fin .borrar{padding:0 4px}
+.repite{display:flex;align-items:center;gap:6px;min-width:0;color:var(--mut)}
+.repite select{flex:0 1 auto;min-width:0;min-height:44px;border:0;border-radius:10px;background:var(--field);color:var(--ink);font:inherit;padding:0 8px}
+.repite select:focus-visible{outline:3px solid var(--ac)}
+.borrar{min-height:44px;padding:0 12px;font-weight:600;color:var(--bad)}
+.vacio{margin:40px 0;text-align:center;color:var(--mut)}
+.otra h2{margin:6px 0 4px;font-size:22px;color:var(--ink);border:0;padding:0}
+.otra>p{color:var(--mut);margin-bottom:12px}
+.vieja{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px 0;border-top:1px solid var(--line)}
+.vieja span{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line)}
+summary{min-height:52px;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;border-radius:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .ic{width:18px;height:18px;color:var(--mut)}
+details[open]>summary .ic{transform:rotate(90deg)}
+.lee{padding:0 0 18px 26px;overflow-wrap:anywhere}
+.lee h3{margin:16px 0 4px;font-size:17px}.lee h3:first-child{margin-top:4px}
+.lee li{padding:3px 0}.lee .gris{color:var(--mut)}
+.lee p{margin:4px 0}
+
+dialog{border:0;padding:0;color:var(--ink);background:var(--sheet);width:100%;max-width:none;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:92dvh;overflow:auto}
+dialog::backdrop{background:rgba(10,16,24,.5)}
+.dentro{padding:12px 8px max(20px,env(safe-area-inset-bottom))}
+.cab{display:flex;align-items:center;padding:0 0 4px 12px}
+.cab h2{flex:1;font-size:19px}
+.op{width:100%;min-height:56px;padding:8px 12px;text-align:left;display:flex;flex-direction:column;justify-content:center}
+.op b{font-weight:600}.op span{font-size:15px;color:var(--mut)}
+.cuerpo{padding:0 12px 8px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.cuerpo ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px}
+.cuerpo a{color:var(--ac);font-weight:600}
+.cuerpo label{font-weight:600}
+.cuerpo input{width:100%;height:48px;margin-top:6px;padding:0 12px;border:2px solid var(--box);border-radius:10px;background:var(--bg)}
+.cuerpo input:focus{border-color:var(--ac)}
+.cuerpo .gris{color:var(--mut);font-size:15px}
+.mal{color:var(--bad);font-weight:600}
+#aviso{position:fixed;z-index:3;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+#aviso>div{pointer-events:auto;width:100%;max-width:400px;min-height:52px;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 18px;border-radius:12px;background:var(--bar);color:var(--onbar)}
+#aviso span{flex:1;padding:8px 0}
+#aviso button{min-height:44px;padding:0 12px;font-weight:700;color:var(--baract)}
+@media (hover:hover){.op:hover,header button:not(:disabled):hover,.marca:hover,.estrella:hover{background:var(--field)}}
+@media (min-width:700px){
+ header{padding:14px 28px;gap:4px;background:var(--sheet);border-bottom:1px solid var(--line)}
+ header h1,.buscando header h1{display:block;flex:none;margin-right:20px;font-size:22px}
+ .busca,.buscando .busca{display:flex;flex:0 1 420px;margin-right:auto}
+ .buscando header>.icono{display:flex}
+ header>.icono.lupa{display:none}
+ header>.icono{width:auto;padding:0 14px;gap:8px;font-weight:600}
+ .palabra{display:inline}
+ main{padding:32px 24px 110px}
+ dialog{width:440px;margin:auto;border-radius:16px}
+ dialog.menu{width:340px;margin:66px 28px auto auto;border:1px solid var(--line);box-shadow:0 12px 32px rgba(10,20,35,.18)}
+ dialog.menu::backdrop{background:transparent}
+ .dentro{padding:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg hidden><defs>
+<symbol id="s-des" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+<symbol id="s-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="s-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="s-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="s-mas" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="s-est" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
+<symbol id="s-puntos" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+<symbol id="s-nums" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 5L5 4v5M3.5 15.5c0-2 3-2 3-.2 0 1.200-3 2.700-3 3.700h3"/></symbol>
+<symbol id="s-marca" viewBox="0 0 24 24"><path d="M14 4l6 6-8 8H8l-2-2v-4zM6 16l-3 4h5M10 8l6 6"/></symbol>
+<symbol id="s-foto" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.500" cy="9.500" r="1.500"/><path d="M4 18l5-5 3 3 4-4 5 5"/></symbol>
+<symbol id="s-rep" viewBox="0 0 24 24"><path d="M4 11a7 7 0 0 1 12-4l3 3M19 5v5h-5M20 13a7 7 0 0 1-12 4l-3-3M5 19v-5h5"/></symbol>
+</defs></svg>
+<header>
+ <h1>Mi Mapa</h1>
+ <label class="busca"><svg class="ic" aria-hidden="true"><use href="#s-lupa"/></svg><span class="oculto">Buscar en mis notas</span><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar en mis notas" autocomplete="off"><button class="icono" id="cierra-busca" type="button" aria-label="Cerrar la búsqueda"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></label>
+ <button class="icono" id="deshacer" type="button" title="Ctrl + Z" aria-label="Deshacer" disabled><svg class="ic" aria-hidden="true"><use href="#s-des"/></svg><span class="palabra">Deshacer</span></button>
+ <button class="icono lupa" id="abre-busca" type="button" aria-label="Buscar"><svg class="ic" aria-hidden="true"><use href="#s-lupa"/></svg></button>
+ <button class="icono" id="abre-menu" type="button" aria-label="Menú" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#s-menu"/></svg><span class="palabra">Menú</span></button>
+</header>
+<main>
+ <form class="nueva campo" id="nueva"><div class="ed vacia" id="nota" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escribe una nota" data-pista="Escribe una nota…" enterkeyhint="done"></div><button class="icono" id="dictar" type="button" aria-label="Dictar con la voz" hidden><svg class="ic" aria-hidden="true"><use href="#s-mic"/></svg></button><button class="azul" id="guardar" type="submit" hidden>Guardar</button><div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto" hidden></div></form>
+ <div id="lista"></div>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<input id="archivo" type="file" accept=".json,application/json" hidden>
+<input id="elige-foto" type="file" accept="image/*" multiple hidden>
+<script type="application/json" id="guias">{"retos":[[1,"El desorden cognitivo","Saca todos los pendientes de tu cabeza y filtra máximo 3 prioridades al día.","Empieza la jornada limpiando el correo en bloques fijos, antes de tareas de análisis o reportes.","Antes de dormir, vacía ideas y pendientes en papel para cortar la rumiación.","Explica en cámara qué 3 tareas elegiste hoy y qué distracciones quitaste de tu entorno."],[2,"Parálisis de decisión","Limita a dos opciones y ponte un reloj de 2 minutos para decisiones reversibles.","Elige una herramienta o estructura que funcione, sin perder horas buscando la \"perfecta\".","Deja definida la noche anterior la ropa, las comidas base y el horario del día siguiente.","Describe una decisión que postergabas, cómo usaste el límite de tiempo y qué elegiste."],[3,"Concentración profunda","Bloquea 60 a 90 minutos sin teléfono ni notificaciones, con un solo entregable medible.","Avanza proyectos complejos, estudio técnico o problemas difíciles en la mitad de tiempo.","Dedica bloques sin interrupciones a lectura, idiomas o proyectos propios, con hora de cierre clara.","Al final del bloque, resume qué produjiste sin mirar el celular ni una vez."],[4,"Sobrepensar todo","Si das vueltas más de 10 minutos, corta con una acción física mínima de 5 minutos.","Envía el borrador, consulta la duda o postula sin ensayar escenarios negativos.","Resuelve conversaciones pendientes o trámites pequeños el mismo día en que aparecen.","Cuenta algo que estabas sobrepensando y cuál fue el primer paso físico que diste."],[5,"Confía en tu instinto","Valida que decidiste con los mejores datos que tenías y no reevalúes sin hechos nuevos.","Sostén tus respuestas en evaluaciones cronometradas o reuniones sin cambiar por duda.","Toma decisiones cotidianas con firmeza y acepta el resultado sin arrepentimiento inútil.","Justifica en voz alta, con tono seguro y sin titubear, una decisión importante de hoy."],[6,"Motivación vs. acción","Regla de los 5 minutos: haz solo el micro-paso inicial, sin esperar ganas.","Arranca tareas repetitivas o sesiones de estudio después de jornadas largas, por pura inercia.","Empieza el ejercicio o el orden de la casa comprometiéndote solo a 5 minutos.","Explica cómo venciste la resistencia en una tarea pesada usando solo los primeros 5 minutos."],[7,"Autocontrol (estoicismo)","Separa lo que controlas de lo que no, respira 10 segundos antes de reaccionar y entrena la incomodidad.","Mantén la cabeza fría ante clientes difíciles, cambios de último minuto o presión de entrega.","Evita compras impulsivas, discusiones innecesarias y reacciones en caliente.","Relata una situación tensa de hoy y cómo usaste la pausa de 10 segundos antes de responder."],[8,"Cambiar malos hábitos","Identifica el disparador, ponle fricción al mal hábito y cámbialo por una rutina útil.","Cambia la revisión automática de redes en las pausas por 5 minutos de estiramiento o repaso.","Deja el celular cargando lejos de la cama y un libro o cuaderno listo a la vista.","Muestra qué cambio físico hiciste en tu cuarto o escritorio para bloquear un mal hábito."],[9,"Encontrar tiempo","Audita en qué se te van las horas y bloquea horarios fijos en el calendario antes de aceptar otros planes.","Compatibiliza trabajo, estudio y preparación profesional sin entregas de madrugada.","Di \"hoy no puedo, lo vemos el jueves\" para proteger tu descanso y tu salud.","Revisa tu horario y explica qué bloque de tiempo recuperaste esta semana y cómo lo usaste."],[10,"Dormir bien y energía","Hora fija para despertar, sin cafeína 9 horas antes de dormir y sin pantallas 45 minutos antes.","Rinde más en cálculo mental, memoria y enfoque en jornadas exigentes.","Estabiliza tu ánimo y tu recuperación física sin depender de estimulantes.","Evalúa tu energía del 1 al 10 después de cumplir tu hora fija y el corte de pantallas."],[11,"Iniciar conversaciones","Observa un detalle neutral, haz una pregunta abierta y escucha el 80 % del tiempo.","Rompe el hielo con naturalidad en equipos nuevos, eventos o salas de espera.","Conecta con gente nueva en entornos sociales o deportivos sin frases forzadas.","Simula frente a la cámara 3 formas naturales de abrir una conversación."],[12,"Cuando te quedas en blanco","Pausa de 2 segundos, repite la pregunta con tus palabras para ganar tiempo y responde en 3 puntos.","En entrevistas o exposiciones responde con: Idea → Ejemplo → Cierre.","Mantén la calma en debates o charlas inesperadas sin llenar el silencio con muletillas.","Pide a alguien una pregunta sorpresa (o usa una lista al azar) y respóndela en cámara."],[13,"Leer el lenguaje corporal","Lee el conjunto de gestos (postura, rostro y pies) y proyecta apertura: hombros atrás y contacto visual.","Detecta objeciones o desinterés en reuniones y ajusta tu mensaje a tiempo.","Proyecta seguridad y calma desde el primer segundo al entrar a cualquier lugar.","Grábate de cuerpo entero hablando 60 segundos y corrige postura, manos y mirada."],[14,"Ser más auténtico","Quita filtros innecesarios y di tu opinión con respeto, sin buscar aprobación todo el tiempo.","Diferénciate en entrevistas y equipos con puntos de vista honestos y bien fundamentados.","Construye amistades más profundas mostrándote tal como eres desde el inicio.","Habla en cámara de una opinión tuya poco común, con naturalidad y sin disculparte."],[15,"Inspirar respeto","Cumple cada compromiso pequeño, pon límites con frases cortas y habla un 15 % más despacio.","Gánate la confianza de jefes y compañeros con puntualidad, precisión y calma bajo presión.","Comunica tus límites con firmeza y sin rodeos cuando alguien presiona tu tiempo.","Di en voz alta tres límites claros, con ritmo pausado, tono firme y sin dar excusas."],[16,"Emociones abrumadoras","Ponle nombre exacto a la emoción y haz 3 ciclos de doble inhalación nasal + exhalación larga.","Evita correos impulsivos o decisiones apuradas después de un error o una crítica fuerte.","Recupera el equilibrio tras un mal día antes de hablar con tu familia o amigos.","Explica qué emoción identificaste hoy y cómo la bajaste con la respiración antes de actuar."],[17,"Afrontar el rechazo","Separa tu identidad del resultado, revisa 1 o 2 cosas ajustables y vuelve a intentar en menos de 24 h.","Convierte una vacante no obtenida en datos concretos para mejorar el siguiente intento.","Asimila un \"no\" en lo social o personal sin desgaste ni sobrepensar.","Analiza un rechazo reciente como consultor externo: qué falló y qué ajustarás mañana."],[18,"No culpar a los demás","Quita las excusas externas y pregúntate: ¿qué pude anticipar, aclarar o verificar yo?","Detecta fallas de coordinación o de proceso y documenta mejoras para que no se repitan.","Asume el control de tus resultados financieros, físicos y académicos, sin victimismo.","Toma un error reciente y explica qué parte estaba bajo tu control y cómo la blindarás."],[19,"Ganar al 99 % en una entrevista","Investiga los retos del negocio y prepara 3 historias: Situación → Acción → Resultado.","Llega a la entrevista mostrando cómo resuelves problemas reales, con métricas y claridad.","Usa la misma preparación previa en cualquier negociación o proyecto personal.","Graba en 60 segundos tu respuesta a \"¿Por qué deberíamos elegirte?\" con logros medibles."],[20,"Metas en 30 días","Elige una sola meta, divídela en 4 hitos semanales y lleva un registro diario de Sí / No.","Saca certificaciones, mejoras de procesos o búsquedas de trabajo en ciclos cortos de alto foco.","Consolida hábitos físicos o financieros midiendo lo que haces cada día, no lo que piensas hacer.","Graba tu balance semanal en 90 segundos: días cumplidos, principal bloqueo y ajuste."]],"llaves":[["Lo que mueve a las personas","Casi todo lo que la gente compra, sigue o comparte responde a uno de estos deseos. Antes de crear algo (un video, un servicio, un mensaje), pregúntate cuál toca.",["Dinero y seguridad: ganar más, gastar menos, no tener miedo al mes siguiente.","Tiempo: hacer lo mismo más rápido o no tener que hacerlo.","Salud y energía: verse y sentirse mejor.","Estatus y reconocimiento: ser visto, respetado, admirado.","Pertenencia: amigos, comunidad, no sentirse solo.","Crecer: aprender, mejorar, sentir progreso.","Diversión y entretenimiento: pasarla bien, escapar de la rutina.","Tranquilidad: menos estrés, menos problemas, todo bajo control."],[]],["La fórmula del valor (Alex Hormozi)","Valor = (Resultado soñado × Probabilidad de lograrlo) ÷ (Tiempo de espera × Esfuerzo). Para que algo valga más: sube lo de arriba y baja lo de abajo.",["Resultado soñado: di claro qué gana la persona (\"te ahorro 5 horas por semana\").","Probabilidad: muestra pruebas, ejemplos, antes y después, tus apps funcionando.","Tiempo: entrega un primer resultado rápido (hoy, no en un mes).","Esfuerzo: hazlo tú por ellos o dales plantillas listas."],[]],["7 principios de influencia (Robert Cialdini)","Úsalos para ayudar y conectar, nunca para engañar. Tu brújula manda: lo que siembras vuelve.",["Reciprocidad: da primero (un consejo, una plantilla, tu tiempo).","Compromiso y coherencia: empieza con un sí pequeño.","Prueba social: muestra que otros ya lo usan o lo recomiendan.","Autoridad: demuestra lo que sabes con resultados, no con palabras.","Simpatía: la gente dice sí a quien le cae bien y se parece a ella.","Escasez: lo limitado se valora más (solo si es verdad).","Unidad: \"somos del mismo grupo\" (misma ciudad, misma carrera, mismo sueño)."],[]],["Hacer amistades y red de contactos","Basado en Dale Carnegie y en lo que hacen los buenos conectores. La red se construye antes de necesitarla.",["Interésate de verdad por el otro: pregunta y escucha el 80 % del tiempo.","Recuerda y usa su nombre.","Habla de lo que le interesa a la otra persona.","Haz sentir importante al otro, con sinceridad.","Da antes de pedir: comparte una oferta, un dato, un contacto.","Haz seguimiento en menos de 48 horas después de conocer a alguien.","Meta semanal: 3 contactos nuevos y 2 seguimientos.","Publica lo que construyes (tus apps, tus avances): atrae a gente como tú."],[]],["Mensajes listos para copiar","Llaves en forma de script. Toca \"Copiar\", pégalo y cambia lo que está entre corchetes.",[],[["Conectar en LinkedIn","Hola [nombre], vi tu experiencia en [empresa/área] y me pareció muy valiosa. Estudio [carrera] y vengo de [área]. Me encantaría conectar y aprender de tu camino."],["Pedir 15 minutos a alguien que sabe más","Hola [nombre], admiro cómo [algo concreto que hizo]. ¿Tendrías 15 minutos esta semana para una llamada corta? Quiero hacerte 3 preguntas puntuales sobre [tema]. Me adapto a tu horario. ¡Gracias!"],["Seguimiento después de postular","Hola [nombre], postulé al puesto de [puesto] el [fecha]. Sigo muy interesado: tengo [X] años en [área], y [un logro medible]. ¿Hay algo más que pueda enviarles? Quedo atento."],["Presentarte en 30 segundos","Soy [nombre]. Fui [puesto anterior]. Hoy estudio [carrera] y construyo [lo que haces]. Me gusta [lo que te mueve]."],["Ofrecer una automatización a un negocio","Hola [nombre], noté que en [negocio] hacen [tarea repetitiva] a mano. Armo pequeñas automatizaciones que ahorran horas por semana. ¿Te muestro en 10 minutos un ejemplo gratis aplicado a tu caso?"]]],["Cómo trabajan con agentes de IA los perfiles senior","Lo que hacen los desarrolladores y líderes técnicos que más rinden con IA.",["Dan contexto completo y dicen cómo se ve \"terminado\" antes de empezar.","Piden primero un plan y lo revisan; recién después, la ejecución.","Dividen el trabajo en tareas pequeñas y verificables.","Corren varios agentes en paralelo en tareas que no dependen entre sí.","Siempre revisan: pruebas, capturas, datos. Nunca confían a ciegas.","Guardan instrucciones que reutilizan (proyectos, skills, plantillas).","Automatizan lo repetitivo con tareas programadas y miden el tiempo ahorrado.","Tu ruta: Python + APIs → agente con herramientas → que corra solo → portafolio."],[]],["Aprender → enseñar → expandirte","El camino para convertir lo que aprendes en ingresos y en red.",["Aprende algo útil y aplícalo en tu vida.","Documéntalo: capturas, un video de 90 segundos, un post.","Enséñalo gratis a pocas personas y recoge preguntas.","Con esas preguntas, arma un taller, una plantilla o un servicio.","Cobra, mejora y repite con socios que sumen."],[]]],"pilares":[["Capital","El dinero que entra, el que ahorras y el que inviertes.",["Un solo fondo para proyectos: un % fijo de cada ingreso va ahí.","Prueba en pequeño antes de invertir fuerte.","Reinvierte lo que gana un proyecto en el siguiente.","Usa capital ajeno sano: programas del Estado, becas o socios que pongan dinero."]],["Personas","Socios, mentores, familia, contactos y clientes. Nadie construye algo grande solo.",["Delega lo que otro hace mejor o más barato que tú.","Asóciate con quien complementa lo que te falta (capital, técnica, ventas).","Red de contactos: da antes de pedir (mira las Llaves).","Una misma persona puede sumar en varios proyectos: preséntale todos."]],["Conocimiento","Lo que sabes y cómo lo aplicas.",["Aprende justo a tiempo: lo que necesita tu proyecto de este mes.","Un tema por mes, aplicado de inmediato.","Documenta y enseña lo que aprendes: así lo fijas y atraes personas.","Usa a Claude como tutor y para resumir cursos."]],["Procesos","Sistemas que se repiten igual: checklists, plantillas y automatizaciones.",["Si lo haces 3 veces, conviértelo en checklist o plantilla.","Automatiza lo repetitivo (robots, scripts, tareas programadas).","Un mismo proceso sirve a varios proyectos.","Mide el tiempo que ahorra cada proceso."]],["Tiempo","Tu recurso más escaso: no se compra ni se recupera.",["Bloques fijos en tu horario para lo importante.","Combos: dos cosas a la vez cuando una es automática.","Di que no a lo que no suma a tus pilares.","Compra tiempo con los otros 4: capital, personas, conocimiento y procesos."]]]}</script>
+<script>
+"use strict";
+(() => {
+const VERSION = "9.1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fecha = s => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ""); return m ? `${m[3]}/${m[2]}/${m[1]}` : String(s || ""); };
+const nid = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), b => pad(b.toString(16)).slice(-2)).join("");
+const clon = o => JSON.parse(JSON.stringify(o));
+const plano = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const lista = x => Array.isArray(x) ? x : [];
+const MES = 30 * 864e5;
+
+// ======================================================================
+//  DATOS
+//  Mismo lugar y misma forma que las versiones anteriores, para no perder nada:
+//  I = notas. E, T y TB = el plan anterior: aquí solo se leen y se guardan tal cual.
+//  B = qué se borró y cuándo (lo usa la sincronización).
+//  Una nota: { id, texto, fecha, ts, _m }  y, desde la 9:  x = tachada, f = importante, del = en la papelera desde.
+//  Desde la 9.1:  h = el mismo texto con su forma (hk confirma que corresponde a "texto"), fotos = [{ id, w, h, g }],
+//  r = "dia" | "semana" si se repite, xd = día en que se tachó. "texto" siempre está completo, también sin forma.
+// ======================================================================
+const CLAVE = "mimapa_web";
+let E = {}, B = {};
+const I = new Map(), T = new Map(), TB = new Map();
+const vacioE = e => !e || !Object.keys(e).some(k => k !== "_m");
+const paquete = () => ({ v: 1, E, T: [...T.values()], I: [...I.values()], TB: [...TB.values()], B });
+
+const leerJSON = k => { try { return JSON.parse(leerLS(k) || "null"); } catch (e) { return null; } };
+function leerLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function ponerLS(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+
+function cargar() {
+  const crudo = leerLS(CLAVE); if (!crudo) return;
+  let d; try { d = JSON.parse(crudo); } catch (e) { ponerLS("mimapa_danado", crudo); aviso("No pude leer tus notas de este equipo. Trae una copia desde el menú."); return; }
+  if (!leerLS("mimapa_antes_v9")) ponerLS("mimapa_antes_v9", crudo);   // foto de cómo estaba todo antes de esta versión
+  E = d.E || {}; B = d.B || {};
+  for (const [m, l] of [[I, d.I], [T, d.T], [TB, d.TB]]) lista(l).forEach(x => { if (x && x.id) m.set(x.id, x); });
+}
+let falla = false;
+function guardarLocal() {
+  const bien = ponerLS(CLAVE, JSON.stringify(paquete()));
+  falla = !bien;
+  if (falla) aviso("No se pudo guardar en este equipo. Guarda una copia desde el menú.");
+}
+function escribir(id, n) {   // null = borrar del todo
+  if (n) { n._m = Math.max(Date.now(), ((I.get(id) || {})._m || 0) + 1, (B["i:" + id] || 0) + 1); I.set(id, n); }
+  else { B["i:" + id] = Math.max(Date.now(), ((I.get(id) || {})._m || 0) + 1); I.delete(id); }
+}
+
+// ---------- notas que se repiten: se destachan solas al empezar el día o el lunes ----------
+// Se calcula al mirar la nota y no se guarda nada, así un equipo atrasado no pisa lo que se tachó en el otro.
+const hoy = () => iso(new Date());
+function inicio(r) { const d = new Date(); if (r === "semana") d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); }
+const tachada = n => !!n.x && !(n.r && (n.xd || "") < inicio(n.r));
+
+// ---------- texto con forma ----------
+const AMARILLO = "rgb(255, 226, 122)";
+const TAG = { B: "b", STRONG: "b", I: "i", EM: "i", U: "u", INS: "u", S: "s", STRIKE: "s", DEL: "s", MARK: "m" }, ABRE = { b: "b", i: "i", u: "u", s: "s", m: "mark" };
+// Lee cualquier contenido y se queda solo con: líneas, listas, negrita, cursiva, subrayado, tachado y resaltado.
+function lineas(raiz) {
+  const L = []; let cur = null, li = null, num = 0;
+  const cierra = f => { if (cur || f) { L.push({ l: li && li.l, n: li && li.n, r: cur || [] }); cur = null; } };
+  const hijos = (n, m, l) => n.childNodes.forEach(x => anda(x, m, l));
+  function anda(n, m, l) {
+    if (n.nodeType === 3) { n.data.replace(/\u00a0/g, " ").replace(/[\u200b\ufeff\r]/g, "").split("\n").forEach((t, i) => { if (i) cierra(true); if (t) (cur = cur || []).push([t, m]); }); return; }
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE|TEMPLATE|TITLE|IFRAME|SVG|MATH|OBJECT)$/i.test(n.tagName)) return;
+    const t = n.tagName, st = n.style; if (t === "BR") { cierra(true); return; }
+    const pon = (k, si) => { m = m.replace(k, "") + (si ? k : ""); };
+    if (TAG[t]) pon(TAG[t], true);
+    if (st) {
+      if (st.fontWeight) pon("b", st.fontWeight === "bold" || +st.fontWeight >= 600);
+      if (st.fontStyle) pon("i", st.fontStyle === "italic");
+      if (/underline/.test(st.textDecorationLine || st.textDecoration)) pon("u", true);
+      if (/line-through/.test(st.textDecorationLine || st.textDecoration)) pon("s", true);
+      if (st.backgroundColor) pon("m", st.backgroundColor === AMARILLO);
+    }
+    if (t === "UL" || t === "OL") { cierra(); hijos(n, m, t.toLowerCase()); cierra(); }
+    else if (t === "LI") { cierra(); const antes = li; li = { l: l || "ul", n: ++num }; hijos(n, m); cierra(); li = antes; }
+    else if (/^(DIV|P|H[1-6]|BLOCKQUOTE|SECTION|PRE|TR)$/.test(t)) { cierra(); hijos(n, m, l); cierra(); }
+    else hijos(n, m, l);
+  }
+  hijos(raiz, ""); cierra();
+  const nada = x => !x.r.some(y => y[0].trim());
+  while (L.length && nada(L[L.length - 1])) L.pop();
+  while (L.length && nada(L[0])) L.shift();
+  return L;
+}
+const huellaTexto = t => { let h = 0; for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return h; };
+function canon(raiz) {   // -> { texto, h }  (h solo si hay forma)
+  const L = lineas(raiz); let h = "", texto = [], lista = null, n = null, cuenta = 0, forma = false;
+  for (const x of L) {
+    let c = "", i = 0;
+    while (i < x.r.length) { const k = [...x.r[i][1]].sort().join(""); let t = ""; while (i < x.r.length && [...x.r[i][1]].sort().join("") === k) t += x.r[i++][0]; if (k) forma = true; c += [...k].map(y => `<${ABRE[y]}>`).join("") + esc(t) + [...k].reverse().map(y => `</${ABRE[y]}>`).join(""); }
+    const t = x.r.map(y => y[0]).join("");
+    if (x.l) forma = true;
+    if (x.l && lista === x.l && n === x.n) { h = h.slice(0, -5) + "<br>" + c + "</li>"; texto.push("  " + t); continue; }
+    if (lista !== x.l) { if (lista) h += `</${lista}>`; if (x.l) h += `<${x.l}>`; lista = x.l; cuenta = 0; }
+    n = x.n; h += x.l ? `<li>${c}</li>` : `<div>${c || "<br>"}</div>`;
+    texto.push((x.l === "ol" ? ++cuenta + ". " : x.l ? "- " : "") + t);
+  }
+  if (lista) h += `</${lista}>`;
+  texto = texto.join("\n").trim();
+  return { texto, h: forma && texto ? h : "" };
+}
+const inerte = h => new DOMParser().parseFromString("<body>" + h, "text/html").body;
+const limpias = new Map();
+function forma(n) {   // la forma guardada, siempre limpiada: puede venir de un archivo o de otro equipo
+  if (!n.h || n.hk !== huellaTexto(n.texto)) return "";
+  const c = limpias.get(n.id); if (c && c.de === n.h) return c.h;
+  const h = canon(inerte(n.h)).h; limpias.set(n.id, { de: n.h, h }); return h;
+}
+const enLineas = t => t.split("\n").map(x => `<div>${esc(x) || "<br>"}</div>`).join("");
+const paraEditar = n => { const h = forma(n); return h ? h.replace(/<mark>/g, `<span style="background-color:${AMARILLO}">`).replace(/<\/mark>/g, "</span>") : enLineas(n.texto); };
+const MARCA = /^\s*(?:[-*•–]|\d{1,3}[.)]|[☐☑✓○])\s+/;
+function deTexto(t) {   // texto pegado -> líneas y listas
+  let h = "", l = null;
+  t.split("\n").forEach(x => {
+    const k = /^\s*[-*•–]\s+/.test(x) ? "ul" : /^\s*\d{1,3}[.)]\s+/.test(x) ? "ol" : null;
+    if (k !== l) { if (l) h += `</${l}>`; if (k) h += `<${k}>`; l = k; }
+    h += k ? `<li>${esc(x.replace(MARCA, ""))}</li>` : `<div>${esc(x) || "<br>"}</div>`;
+  });
+  return h + (l ? `</${l}>` : "");
+}
+// Junta lo escrito en una nota, sin tocar lo demás que la nota ya tenga
+function poner(n, d) {
+  const c = clon(n), ya = new Map(lista(n.fotos).map(f => [f.id, f])); c.texto = d.texto || "Foto";
+  delete c.h; delete c.hk; delete c.fotos;
+  if (d.h) { c.h = d.h; c.hk = huellaTexto(c.texto); }
+  if (d.fotos.length) c.fotos = d.fotos.map(f => ya.get(f.id) || f);
+  if (d.r !== undefined && (d.r || "") !== (n.r || "")) { c.x = tachada(n); delete c.r; delete c.xd; if (d.r) { c.r = d.r; if (c.x) c.xd = hoy(); } }
+  return c;
+}
+
+// ---------- fotos: aparte de las notas, para que la app siga liviana ----------
+const FO = {
+  mem: new Map(), db: null, urls: new Map(),
+  abrir() { return this.db || (this.db = new Promise(ok => { try { const q = indexedDB.open("mimapa_fotos", 1); q.onupgradeneeded = () => q.result.createObjectStore("fotos", { keyPath: "id" }); q.onsuccess = () => ok(q.result); q.onerror = q.onblocked = () => ok(null); } catch (e) { ok(null); } })); },
+  async pide(modo, f) { const db = await this.abrir(); if (!db) return undefined; return new Promise((ok, no) => { const t = db.transaction("fotos", modo), q = f(t.objectStore("fotos")); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error || new Error("fotos")); }); },
+  async lee(id) { return this.mem.get(id) || await this.pide("readonly", s => s.get(id)).catch(() => undefined); },
+  async guarda(r) { if (await this.abrir()) await this.pide("readwrite", s => s.put(r)); else this.mem.set(r.id, r); },
+  async borra(id) { this.mem.delete(id); await this.pide("readwrite", s => s.delete(id)).catch(() => {}); },
+  async ids() { return (await this.pide("readonly", s => s.getAllKeys()).catch(() => [])) || [...this.mem.keys()]; }
+};
+async function verFotos(raiz) {
+  for (const im of raiz.querySelectorAll("img[data-foto]:not([src])")) {
+    const id = im.dataset.foto; let u = FO.urls.get(id);
+    if (!u) { const f = await FO.lee(id); if (f && f.blob) { u = FO.urls.get(id) || URL.createObjectURL(f.blob); FO.urls.set(id, u); } }
+    if (u) im.src = u; const b = im.closest(".foto"); if (b) b.classList.toggle("falta", !u);
+  }
+}
+const aTexto = b => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(b); });
+function aFoto(t) { const m = /^data:image\/(jpeg|png|webp);base64,([\w+/=\s]+)$/.exec(t || ""); if (!m) throw new Error("foto"); return new Blob([Uint8Array.from(atob(m[2]), c => c.charCodeAt(0))], { type: "image/" + m[1] }); }
+async function achicar(archivo) {   // como mucho 1280 de lado y unos 400 KB
+  const u = URL.createObjectURL(archivo), im = new Image();
+  try {
+    await new Promise((ok, no) => { im.onload = ok; im.onerror = no; im.src = u; });
+    for (let lado = 1280, cal = .8; ; lado *= .8, cal -= .05) {
+      const k = Math.min(1, lado / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      const blob = await new Promise(ok => c.toBlob(ok, "image/jpeg", cal)); if (!blob) throw new Error("foto");
+      if (blob.size < 4e5 || lado < 500) return { blob, w: c.width, h: c.height };
+    }
+  } finally { URL.revokeObjectURL(u); }
+}
+async function barrerFotos() {   // una foto que ya no está en ninguna nota espera 30 días y se va
+  const usa = new Set([...I.values(), leerJSON("mimapa_borrador2"), leerJSON("mimapa_edicion")].flatMap(n => lista(n && n.fotos).map(f => f.id)));
+  for (const id of await FO.ids()) {
+    const f = await FO.lee(id); if (!f) continue;
+    if (usa.has(id)) { if (f.suelta) { delete f.suelta; await FO.guarda(f); } }
+    else if (!f.suelta) { f.suelta = Date.now(); await FO.guarda(f); }
+    else if (Date.now() - f.suelta > MES) { if (f.g && SY.token) await gh("/gists/" + f.g, { method: "DELETE" }).catch(() => {}); await FO.borra(id); }
+  }
+}
+
+// ---------- cambios con deshacer ----------
+const pila = [];
+function cambiar(cambios, texto) {   // cambios: [[id, notaNueva]]
+  pila.push(cambios.map(([id]) => [id, I.has(id) ? clon(I.get(id)) : null]));
+  if (pila.length > 100) pila.shift();
+  cambios.forEach(([id, n]) => escribir(id, n));
+  guardarLocal(); syncPronto(); pintar(); if (!falla) aviso(texto, true);   // si no se guardó, queda a la vista ese aviso
+}
+function deshacer() {
+  if (editando) { cerrarEdicion(); if (!pila.length) return; }
+  const p = pila.pop(); if (!p) return;
+  p.forEach(([id, n]) => escribir(id, n ? clon(n) : null));
+  guardarLocal(); syncPronto(); pintar(); if (!falla) aviso("Listo, volvió como estaba");
+}
+const con = (id, c) => [[id, Object.assign(clon(I.get(id)), c)]];
+const enBlanco = (ts = Date.now()) => { const d = new Date(); return { id: nid(), texto: "", fecha: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`, ts }; };
+function nueva(d) { const n = poner(enBlanco(), d); cambiar([[n.id, n]], "Nota guardada"); }
+function limpiarPapelera() {
+  const viejas = [...I.values()].filter(n => n.del && Date.now() - n.del > MES);
+  viejas.forEach(n => escribir(n.id, null));
+  if (viejas.length) guardarLocal();
+}
+
+// ---------- copias ----------
+const copias = () => { try { return lista(JSON.parse(leerLS("mimapa_copias9") || "[]")); } catch (e) { return []; } };
+function copiaDiaria() {   // una por día, solo de las notas, las últimas 7
+  const cs = copias(), h = iso(new Date());
+  if (!I.size || (cs[0] && cs[0].fecha === h)) return;
+  cs.unshift({ fecha: h, I: [...I.values()] });
+  for (let n = 7; n > 0; n--) if (ponerLS("mimapa_copias9", JSON.stringify(cs.slice(0, n)))) return;
+}
+async function bajarCopia() {
+  const p = paquete(); p.Fotos = {};
+  for (const n of I.values()) for (const f of lista(n.fotos)) { const x = await FO.lee(f.id); if (x && x.blob) p.Fotos[f.id] = await aTexto(x.blob); }
+  const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(p)], { type: "application/json" }));
+  a.href = u; a.download = `Mi Mapa ${iso(new Date())}.json`; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 10000);
+  aviso("Copia descargada");
+}
+// Traer una copia solo agrega lo que falta. Entiende las copias nuevas y las de las versiones anteriores.
+async function traer(d) {
+  if (!d || typeof d !== "object" || Array.isArray(d)) throw new Error("formato");
+  const vieja = Array.isArray(d.tareas) || Array.isArray(d.ideas);
+  if (!vieja && !Array.isArray(d.I)) throw new Error("formato");
+  const hay = new Set([...I.values()].filter(n => !n.del).map(n => plano(n.texto).trim())), cambios = [];
+  (vieja ? lista(d.ideas).map((x, i) => Array.isArray(x) ? { texto: x[0], fecha: x[x.length - 1], ts: Date.now() - i } : x) : lista(d.I)).forEach(x => {
+    if (!x || !x.texto || x.del) return;
+    const mia = x.id && I.get(x.id);
+    if (mia ? !mia.del : hay.has(plano(x.texto).trim())) return;
+    const n = Object.assign(clon(x), { id: x.id || nid(), ts: x.ts || Date.now() }); cambios.push([n.id, n]);
+  });
+  for (const [, n] of cambios) for (const f of lista(n.fotos)) if (d.Fotos && d.Fotos[f.id] && !await FO.lee(f.id)) await FO.guarda({ id: f.id, blob: aFoto(d.Fotos[f.id]), g: f.g });
+  let plan = false;
+  const suma = (m, l, nom) => { const ya = new Set([...m.values()].map(x => plano(x[nom]))); lista(l).forEach(x => { if (!x || (x.id ? m.has(x.id) : ya.has(plano(x[nom])))) return; const c = clon(x); c.id = c.id || nid(); c._m = Date.now(); m.set(c.id, c); plan = true; }); };
+  suma(T, vieja ? d.tareas : d.T, "titulo"); suma(TB, vieja ? d.tablas : d.TB, "nombre");
+  let e = d.E; if (vieja) { e = clon(d); ["tareas", "ideas", "tablas", "log", "version", "semana"].forEach(k => delete e[k]); }
+  if (vacioE(E) && !vacioE(e)) { E = clon(e); E._m = E._m || Date.now(); plan = true; }
+  if (cambios.length) cambiar(cambios, cambios.length === 1 ? "Se agregó 1 nota" : `Se agregaron ${cambios.length} notas`);
+  else if (plan) { guardarLocal(); syncPronto(); pintar(); if (!falla) aviso("Listo, se agregó tu plan anterior"); }
+  else aviso("Ya tenías todas las notas de esa copia");
+}
+
+// ======================================================================
+//  PANTALLA
+// ======================================================================
+let q = "", tachadasAb = false, editando = null, vista = "notas";
+const notas = () => [...I.values()].filter(n => !n.del).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+const CADA = { dia: "Cada día", semana: "Cada semana" };
+function fila(n) {
+  const t = esc(n.texto), id = esc(n.id), x = tachada(n);
+  if (editando === n.id) return `<li class="edita"><div class="campo"><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Cambiar la nota"></div><div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${BARRA}</div></div><div class="fin"><button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button><label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label><button class="azul" type="button" data-a="listo">Listo</button></div></li>`;
+  const fs = lista(n.fotos).map(f => `<button class="foto" type="button" data-a="foto" data-id="${id}" data-f="${esc(f.id)}" aria-label="Ver la foto"><img data-foto="${esc(f.id)}" alt="" width="${+f.w || 120}" height="${+f.h || 120}"></button>`).join("");
+  return `<li class="nota${x ? " tachada" : ""}"><button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button><div class="junto"><div class="texto" role="button" tabindex="0" data-a="editar" data-id="${id}" title="Toca para cambiarla">${forma(n) || t}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}</div><button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button></li>`;
+}
+function vNotas() {
+  const b = plano(q.trim()), ver = notas().filter(n => !b || plano(n.texto).includes(b));
+  const imp = ver.filter(n => n.f && !tachada(n)), res = ver.filter(n => !n.f && !tachada(n)), tac = ver.filter(tachada), ab = tachadasAb || !!b;
+  if (!ver.length) return `<p class="vacio">${b ? "No hay notas con esa palabra." : "Todavía no hay notas. Escribe la primera arriba."}</p>`;
+  const sec = (t, l) => l.length ? `<section><h2>${t}</h2><ul>${l.map(fila).join("")}</ul></section>` : "";
+  return sec("Importante", imp) + sec("Notas", res) + (tac.length ? `<section><button class="pliega" type="button" data-a="plegar" aria-expanded="${ab}">Tachadas (${tac.length})${ic("mas")}</button>${ab ? `<ul>${tac.map(fila).join("")}</ul>` : ""}</section>` : "");
+}
+const volver = `<button class="enlace" type="button" data-a="volver">‹ Volver a mis notas</button>`;
+function vPapelera() {
+  const l = [...I.values()].filter(n => n.del).sort((a, b) => b.del - a.del);
+  return `<section class="otra">${volver}<h2>Papelera</h2><p>${l.length ? "Cada nota se borra sola a los 30 días." : "La papelera está vacía."}</p><ul>${l.map(n => `<li class="vieja"><span>${esc(n.texto)}</span><button class="enlace" type="button" data-a="recuperar" data-id="${esc(n.id)}">Recuperar</button></li>`).join("")}</ul></section>`;
+}
+
+// ---------- plan anterior (solo lectura) ----------
+const AREAS = { hogar: "Hogar y rutina", aprender: "Aprender", dinero: "Dinero y negocios", personas: "Personas", futuro: "Futuro" };
+const DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+let guias; const G = () => guias || (guias = JSON.parse($("#guias").textContent));
+const li = (t, g) => t || g ? `<li>${esc(t)}${g ? ` <span class="gris">${esc(g)}</span>` : ""}</li>` : "";
+const ul = l => l.length ? `<ul>${l.join("")}</ul>` : "";
+function celda(c, v) {
+  if (v === null || v === undefined || v === "") return "";
+  if (c.tipo === "select") return (lista(c.ops).find(o => o.id === v) || {}).n || "";
+  if (c.tipo === "check") return v ? "Sí" : "";
+  return c.tipo === "fecha" ? fecha(v) : typeof v === "object" ? JSON.stringify(v) : String(v);
+}
+function partesPlan() {
+  const P = [], pon = (t, h) => { if (h) P.push([t, h]); }, e = E || {};
+  const ts = [...T.values()].sort((a, b) => (a.orden || 0) - (b.orden || 0));
+  const areas = [...new Set([...Object.keys(AREAS), ...ts.map(t => t.area)])];
+  pon("Tareas y sus pasos", areas.map(a => {
+    const l = ts.filter(t => t.area === a); if (!l.length) return "";
+    return `<h3>${esc(AREAS[a] || a || "Otras")}</h3>` + l.map(t => {
+      const ps = lista(t.pasos), hechos = ps.filter(p => p && p[1]).length;
+      const datos = [t.fav && "Prioridad", t.repite && t.repite !== "No" ? t.repite : t.fecha ? "Para el " + fecha(t.fecha) : t.etapa !== "Sin fecha" && t.etapa, t.estado_manual || (ps.length && `${hechos} de ${ps.length} pasos`)].filter(Boolean).join(" · ");
+      return `<p><b>${esc(t.titulo)}</b> <span class="gris">${esc(datos)}</span></p>${t.como ? `<p class="gris">${esc(t.como)}</p>` : ""}${ul(ps.filter(Boolean).map(p => `<li>${p[1] ? "✓" : "○"} ${esc(p[0])}${p[1] && p[2] ? ` <span class="gris">${esc(fecha(p[2]))}</span>` : ""}</li>`))}`;
+    }).join("");
+  }).join(""));
+  const H = Object.entries(e.horario || {}), ini = h => { const n = parseInt(h, 10); return n < 5 ? n + 24 : n; };
+  H.sort((a, b) => ini(a[0]) - ini(b[0]));
+  pon("Horario de la semana", DIAS.map((d, j) => { const l = H.filter(([, v]) => v && v[j]).map(([h, v]) => li(`${h}  ${v[j]}`)); return l.length ? `<h3>${d}</h3>${ul(l)}` : ""; }).join(""));
+  [...TB.values()].forEach(tb => { const cs = lista(tb.cols); pon("Tabla: " + (tb.nombre || "Sin título"), (tb.desc ? `<p class="gris">${esc(tb.desc)}</p>` : "") + ul(lista(tb.filas).map(f => { const v = (f && f.v) || {}; return li(cs[0] ? celda(cs[0], v[cs[0].id]) || "Sin título" : "", cs.slice(1).map(c => { const x = celda(c, v[c.id]); return x && `${c.nombre}: ${x}`; }).filter(Boolean).join(" · ")); }))); });
+  pon("Logros", ul(lista(e.trofeos).map(x => li(x[0], [x[1], x[2]].filter(Boolean).join(" · ")))));
+  pon("Principios", ul(lista(e.principios).map(x => li(x[0], x[1]))));
+  const v = e.vision || {}; pon("Mi brújula", [["Mi porqué", v.porque], ["Quién quiero ser", v.quien], ["Mi frase", v.frase]].filter(x => x[1]).map(x => `<h3>${x[0]}</h3><p>${esc(x[1])}</p>`).join("") + (lista(e.nosuman).length ? `<h3>Lo que no suma</h3>${ul(e.nosuman.map(x => li(x[0], [x[1], x[2]].filter(Boolean).join(": "))))}` : ""));
+  pon("Automático y combos", (lista(e.autos).length ? `<h3>Automatizaciones</h3>${ul(e.autos.map(x => li((x[2] ? "✓ " : "○ ") + x[0], x[1])))}` : "") + (lista(e.combos).length ? `<h3>Dos cosas a la vez</h3>${ul(e.combos.map(x => li(x[0] + " + " + x[1], x[2] ? `${x[2]} ${x[2] === 1 ? "vez" : "veces"}` : "")))}` : ""));
+  pon("Lo que fui completando", ul(lista(e.historial).slice().reverse().map(h => li(`${fecha(h[0])}  ${h[2]}`, h[1]))));
+  if (!P.length) return P;
+  const r = e.retos || {};
+  pon("Retos", G().retos.map(x => `<h3>${x[0]}. ${esc(x[1])}</h3><p>${esc(x[2])}</p>${ul([li("En trabajo y estudio: " + x[3]), li("En tu vida: " + x[4]), li("Reto de 90 segundos: " + x[5])])}${lista(r[x[0]]).length ? `<p class="gris">✓ Cumplido: ${esc(r[x[0]].map(fecha).join(", "))}</p>` : ""}`).join(""));
+  pon("Llaves", G().llaves.map(x => `<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${ul(x[2].map(y => li(y)))}${x[3].map(s => `<p><b>${esc(s[0])}</b><br>${esc(s[1])}</p>`).join("")}`).join(""));
+  pon("Los 5 pilares", G().pilares.map(x => `<h3>${esc(x[0])}</h3><p>${esc(x[1])}</p>${ul(x[2].map(y => li(y)))}`).join(""));
+  return P;
+}
+function vPlan() {
+  const P = partesPlan();
+  return `<section class="otra">${volver}<h2>Plan anterior</h2><p>${P.length ? "Aquí queda todo lo que ya tenías. Es solo para leer." : "En este equipo no hay un plan anterior."}</p>${P.map(([t, h]) => `<details><summary>${ic("mas")}${esc(t)}</summary><div class="lee">${h}</div></details>`).join("")}</section>`;
+}
+
+let pendiente = false;
+function pintar() {
+  const act = document.activeElement, enLista = act && $("#lista").contains(act) && act.dataset.a ? { a: act.dataset.a, id: act.dataset.id, i: [...document.querySelectorAll(`#lista [data-a=${act.dataset.a}]`)].indexOf(act) } : null;
+  document.body.classList.toggle("buscando", buscando);
+  $("#nueva").hidden = vista !== "notas" || buscando || !!q.trim();
+  $("#cierra-busca").hidden = !buscando && !q;
+  $("#deshacer").disabled = !pila.length;
+  if (vista === "plan" && $("#lista .otra details") && !pendiente) return;   // no cerrar lo que está leyendo
+  pendiente = false;
+  $("#lista").innerHTML = vista === "papelera" ? vPapelera() : vista === "plan" ? vPlan() : vNotas();
+  verFotos($("#lista"));
+  if (enLista) {
+    const l = [...document.querySelectorAll(`#lista [data-a=${enLista.a}]`)];
+    const f = l.find(b => b.dataset.id === enLista.id) || l[Math.min(enLista.i, l.length - 1)]; if (f) f.focus({ preventScroll: true });
+  }
+}
+function pintarDeFuera() { if (editando) return; pintar(); }   // llegó algo del otro equipo: no molestar a quien está escribiendo
+
+let timAviso;
+function aviso(texto, conDeshacer, boton, fn) {
+  const c = $("#aviso"); c.textContent = ""; clearTimeout(timAviso);
+  const d = document.createElement("div"), s = document.createElement("span"); s.textContent = texto; d.append(s);
+  if (conDeshacer || boton) { const b = document.createElement("button"); b.type = "button"; b.textContent = boton || "Deshacer"; b.onclick = fn || deshacer; d.append(b); }
+  c.append(d); timAviso = setTimeout(() => { c.textContent = ""; }, boton ? 30000 : 8000);
+}
+
+// ---------- la barrita y el campo donde se escribe ----------
+const BOT = [["negrita", "Negrita (Ctrl + B)", "<b>N</b>"], ["cursiva", "Cursiva (Ctrl + I)", "<i>C</i>"], ["subrayado", "Subrayado (Ctrl + U)", "<u>S</u>"], ["tachado", "Tachado", "<s>T</s>"], ["puntos", "Lista con puntos", ic("puntos")], ["nums", "Lista numerada", ic("nums")], ["resaltar", "Resaltar", ic("marca")], ["foto", "Agregar una foto", ic("foto")]];
+const BARRA = BOT.map(([f, t, h]) => `<button type="button" data-b="${f}" title="${t}" aria-label="${t}"${f === "foto" ? "" : ' aria-pressed="false"'}>${h}</button>`).join("");
+const ORDEN = { negrita: "bold", cursiva: "italic", subrayado: "underline", tachado: "strikeThrough", puntos: "insertUnorderedList", nums: "insertOrderedList" };
+const orden = (c, v) => document.execCommand(c, false, v), hay = c => { try { return document.queryCommandState(c); } catch (e) { return false; } };
+const enListaTxt = () => hay("insertUnorderedList") || hay("insertOrderedList");
+const resaltado = () => String(document.queryCommandValue("backColor") || "").replace(/\s/g, "") === AMARILLO.replace(/\s/g, "");
+const edDe = campo => campo.querySelector(".ed");
+const sinTexto = ed => !ed.textContent.trim() && !ed.querySelector("li");
+const leerCampo = campo => Object.assign(canon(edDe(campo)), { fotos: campo._fotos || [] });
+function alFinal(ed) { ed.focus({ preventScroll: true }); const g = getSelection(); g.selectAllChildren(ed); g.collapseToEnd(); }
+function enfocar(ed) { const g = getSelection(); if (document.activeElement !== ed || !ed.contains(g.anchorNode)) alFinal(ed); }
+function pintarBarra() {
+  const ed = document.activeElement; if (!ed || !ed.classList.contains("ed")) return;
+  ed.closest(".campo").querySelectorAll(".barra [aria-pressed]").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === "resaltar" ? resaltado() : hay(ORDEN[b.dataset.b])));
+  if (ed === nota) ed.setAttribute("enterkeyhint", enListaTxt() ? "enter" : "done");
+}
+document.addEventListener("selectionchange", pintarBarra);
+document.addEventListener("mousedown", e => { if (e.target.closest(".barra")) e.preventDefault(); });   // no perder lo seleccionado ni cerrar el teclado
+let campoFoto = null;
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-b],[data-q]"); if (!b) return;
+  const campo = b.closest(".campo"), ed = edDe(campo), f = b.dataset.b;
+  if (b.dataset.q) { campo._fotos = campo._fotos.filter(x => x.id !== b.dataset.q); minis(campo); cambioCampo(campo); enfocar(ed); return; }
+  if (f === "foto") { campoFoto = campo; $("#elige-foto").click(); return; }
+  enfocar(ed); orden("styleWithCSS", f === "resaltar");
+  if (f === "resaltar") { orden("hiliteColor", resaltado() ? "transparent" : AMARILLO); orden("styleWithCSS", false); } else orden(ORDEN[f]);
+  cambioCampo(campo); pintarBarra();
+});
+function minis(campo) {
+  const c = campo.querySelector(".fotos"), l = campo._fotos || []; c.hidden = !l.length;
+  c.innerHTML = l.map(f => `<div class="mini"><img data-foto="${esc(f.id)}" alt="Foto de la nota"><button type="button" data-q="${esc(f.id)}" aria-label="Quitar la foto">${ic("x")}</button></div>`).join(""); verFotos(c);
+}
+function agregarFotos(archivos, campo) {
+  const id = campo === $("#nueva") ? null : editando;
+  const trabajo = (campo._espera || Promise.resolve()).then(async () => {
+    for (const a of archivos) {
+      let f; try { const p = await achicar(a); f = { id: nid(), w: p.w, h: p.h }; await FO.guarda({ id: f.id, blob: p.blob }); }
+      catch (e) { aviso(e && e.name === "QuotaExceededError" ? "No queda espacio en este equipo para esa foto." : "No pude leer esa foto. Prueba con otra."); continue; }
+      if (campo.isConnected) { (campo._fotos = campo._fotos || []).push(f); minis(campo); cambioCampo(campo); }
+      else if (id && I.has(id)) cambiar(con(id, { fotos: lista(I.get(id).fotos).concat(f) }), "Foto agregada");
+    }
+  });
+  campo._espera = trabajo; trabajo.finally(() => { if (campo._espera === trabajo) campo._espera = null; });
+  return trabajo;
+}
+$("#elige-foto").addEventListener("change", e => { const l = [...e.target.files]; e.target.value = ""; if (l.length && campoFoto) agregarFotos(l, campoFoto); });
+
+// "- " o "1. " al empezar una línea: comienza la lista
+function listaSola(ed) {
+  const g = getSelection(), n = g.anchorNode; if (!g.isCollapsed || !n || n.nodeType !== 3 || !ed.contains(n) || enListaTxt()) return;
+  const m = /^(?:([-*•])|1[.)])[ \u00a0]$/.exec(n.data.slice(0, g.anchorOffset)); if (!m) return;
+  for (let x = n; x !== ed && !/^(DIV|P)$/.test(x.nodeName); x = x.parentNode) { const p = x.previousSibling; if (p && !/^(BR|DIV|P|UL|OL)$/.test(p.nodeName) && p.textContent) return; }
+  g.setBaseAndExtent(n, 0, n, g.anchorOffset); orden("delete"); orden(m[1] ? "insertUnorderedList" : "insertOrderedList"); pintarBarra();
+}
+// Pegar: siempre como texto simple. Si son varias líneas, se pregunta.
+let pega = null;
+function pegar(campo, texto) {
+  const t = texto.replace(/\r\n?/g, "\n").replace(/^\s*\n|\s+$/g, ""), l = t.split("\n").filter(x => x.trim());
+  if (!l.length) return;
+  if (l.length === 1) { orden("insertText", l[0]); return; }
+  const g = getSelection(); pega = { campo, t, l, r: g.rangeCount ? g.getRangeAt(0).cloneRange() : null };
+  ventana(`Pegaste ${l.length} líneas`, op("pega-una", "Una sola nota", "Todo junto, en esta nota") + op("pega-varias", "Una nota por línea", `Se crean ${l.length} notas`));
+}
+function pegarJunto() {
+  const { campo, t, l, r } = pega, ed = edDe(campo); pega = null; if (!campo.isConnected) return;
+  alFinal(ed); if (r && ed.contains(r.startContainer)) { const g = getSelection(); g.removeAllRanges(); g.addRange(r); }
+  if (enListaTxt()) l.forEach((x, i) => { if (i) orden("insertParagraph"); orden("insertText", x.replace(MARCA, "")); });
+  else orden("insertHTML", deTexto(t));
+  cambioCampo(campo);
+}
+function pegarSeparado() {
+  const l = pega.l.map(x => x.replace(MARCA, "").trim()).filter(Boolean), ya = Date.now(); pega = null; if (editando) cerrarEdicion();
+  cambiar(l.map((x, i) => { const n = Object.assign(enBlanco(ya - i), { texto: x }); return [n.id, n]; }), `Se agregaron ${l.length} notas`);
+}
+function cambioCampo(campo) { const ed = edDe(campo); ed.classList.toggle("vacia", !ed.textContent && !ed.querySelector("li")); if (ed === nota) alEscribir(); }
+document.addEventListener("input", e => { if (!e.target.classList || !e.target.classList.contains("ed")) return; if (/^insert(Text|CompositionText)$/.test(e.inputType || "")) listaSola(e.target); cambioCampo(e.target.closest(".campo")); });
+const traido = (e, dt) => { const campo = e.target.closest && e.target.closest(".campo"); if (!campo || !dt) return; e.preventDefault(); const t = dt.getData("text/plain"), f = [...dt.files].filter(x => x.type.startsWith("image/")); if (t) { enfocar(edDe(campo)); pegar(campo, t); } else if (f.length) agregarFotos(f, campo); };
+document.addEventListener("paste", e => traido(e, e.clipboardData));
+document.addEventListener("drop", e => traido(e, e.dataTransfer));
+document.addEventListener("beforeinput", e => {
+  const ed = e.target; if (!ed.classList || !ed.classList.contains("ed")) return;
+  if (/^insert/.test(e.inputType) && e.data && /\n./.test(e.data)) { e.preventDefault(); pegar(ed.closest(".campo"), e.data); }   // el portapapeles de algunos teclados de celular
+  else if (e.inputType === "insertParagraph" && ed === nota && !enListaTxt()) { e.preventDefault(); $("#nueva").requestSubmit(); }
+  else if (/^format(?!(Bold|Italic|Underline|StrikeThrough)$)/.test(e.inputType)) e.preventDefault();
+});
+document.addEventListener("keydown", e => {
+  const ed = e.target; if (!ed.classList || !ed.classList.contains("ed") || e.key !== "Enter" || e.isComposing) return;
+  if (e.ctrlKey || e.metaKey) { e.preventDefault(); if (ed === nota) $("#nueva").requestSubmit(); else cerrarEdicion(); }
+  else if (enListaTxt()) return;                                               // sigue la lista; en un punto vacío, sale de ella
+  else if (e.shiftKey) { e.preventDefault(); orden("insertParagraph"); cambioCampo(ed.closest(".campo")); }
+  else if (ed === nota) { e.preventDefault(); $("#nueva").requestSubmit(); }
+});
+try { orden("defaultParagraphSeparator", "div"); } catch (e) {}
+
+// ---------- escribir una nota nueva ----------
+const nota = $("#nota"), fNueva = $("#nueva"), barraN = fNueva.querySelector(".barra"); barraN.innerHTML = BARRA;
+let hayVoz = false, callado = false;
+const hayNota = () => !sinTexto(nota) || !!(fNueva._fotos || []).length;
+function alEscribir() {
+  const si = hayNota(); $("#guardar").hidden = !si; $("#dictar").hidden = si && !oyendo || !hayVoz; if (si) barraN.hidden = false;
+  ponerLS("mimapa_borrador2", si ? JSON.stringify({ h: nota.innerHTML, fotos: fNueva._fotos || [] }) : "");
+}
+function enfocarNota() { callado = true; nota.focus({ preventScroll: true }); callado = false; }
+nota.addEventListener("focus", () => { if (!callado) barraN.hidden = false; });
+nota.addEventListener("pointerdown", () => { barraN.hidden = false; });
+fNueva.addEventListener("focusout", () => setTimeout(() => { if (!fNueva.contains(document.activeElement) && !hayNota() && !fNueva._espera && document.hasFocus() && !dlg.open) barraN.hidden = true; }, 200));
+fNueva.addEventListener("submit", async e => {
+  e.preventDefault(); if (fNueva._espera) await fNueva._espera;
+  const d = leerCampo(fNueva); if (!d.texto && !d.fotos.length) return;
+  if (oyendo) oyendo.stop();
+  nota.innerHTML = ""; fNueva._fotos = []; minis(fNueva); cambioCampo(fNueva); barraN.hidden = true; nueva(d); enfocarNota();
+});
+
+let oyendo = null;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SR) {
+  hayVoz = true;
+  $("#dictar").onclick = () => {
+    if (oyendo) { oyendo.stop(); return; }
+    const r = new SR(); r.lang = "es-PE";
+    r.onresult = x => { const t = [...x.results].map(y => y[0].transcript).join(" ").trim(); if (t) { alFinal(nota); orden("insertText", (nota.textContent && !/\s$/.test(nota.textContent) ? " " : "") + t); } };
+    r.onerror = x => { if (x.error === "not-allowed" || x.error === "service-not-allowed") aviso("El navegador no dejó usar el micrófono."); else if (x.error === "network") aviso("Para dictar necesitas internet."); };
+    r.onend = () => { oyendo = null; $("#dictar").classList.remove("oye"); $("#dictar").setAttribute("aria-label", "Dictar con la voz"); alEscribir(); alFinal(nota); };
+    try { r.start(); oyendo = r; $("#dictar").classList.add("oye"); $("#dictar").setAttribute("aria-label", "Terminar de dictar"); } catch (e) { oyendo = null; }
+  };
+}
+
+// ---------- cambiar una nota ----------
+const leerEdicion = () => { const c = $("#edita"); return c ? Object.assign(leerCampo(c.closest(".campo")), { r: $("#repite").value }) : null; };
+function aplicarEdicion(id, d) {   // true si cambió algo; si quedó vacía, la nota sigue como estaba
+  const n = I.get(id); if (!n || !d || (!d.texto && !d.fotos.length)) return false;
+  const c = poner(n, d), ve = x => JSON.stringify([x.texto, forma(x), lista(x.fotos).map(f => f.id), x.r || ""]);
+  if (ve(c) === ve(n)) return false; cambiar([[id, c]], "Nota cambiada"); return true;
+}
+function cerrarEdicion() {
+  const id = editando, d = leerEdicion(); editando = null; ponerLS("mimapa_edicion", ""); if (id && !aplicarEdicion(id, d)) pintar();
+}
+const ACC = {
+  tachar: id => { const x = !tachada(I.get(id)); cambiar(con(id, { x, xd: x ? hoy() : undefined }), x ? "Nota tachada" : "La nota volvió a la lista"); },
+  estrella: id => { const f = !I.get(id).f; cambiar(con(id, { f }), f ? "Marcada como importante" : "Ya no es importante"); },
+  editar: id => {
+    editando = id; pintar(); const ed = $("#edita"), campo = ed.closest(".campo"); ed.innerHTML = paraEditar(I.get(id)); campo._fotos = clon(lista(I.get(id).fotos)); minis(campo);
+    alFinal(ed); ed.closest(".edita").scrollIntoView({ block: "nearest" }); pintarBarra();
+  },
+  foto: (id, b) => { ventana("Foto", `<img class="grande" data-foto="${esc(b.dataset.f)}" alt="Foto de la nota">`); verFotos(dlg); },
+  borrar: id => { editando = null; ponerLS("mimapa_edicion", ""); cambiar(con(id, { del: Date.now() }), "Nota en la papelera"); },
+  recuperar: id => { const n = clon(I.get(id)); delete n.del; cambiar([[id, n]], "Nota recuperada"); },
+  listo: () => cerrarEdicion(),
+  plegar: () => { tachadasAb = !tachadasAb; pintar(); },
+  volver: () => { location.hash = ""; }
+};
+$("#lista").addEventListener("click", e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const { a, id } = b.dataset;
+  if (editando && a !== "borrar" && a !== "listo") cerrarEdicion();
+  if (id && !I.has(id)) { pintar(); return; }
+  ACC[a](id, b);
+});
+$("#lista").addEventListener("keydown", e => {
+  if (e.target.id === "edita" && e.key === "Escape") { e.preventDefault(); cerrarEdicion(); }
+  if (e.target.classList.contains("texto") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.target.click(); }
+});
+
+// ---------- buscar, deshacer, teclado ----------
+let buscando = false;
+const cajaQ = $("#q");
+cajaQ.addEventListener("input", () => { if (editando) cerrarEdicion(); q = cajaQ.value; if (vista !== "notas") location.hash = ""; pintar(); });
+function abrirBusca() { if (matchMedia("(max-width:699px)").matches) buscando = true; pintar(); cajaQ.focus(); }
+function cerrarBusca() { buscando = false; q = cajaQ.value = ""; pintar(); }
+$("#abre-busca").onclick = abrirBusca; $("#cierra-busca").onclick = cerrarBusca;
+cajaQ.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); cerrarBusca(); cajaQ.blur(); } });
+$("#deshacer").onclick = deshacer;
+addEventListener("keydown", e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey || $("#dlg").open) return;
+  const k = e.key.toLowerCase(), c = document.activeElement;
+  if (k === "z" && !e.shiftKey && !(c && (c.value || c.isContentEditable && (c === $("#edita") || hayNota())))) { e.preventDefault(); deshacer(); }
+  if (k === "k" || k === "f" && vista === "notas") { e.preventDefault(); abrirBusca(); }
+});
+function ruta() {
+  if (editando) cerrarEdicion();
+  const h = location.hash.slice(1); vista = h === "papelera" || h === "plan" ? h : "notas"; pendiente = true;
+  if (vista !== "notas" && (q || buscando)) { buscando = false; q = cajaQ.value = ""; }
+  pintar(); scrollTo(0, 0);
+}
+addEventListener("hashchange", ruta);
+
+// ======================================================================
+//  MENÚ Y VENTANAS
+// ======================================================================
+const dlg = $("#dlg");
+function ventana(titulo, html, menu) {
+  dlg.className = menu ? "menu" : ""; dlg.setAttribute("aria-label", titulo);
+  dlg.innerHTML = `<div class="dentro"><div class="cab"><h2>${titulo}</h2><button class="icono" type="button" data-m="cerrar" aria-label="Cerrar">${ic("x")}</button></div>${html}</div>`;
+  if (!dlg.open) dlg.showModal();
+}
+const op = (m, t, s) => `<button class="op" type="button" data-m="${m}"><b>${t}</b><span>${s}</span></button>`;
+const noche = () => document.documentElement.dataset.modo === "noche";
+function abrirMenu() {
+  if (editando) cerrarEdicion();
+  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("plan", "Plan anterior", "Todo lo que ya tenías, para leer") + op("modo", noche() ? "Modo día" : "Modo noche", "Cambia los colores de la pantalla") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo"), true);
+}
+function vSync(msg, mal) {
+  ventana("Celular y PC", SY.token
+    ? `<div class="cuerpo"><p>${esc(estadoSync())}.</p><p class="gris">Lo que escribes en un equipo aparece en el otro en unos segundos.</p>${SY.estado === "token" ? `<p>Tu clave de GitHub ya no sirve. Desconecta este equipo y conéctalo con una clave nueva. No pierdes tus notas.</p>` : `<button class="azul" type="button" data-m="sync-ya">Actualizar ahora</button>`}<button class="enlace" type="button" data-m="sync-salir">Desconectar este equipo</button></div>`
+    : `<form class="cuerpo" id="f-sync"><p>Se hace una vez en cada equipo. Necesitas una cuenta de GitHub, que es gratis.</p><ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Mi%20Mapa" target="_blank" rel="noopener">Crea tu clave en GitHub</a>. En “Expiration” elige “No expiration” y, abajo, toca “Generate token”.</li><li>Copia la clave y pégala aquí.</li></ol><label style="width:100%">Tu clave<input id="clave" type="password" autocomplete="off" placeholder="ghp_…"></label><p id="msg" role="status" class="${mal ? "mal" : "gris"}">${esc(msg || "La clave es como una contraseña: no se la pases a nadie.")}</p><button class="azul" type="submit">Conectar</button></form>`);
+}
+function vTraer() {
+  const cs = copias();
+  ventana("Traer una copia", `<div class="cuerpo"><p>Se agregan las notas que te falten. No se borra ni cambia ninguna.</p><button class="azul" type="button" data-m="archivo">Elegir un archivo</button>${cs.length ? `<p class="gris">O vuelve a traer las notas de un día. Este equipo guarda los últimos 7.</p>` : ""}</div>${cs.map((c, i) => op("dia-" + i, fecha(c.fecha), lista(c.I).filter(n => !n.del).length + " notas")).join("")}`);
+}
+const MEN = {
+  cerrar: () => dlg.close(), "pega-una": () => { dlg.close(); pegarJunto(); }, "pega-varias": () => { dlg.close(); pegarSeparado(); },
+  papelera: () => { dlg.close(); location.hash = "papelera"; }, plan: () => { dlg.close(); location.hash = "plan"; },
+  modo: () => { const m = noche() ? "dia" : "noche"; let t = {}; try { t = JSON.parse(leerLS("mimapa_tema") || "{}") || {}; } catch (e) {} t.modo = m; ponerLS("mimapa_tema", JSON.stringify(t)); document.documentElement.dataset.modo = m; colorBarra(); dlg.close(); },
+  sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
+  "sync-ya": () => { sincronizar(); dlg.close(); aviso("Actualizando…"); },
+  "sync-salir": () => { Object.assign(SY, { token: "", gist: "", etag: "", huella: "", estado: "off" }); guardarSY(); dlg.close(); aviso("Este equipo quedó desconectado. Tus notas siguen aquí."); }
+};
+dlg.addEventListener("click", e => {
+  if (e.target === dlg) { dlg.close(); return; }
+  const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m;
+  if (m.startsWith("dia-")) { const c = copias()[+m.slice(4)]; dlg.close(); if (c) traer(c).catch(() => aviso("No pude traer esa copia.")); } else MEN[m]();
+});
+dlg.addEventListener("submit", async e => {
+  e.preventDefault(); const c = $("#clave").value.trim(), b = e.target.querySelector("[type=submit]");
+  if (!/^(ghp_|github_pat_)\w{20,}$/.test(c)) { vSync("Esa clave no parece de GitHub. Debe empezar con ghp_", true); return; }
+  b.disabled = true; $("#msg").className = "gris"; $("#msg").textContent = "Conectando…";
+  try { await conectar(c); dlg.close(); aviso("Listo, este equipo quedó conectado"); }
+  catch (x) { vSync(x && x.status === 401 ? "GitHub no aceptó esa clave. Revisa que esté completa." : x && (x.status === 403 || x.status === 404) ? "A esa clave le falta el permiso “gist”. Crea otra con el enlace de arriba." : "No pude conectar. Revisa tu internet y prueba otra vez.", true); }
+});
+$("#abre-menu").onclick = abrirMenu;
+$("#archivo").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; dlg.close(); try { await traer(JSON.parse(await f.text())); } catch (x) { aviso("Ese archivo no es una copia de Mi Mapa."); } });
+function colorBarra() { $('meta[name="theme-color"]').content = noche() ? "#12161B" : "#F5F7FA"; }
+
+// ======================================================================
+//  CELULAR Y PC: sincroniza con un gist secreto del GitHub de la persona.
+//  Gana siempre el cambio más nuevo de cada nota; nunca se reemplaza todo de golpe.
+// ======================================================================
+const SY = { token: "", gist: "", etag: "", huella: "", estado: "off", enCurso: false, otra: false };
+try { const g = JSON.parse(leerLS("mimapa_sync") || "{}"); SY.token = g.token || ""; SY.gist = g.gist || ""; } catch (e) {}
+const guardarSY = () => ponerLS("mimapa_sync", JSON.stringify({ token: SY.token, gist: SY.gist }));
+const estadoSync = () => ({ ok: "Conectados y al día", offline: "Sin internet: se actualiza al volver", token: "Revisa tu clave de GitHub", error: "No se pudo actualizar, reintentando" }[SY.estado] || "Actualizando…");
+async function gh(ruta, opt = {}) {
+  const h = { Authorization: "Bearer " + (opt.token || SY.token), Accept: "application/vnd.github+json" };
+  if (opt.body) h["Content-Type"] = "application/json";
+  if (opt.etag) h["If-None-Match"] = opt.etag;
+  const r = await fetch("https://api.github.com" + ruta, { method: opt.method || "GET", headers: h, body: opt.body, cache: "no-store" });
+  if (r.status === 304) return { igual: true };
+  if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
+  if (r.status === 204) return {};
+  return { j: await r.json(), etag: r.headers.get("ETag") || "" };
+}
+function huella(p) {
+  let s = (p.E && p.E._m) || 0; const b = Object.values(p.B || {});
+  for (const l of [p.T, p.I, p.TB]) lista(l).forEach(x => s += x._m || 0); b.forEach(v => s += v);
+  return [s, lista(p.T).length, lista(p.I).length, lista(p.TB).length, b.length].join(":");
+}
+async function contenido(g) {
+  const f = g.files && g.files["mimapa.json"]; if (!f) return null;
+  const txt = f.truncated && f.raw_url ? await (await fetch(f.raw_url, { cache: "no-store" })).text() : f.content;
+  return JSON.parse(txt);   // si está dañado, falla: así no se pisa lo del otro equipo
+}
+async function buscarGist(token) {
+  for (let pag = 1; pag <= 10; pag++) {
+    const { j } = await gh(`/gists?per_page=100&page=${pag}`, { token }), g = lista(j).find(x => x.files && x.files["mimapa.json"]);
+    if (g) return g.id; if (lista(j).length < 100) break;
+  }
+  return "";
+}
+function fusionar(r) {
+  let c = false;
+  for (const [k, t] of Object.entries(r.B || {})) if (!(B[k] >= t)) { B[k] = t; c = true; }
+  if (!vacioE(r.E) && (vacioE(E) || (r.E._m || 0) > (E._m || 0))) { E = clon(r.E); c = true; }
+  for (const [p, m, l] of [["t:", T, r.T], ["i:", I, r.I], ["b:", TB, r.TB]]) {
+    for (const x of lista(l)) { if (!x || !x.id) continue; const y = m.get(x.id); if ((!y || (x._m || 0) > (y._m || 0)) && !((B[p + x.id] || 0) >= (x._m || 1))) { m.set(x.id, clon(x)); c = true; } }
+    for (const [id, x] of [...m]) if (B[p + id] && B[p + id] >= (x._m || 0)) { m.delete(id); c = true; }
+  }
+  return c;
+}
+async function conectar(token) {
+  const gist = await buscarGist(token);
+  ponerLS("mimapa_antes_de_unir", JSON.stringify(paquete()));   // foto de este equipo antes de juntarlo con el otro
+  Object.assign(SY, { token, gist, etag: "", huella: "", estado: "listo" }); guardarSY();
+  await sincronizar();
+}
+async function sincronizar() {
+  if (!SY.token) return;
+  if (SY.enCurso) { SY.otra = true; return; }
+  if (!navigator.onLine) { SY.estado = "offline"; return; }
+  SY.enCurso = true; const antes = SY.estado, token = SY.token;
+  try {
+    if (!SY.gist) { SY.gist = await buscarGist(); SY.etag = ""; guardarSY(); }
+    if (!SY.gist) {
+      const p = paquete(), h = huella(p), { j, etag } = await gh("/gists", { method: "POST", body: JSON.stringify({ description: "Mi Mapa · tus datos (no borrar)", public: false, files: { "mimapa.json": { content: JSON.stringify(p) } } }) });
+      if (SY.token !== token) return;
+      SY.gist = j.id; SY.etag = etag; SY.huella = h; guardarSY();
+    } else {
+      const g = await gh(`/gists/${SY.gist}`, { etag: SY.etag });
+      if (!g.igual) {
+        const r = await contenido(g.j); if (SY.token !== token) return;
+        SY.etag = g.etag; SY.huella = r ? huella(r) : "";
+        if (r && fusionar(r)) { guardarLocal(); pintarDeFuera(); }
+      }
+      if (huella(paquete()) !== SY.huella) {
+        const p = paquete(), h = huella(p), { etag } = await gh(`/gists/${SY.gist}`, { method: "PATCH", body: JSON.stringify({ files: { "mimapa.json": { content: JSON.stringify(p) } } }) });
+        if (SY.token !== token) return;
+        SY.huella = h; SY.etag = etag;
+      }
+    }
+    SY.estado = "ok"; moverFotos();
+  } catch (e) {
+    if (SY.token !== token) return;
+    if (e && e.status === 401) { SY.estado = "token"; if (antes !== "token") aviso("El celular y la PC dejaron de estar conectados. Míralo en el menú, en Celular y PC."); }
+    else if (e && e.status === 404) { SY.gist = ""; SY.etag = ""; guardarSY(); SY.estado = "error"; }
+    else SY.estado = navigator.onLine ? "error" : "offline";
+  } finally { SY.enCurso = false; if (SY.otra) { SY.otra = false; setTimeout(sincronizar, 300); } }
+}
+// Cada foto va en su propio gist y viaja una sola vez; en la nota queda solo dónde está (g).
+let moviendo = false; const sinFoto = new Set();
+async function moverFotos() {
+  if (moviendo) return; moviendo = true; const token = SY.token; let llego = false;
+  try {
+    for (const id of [...I.keys()]) for (const f0 of lista((I.get(id) || {}).fotos)) {
+      if (SY.token !== token) return;
+      const x = await FO.lee(f0.id);
+      if (!f0.g && x && x.blob) {
+        if (!x.g) { const b = await aTexto(x.blob), { j } = await gh("/gists", { method: "POST", body: JSON.stringify({ description: "Mi Mapa · foto (no borrar)", public: false, files: { "foto.txt": { content: b } } }) }); x.g = j.id; await FO.guarda(x); }
+        const n = I.get(id); if (n && lista(n.fotos).some(f => f.id === f0.id)) { const c = clon(n); c.fotos.forEach(f => { if (f.id === f0.id) f.g = x.g; }); escribir(id, c); guardarLocal(); syncPronto(); }
+      } else if (f0.g && !(x && x.blob) && !sinFoto.has(f0.g)) {
+        try { const { j } = await gh("/gists/" + f0.g), a = j.files["foto.txt"], t = a.truncated ? await (await fetch(a.raw_url)).text() : a.content; await FO.guarda({ id: f0.id, blob: aFoto(t), g: f0.g }); llego = true; }
+        catch (e) { if (e && (e.status === 404 || !e.status && navigator.onLine && e.message === "foto")) sinFoto.add(f0.g); else throw e; }
+      }
+    }
+  } catch (e) {} finally { moviendo = false; if (llego) pintarDeFuera(); }
+}
+let timSync;
+function syncPronto() { if (!SY.token) return; clearTimeout(timSync); timSync = setTimeout(sincronizar, 1500); }
+
+// ======================================================================
+//  ARRANQUE
+// ======================================================================
+cargar(); limpiarPapelera(); copiaDiaria(); colorBarra();
+{ // lo que quedó a medio escribir
+  const b = leerJSON("mimapa_borrador2"), viejo = leerLS("mimapa_borrador");
+  if (b && typeof b.h === "string") { const c = canon(inerte(b.h)); nota.innerHTML = c.texto ? paraEditar({ id: "", texto: c.texto, h: c.h, hk: huellaTexto(c.texto) }) : ""; fNueva._fotos = lista(b.fotos); } else if (viejo) nota.innerHTML = enLineas(viejo);
+  ponerLS("mimapa_borrador", ""); minis(fNueva); cambioCampo(fNueva);
+  const ed = leerJSON("mimapa_edicion"); ponerLS("mimapa_edicion", ""); if (ed && I.has(ed.id)) { const c = canon(inerte(ed.h || "")); aplicarEdicion(ed.id, { texto: c.texto, h: c.h, fotos: lista(ed.fotos), r: ed.r }); }
+}
+if (location.hash && !/^#(papelera|plan)$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);   // enlaces de la versión anterior
+ruta();
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && vista === "notas") enfocarNota();
+if (window.visualViewport) visualViewport.addEventListener("resize", () => { const c = $("#edita"); if (c && document.activeElement === c) c.closest(".edita").scrollIntoView({ block: "nearest" }); });   // que el teclado no tape la barrita
+let dia = hoy(); const nuevoDia = () => { if (dia !== hoy()) { dia = hoy(); pintarDeFuera(); } }; setInterval(nuevoDia, 30000);
+setTimeout(() => { barrerFotos().catch(() => {}); if (I.size && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }, 5000);
+// otra ventana de Mi Mapa abierta en este mismo equipo
+addEventListener("storage", e => { if (e.key !== CLAVE || !e.newValue) return; try { if (fusionar(JSON.parse(e.newValue))) pintarDeFuera(); } catch (x) {} });
+document.addEventListener("visibilitychange", () => { if (document.hidden) {   // no se cierra lo que está escribiendo (puede haber ido a sacar una foto), pero queda a salvo
+    if (editando) { const c = $("#edita"); ponerLS("mimapa_edicion", JSON.stringify({ id: editando, h: c.innerHTML, fotos: c.closest(".campo")._fotos || [], r: $("#repite").value })); } clearTimeout(timSync);
+  } else { ponerLS("mimapa_edicion", ""); nuevoDia(); copiaDiaria(); } sincronizar(); });
+addEventListener("focus", sincronizar); addEventListener("online", sincronizar);
+sincronizar(); setInterval(() => { if (!document.hidden && SY.estado !== "token") sincronizar(); }, 8000);
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").then(reg => {
+  const habia = !!navigator.serviceWorker.controller;
+  reg.addEventListener("updatefound", () => { const w = reg.installing; if (w && habia) w.addEventListener("statechange", () => { if (w.state === "activated") aviso("Hay una versión nueva de Mi Mapa", false, "Actualizar", () => location.reload()); }); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
+}).catch(() => {});
+window.__mimapa = { VERSION, I, T, TB, get E() { return E; }, get B() { return B; }, SY, paquete, traer, fusionar, sincronizar, tachada, FO };
+})();
+</script>
+</body>
+</html>
