@@ -105,15 +105,53 @@ section>h2{padding-bottom:6px;border-bottom:1px solid var(--line)}
 .pin{flex:1;min-width:0;width:100%;height:44px;border:0;padding:0 8px 0 4px;background:none;font-size:16px;scroll-margin:90px}
 .pin:focus{background:var(--field);border-radius:10px;box-shadow:inset 0 0 0 2px var(--ac)}
 .agrega{color:var(--mut)}.agrega>.ic{margin:12px 13px 0 1px}
-.caras{display:flex;gap:4px;margin:4px 0 8px;padding:4px;border-radius:12px;background:var(--field)}
-.caras button{flex:1 1 auto;min-width:0;min-height:56px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1.3;font-weight:600;color:var(--mut)}
-.emo{font-size:19px;font-weight:400;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .guia{margin:8px 0 12px;color:var(--mut);font-size:15px}
-.matriz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.cuadro{min-height:132px;padding:10px 10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
-.cuadro h3{font-size:17px;line-height:1.2}.cuadro p{margin:2px 0 6px;font-size:14px;line-height:1.25;color:var(--mut)}
 .va{width:100%;min-height:44px;padding:8px 0;text-align:left;border-radius:0;cursor:inherit;font-size:16px;line-height:1.3}
 .va span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+header{flex-wrap:wrap}
+#volver{order:5;min-height:44px;display:flex;align-items:center;gap:4px;margin-left:-4px;padding-right:6px;font-weight:600;color:var(--ac);white-space:nowrap}
+#volver .ic{width:20px;height:20px}
+#estado{order:6;flex:1 1 100%;min-width:0;min-height:44px;margin:-10px 0 -8px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+#estado span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#estado .ic{width:18px;height:18px}#estado.ojo{color:var(--bad);font-weight:600}#estado .corto{display:none}
+.fuera #estado{flex:0 1 auto;margin:0;margin-left:auto;padding-right:8px}.fuera #estado .corto{display:inline}.fuera #estado .largo{display:none}
+.buscando #volver,.buscando #estado{display:none}
+#recuerda{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--field);font-size:16px}
+#recuerda span{flex:1}#recuerda .enlace{font-weight:700;padding:0 6px}
+.tit button{width:100%;min-height:48px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:10px;font-size:17px}
+.tit>button>.ic:first-child{color:var(--ac)}
+.tit small{margin-left:auto;font-size:14px;font-weight:400;color:var(--mut)}
+.tit .gira{width:18px;height:18px;color:var(--mut);transition:transform .15s}.tit small:empty+.gira{margin-left:0}
+.tit [aria-expanded=true] .gira{transform:rotate(90deg)}
+.sec{border-bottom:1px solid var(--line)}.sec .dent{padding:0 0 10px}
+.prior{margin-bottom:10px}.prior.cerrada .matriz{display:none}
+.matriz{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+.cuadro{min-width:0;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
+.cuadro.ab{padding-bottom:4px}
+.cuadro h3 button{padding-left:8px;gap:8px}.cuadro h3 em{font-style:normal;font-size:14px;font-weight:400;color:var(--mut);white-space:nowrap}.cuadro h3 small{white-space:nowrap}
+.cas{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line);border-radius:0}
+.cas>i{width:22px;flex:none;text-align:right;font-style:normal;font-size:14px;color:var(--mut)}
+.cas .va{flex:1;width:auto;min-width:0;min-height:48px;padding:6px 0}.cas .va span{-webkit-line-clamp:2}
+.vac{flex:1;min-width:0;min-height:48px;text-align:left;font-size:16px;color:var(--mut);cursor:text}
+.cas .av{flex:none;width:72px;height:48px;display:flex;align-items:center;justify-content:flex-end}.av .pill{min-width:62px;text-align:center;padding:3px 6px}
+.aqui{box-shadow:0 0 0 2px var(--ac);border-radius:8px}
+.cas.abierta{flex-wrap:wrap;padding:5px 0;align-items:flex-start}.cas.abierta>i{padding-top:10px}
+.cas textarea{flex:1 1 200px;min-width:0;min-height:42px;max-height:40vh;padding:7px 10px;border:2px solid var(--ac);border-radius:8px;background:var(--sheet);font-size:16px;line-height:1.4;overflow-y:auto;field-sizing:content}
+.bl{margin-top:0}.cas.abierta>.util{flex:1 1 100%;padding-left:24px}
+.util{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.util .enlace{padding:0 8px;font-size:15px}
+.util label{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mut)}.util input{height:40px;border:0;border-radius:8px;padding:0 8px;background:var(--field);font-size:16px}
+.cas .edita{flex:1;min-width:0;border:0;padding:0}
+.sobran{width:100%;min-height:44px;margin:0 0 6px 6px;padding:6px 10px;text-align:left;font-size:15px;font-weight:600;color:var(--ac);background:var(--field)}
+.libre{min-height:44px;border-top:1px solid var(--line)}.libre .va{padding-left:32px}
+.fila{display:flex;align-items:flex-start;gap:4px}.fila>div{flex:1;min-width:0}
+.lapiz{color:var(--mut);margin-right:-10px}.lapiz .ic{width:18px;height:18px}
+.seis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px}
+.seis button{min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px}
+.seis .pill{font-size:16px;min-width:76px;text-align:center}.seis .ic{width:18px;height:18px}
+.elige{padding:0 12px}.elige button{width:100%;min-height:48px;padding:4px 0;display:flex;align-items:center;gap:12px;text-align:left;border-top:1px solid var(--line);border-radius:0}.elige .caja{flex:none}
+.elige [aria-pressed=true] .caja{background:var(--box)}.elige [aria-pressed=true] .caja .ic{display:block}
+.pie{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--sheet)}
+@media (max-width:699px){.seis .pill{background:none;color:inherit}.seis .op0,.seis .op5{color:#fff}.seis .op1,.seis .op2,.seis .op3,.seis .op4{color:#16202C}.seis .op0{background:#C62828}.seis .op1{background:#F57C00}.seis .op2{background:#FFD54F}.seis .op3{background:#81D4FA}.seis .op4{background:#A5D66F}.seis .op5{background:#1B6B35}}
 .luna,[data-modo=noche] .sol{display:block}.sol,[data-modo=noche] .luna{display:none}
 .ncita{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 8px;padding:6px 6px 6px 16px;border:2px solid var(--ac);border-radius:14px;background:var(--sheet)}
 .ncita:focus-within{outline:3px solid var(--ac);outline-offset:1px}
@@ -123,30 +161,20 @@ section>h2{padding-bottom:6px;border-bottom:1px solid var(--line)}
 .cita .texto{padding-left:0;padding-bottom:0}.cita .gris{margin-top:0}
 .autor{display:block;margin-top:8px;font-size:15px;color:var(--mut)}
 .autor input{display:block;width:100%;height:44px;margin-top:4px;padding:0 12px;border:0;border-radius:10px;background:var(--field);color:var(--ink);font-size:17px}
-.mv{border-top:1px solid var(--line);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
+.mv{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 .mv.lejos{opacity:.35}
 .mv.hecha .va span{text-decoration:line-through;color:var(--mut)}
-.hueco{height:4px;margin:3px 0;border-radius:2px;background:var(--ac)}
 .fantasma{position:fixed;z-index:9;left:0;top:0;width:180px;padding:10px 12px;border-radius:12px;background:var(--sheet);color:var(--ink);border:2px solid var(--ac);box-shadow:0 10px 26px rgba(10,20,35,.3);pointer-events:none;font-size:16px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .arrastra,.arrastra *{cursor:grabbing!important}
-.av{min-height:44px;margin:-8px 0 0;display:flex;align-items:center}
 .pill{display:inline-block;padding:3px 11px;border-radius:13px;font-size:14px;font-weight:700;line-height:20px;white-space:nowrap}
 .e0{background:#C62828;color:#fff}.e1{background:#F57C00;color:#16202C}.e2{background:#FFD54F;color:#16202C}.e3{background:#81D4FA;color:#16202C}.e4{background:#A5D66F;color:#16202C}.e5{background:#1B6B35;color:#fff}
 .op.est{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;min-height:48px}
 .op.est .pill{color:inherit;font-size:16px;min-width:72px;text-align:center}.op.est .e0,.op.est .e5{color:#fff}.op.est .e1,.op.est .e2,.op.est .e3,.op.est .e4{color:#16202C}
 .par{display:flex;gap:8px;padding:0 12px 6px}.par button{flex:1;min-height:44px;border-radius:10px;background:var(--field);font-weight:600}
-.eje{align-self:end;font-size:14px;font-weight:700;color:var(--mut)}
-.eje.fila{grid-column:1/-1;margin-top:6px}
-.eje.col{text-align:center}
 .va small{display:block;margin-top:2px;font-size:14px;color:var(--mut)}
 .va small.ya{color:var(--bad);font-weight:600}
-.parte.nosuma{margin-top:18px;border-top:1px solid var(--line)}
 .cuantas{margin:-4px 0 8px;font-size:15px;color:var(--mut)}
 .pista{margin-top:6px;font-size:15px;color:var(--mut)}
-.sueltas{margin-top:18px}.sueltas h3{font-size:15px;color:var(--mut);padding-bottom:6px}
-.caras [aria-pressed=true]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 3px rgba(10,20,35,.18)}
-.cara{display:none;min-width:0}.cara.ve{display:block}
-.cara>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .parte{padding:10px 0 4px;border-bottom:1px solid var(--line)}
 .parte h3{font-size:15px;font-weight:700;color:var(--mut)}
 .parte .texto,.logro .texto{padding-left:0}
@@ -215,24 +243,25 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  header>.icono{width:auto;padding:0 14px;gap:8px;font-weight:600}
  .palabra{display:inline}
  main{padding:32px 24px 110px}
- .doble main{max-width:1080px}
- .caras{display:none}
- .dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:start}
- .cara{display:block}
- .dos{grid-template-rows:auto 1fr}
- .cuadro .mv{display:flex;align-items:flex-start;gap:12px}
- .cuadro .va{flex:1;min-width:0;width:auto}
- .av{margin:0}
- .cara.alta{grid-row:1/3}
- .cara.ancha{grid-column:1/-1}
- .cuadro{padding:14px 18px 8px;min-height:150px}
- .matriz{gap:14px}
- .cara>h2{position:static;width:auto;height:auto;clip-path:none}
+ .doble main{max-width:1640px;padding:14px 28px 110px}
+ #volver{order:0;margin-right:16px}#estado{order:0;max-width:none;margin:0 8px 0 0;flex:none}
+ .matriz{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .cas{min-height:34px}.cas .va,.cas .vac{min-height:34px;padding:4px 0}.cas .av{height:33px;width:66px}
+ .cuadro h3 button{min-height:40px}.cas .va{display:flex;align-items:center;gap:10px}.cas .va small{margin:0;white-space:nowrap}.cas.abierta>.util{flex:none;padding:0}
+ dialog.pop{width:186px;margin:0;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 26px rgba(10,20,35,.22)}
+ dialog.pop::backdrop{background:transparent}
+ .pop .cab,.pop .cuerpo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .seis{display:flex;flex-direction:column;gap:2px;padding:0}
+ .seis button{min-height:40px;padding:0 6px;justify-content:flex-start;gap:10px;font-size:16px;background:none;color:var(--ink)}
+ .seis button:hover,.seis [aria-pressed=true]{background:var(--field)}
  dialog{width:440px;margin:auto;border-radius:16px}
  dialog.menu{width:340px;margin:66px 28px auto auto;border:1px solid var(--line);box-shadow:0 12px 32px rgba(10,20,35,.18)}
  dialog.menu::backdrop{background:transparent}
  .dentro{padding:8px}
 }
+@media (min-width:700px) and (max-width:1199px){#estado .largo{display:none}#estado .corto{display:inline}.palabra{display:none}}
+@media (min-width:1200px){.fuera #estado .largo{display:inline}.fuera #estado .corto{display:none}}
+@media (min-width:1100px){.bl{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}.prior>.tit{display:none}.prior.cerrada .matriz{display:grid}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -248,6 +277,16 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <symbol id="s-est" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
 <symbol id="s-luna" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
 <symbol id="s-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol>
+<symbol id="s-lapiz" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+<symbol id="s-brujula" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+<symbol id="s-trofeo" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 4.500 3.500 4.500M16 6h3.500c0 3-1.500 4.500-3.500 4.500M12 14v4M8.500 20h7"/></symbol>
+<symbol id="s-frase" viewBox="0 0 24 24"><path d="M4 5h16v11h-9l-4 4v-4H4zM8 9h8M8 12h5"/></symbol>
+<symbol id="s-no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></symbol>
+<symbol id="s-cuad" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></symbol>
+<symbol id="s-lista" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></symbol>
+<symbol id="s-nube" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 11a3.500 3.500 0 0 1-.5 7zM9.500 14l2 2 3.500-3.500"/></symbol>
+<symbol id="s-nubeno" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 11a3.500 3.500 0 0 1-.5 7zM12 10.500v3M12 15.800h.01"/></symbol>
+<symbol id="s-atras" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
 <symbol id="s-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="s-puntos" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
 <symbol id="s-nums" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M3.5 5L5 4v5M3.5 15.5c0-2 3-2 3-.2 0 1.200-3 2.700-3 3.700h3"/></symbol>
@@ -257,13 +296,16 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 </defs></svg>
 <header>
  <h1>Mi Mapa</h1>
+ <button id="volver" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#s-atras"/></svg>Volver a mis notas</button>
  <label class="busca"><svg class="ic" aria-hidden="true"><use href="#s-lupa"/></svg><span class="oculto">Buscar en todo</span><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar en todo" autocomplete="off"><button class="icono" id="cierra-busca" type="button" aria-label="Cerrar la búsqueda"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></label>
+ <button id="estado" type="button"></button>
  <button class="icono" id="deshacer" type="button" title="Ctrl + Z" aria-label="Deshacer" disabled><svg class="ic" aria-hidden="true"><use href="#s-des"/></svg><span class="palabra">Deshacer</span></button>
  <button class="icono lupa" id="abre-busca" type="button" aria-label="Buscar"><svg class="ic" aria-hidden="true"><use href="#s-lupa"/></svg></button>
  <button class="icono" id="tema" type="button" aria-label="Modo noche"><svg class="ic luna" aria-hidden="true"><use href="#s-luna"/></svg><svg class="ic sol" aria-hidden="true"><use href="#s-sol"/></svg></button>
  <button class="icono" id="abre-menu" type="button" aria-label="Menú" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#s-menu"/></svg><span class="palabra">Menú</span></button>
 </header>
 <main>
+ <div id="recuerda" hidden><span>Hace 30 días que no guardas una copia de tus notas.</span><button class="enlace" id="rec-si" type="button">Guardar copia</button><button class="icono" id="rec-no" type="button" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></div>
  <form class="nueva campo" id="nueva"><div class="ed vacia" id="nota" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escribe una nota" data-pista="Escribe una nota…" enterkeyhint="done"></div><button class="icono" id="dictar" type="button" aria-label="Dictar con la voz" hidden><svg class="ic" aria-hidden="true"><use href="#s-mic"/></svg></button><button class="azul" id="guardar" type="submit" hidden>Guardar</button><div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto" hidden></div></form>
  <div id="lista"></div>
 </main>
@@ -275,7 +317,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.3";
+const VERSION = "9.4";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -298,8 +340,10 @@ const MES = 30 * 864e5;
 //  r = "dia" | "semana" si se repite, xd = día en que se tachó. "texto" siempre está completo, también sin forma.
 //  Desde la 9.2:  p = [{ id, t, x, d }] son los pasos de la nota (x = hecho, d = qué día se hizo).
 //  av = avance 0 a 4 en Prioridades ("Hecho" es la misma x de tachar, así al destachar vuelve solo), o = lugar dentro de su cuadro.
+//  c = casilla de Prioridades desde la 9.4: cuadro * 100 + lugar (0 a 9; 10 o más = no cabe todavía); -1 = sin ordenar. Reemplaza a u y o.
+//  Nada cambia de casilla solo: ni la estrella ni la fecha la mueven.
 //  k = "cita": una frase, con au = su autor o cita.
-//  fe = para cuándo (cuadro "Ponle fecha"); al llegar el día la nota se muestra en "Hazlo ya", sin guardar nada.
+//  fe = para cuándo (cuadro "Ponle fecha").
 //  u = 1 urgente, 0 no urgente; sin u, la nota aún no está en el cuadro de prioridades (lo importante es f, la estrella).
 //  k = "frase" | "porque" | "quien" | "principios" | "filosofia" | "nosuma" (la brújula, una de cada una, id "br-" + k) o "logro"
 //  (con cu = cuándo y ar = de qué). Van junto a las notas para que copias, deshacer y sincronización las cuiden igual.
@@ -321,10 +365,10 @@ function cargar() {
   E = d.E || {}; B = d.B || {};
   for (const [m, l] of [[I, d.I], [T, d.T], [TB, d.TB]]) lista(l).forEach(x => { if (x && x.id) m.set(x.id, x); });
 }
-let falla = false;
+var falla = false;
 function guardarLocal() {
   const bien = ponerLS(CLAVE, JSON.stringify(paquete()));
-  falla = !bien;
+  falla = !bien; pintarEstado();
   if (falla) aviso("No se pudo guardar en este equipo. Guarda una copia desde el menú.");
 }
 function escribir(id, n) {   // null = borrar del todo
@@ -531,7 +575,7 @@ async function bajarCopia() {
   const a = document.createElement("a"), u = URL.createObjectURL(new Blob([JSON.stringify(p)], { type: "application/json" }));
   a.href = u; a.download = `Mi Mapa ${iso(new Date())}.json`; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 10000);
-  aviso("Copia descargada");
+  ponerLS("mimapa_copia_ult", hoy()); recordar(); aviso("Copia descargada");
 }
 // Traer una copia solo agrega lo que falta. Entiende las copias nuevas y las de las versiones anteriores.
 async function traer(d) {
@@ -603,69 +647,125 @@ function vHalla(b) {
 }
 const frases = n => { const l = []; n.texto.split("\n").forEach(x => { x = x.trim(); if (/^—/.test(x) && l.length) l[l.length - 1] += "\n" + x; else if (x = x.replace(MARCA, "").trim()) l.push(x); }); return l; };   // una por línea; "— Autor" va con la anterior
 // ---------- página de la brújula y los logros: para escribir y leer ----------
+const DEF = matchMedia("(min-width:700px)").matches ? ["prior", "c0", "c1", "c2", "c3", "sueltas", "brujula"] : ["prior", "c0"];
+const SE = Object.assign({}, leerJSON("mimapa_secciones")), abre = k => k in SE ? !!SE[k] : DEF.includes(k);   // qué secciones están abiertas, en este equipo
+function ponSec(k, v) { SE[k] = v; ponerLS("mimapa_secciones", JSON.stringify(SE)); }
+const titulo = (h, k, i, t, n) => `<${h} class="tit"><button type="button" data-a="sec" data-p="${k}" aria-expanded="${abre(k)}">${i}${t}<small>${n}</small><svg class="ic gira" aria-hidden="true"><use href="#s-mas"/></svg></button></${h}>`;
 let borraCita = Object.assign({ t: "", a: "" }, leerJSON("mimapa_borrador_cita"));
-let cara = "brujula", borraLogro = leerLS("mimapa_borrador_logro") || "", irA = "";
+let borraLogro = leerLS("mimapa_borrador_logro") || "", irA = "";
 function vBrujula() {
-  const tx = n => `<div class="texto${n.texto ? "" : " nada"}" role="button" tabindex="0" data-a="editar" data-id="${esc(n.id)}" title="Toca para cambiar">${n.texto ? forma(n) || esc(n.texto) : n.k === "filosofia" ? "Toca aquí para escribir ideas o reglas que te sirven, como la del 80/20" : n.k === "frase" ? "Toca aquí para escribir una o varias frases" : n.k === "nosuma" ? "Toca aquí para escribir hábitos o cosas que decidiste dejar" : "Toca aquí para escribir"}</div>`;
-  const vParte = (k, t) => { const n = parte(k), fr = k === "frase" ? frases(n) : []; return `<div class="parte ${k}"><h3>${fr.length > 1 ? "Mi frase de hoy" : t}</h3>${editando === n.id ? `<div class="edita">${k === "frase" ? `<p class="pista">Escribe una frase por línea. Cada día verás una distinta.</p>` : ""}${editor(n)}</div>` : fr.length > 1 ? `<div class="texto" role="button" tabindex="0" data-a="editar" data-id="br-frase" title="Toca para ver y cambiar todas">${esc(fr[Math.round(Date.parse(hoy()) / 864e5) % fr.length])}</div><p class="cuantas">Tienes ${fr.length} frases. Toca para verlas todas.</p>` : tx(n)}</div>`; };
+  const lap = (n, h) => `<div class="fila"><div>${h}</div><button class="icono lapiz" type="button" data-a="editar" data-id="${esc(n.id)}" aria-label="Cambiar: ${esc(TIT[n.k] || recorte(n.texto, ""))}">${ic("lapiz")}</button></div>`;
+  const tx = n => `<div class="texto${n.texto ? "" : " nada"}" data-a="editar" data-id="${esc(n.id)}">${n.texto ? forma(n) || esc(n.texto) : n.k === "filosofia" ? "Toca aquí para escribir ideas o reglas que te sirven, como la del 80/20" : n.k === "frase" ? "Toca aquí para escribir una o varias frases" : n.k === "nosuma" ? "Toca aquí para escribir hábitos o cosas que decidiste dejar" : "Toca aquí para escribir"}</div>`;
+  const vParte = (k, t) => { const n = parte(k), fr = k === "frase" ? frases(n) : []; return `<div class="parte ${k}">${t ? `<h3>${fr.length > 1 ? "Mi frase de hoy" : t}</h3>` : ""}${editando === n.id ? `<div class="edita">${k === "frase" ? `<p class="pista">Escribe una frase por línea. Cada día verás una distinta.</p>` : ""}${editor(n)}</div>` : fr.length > 1 ? lap(n, `<div class="texto" data-a="editar" data-id="br-frase">${esc(fr[Math.round(Date.parse(hoy()) / 864e5) % fr.length])}</div><p class="cuantas">Tienes ${fr.length} frases. Toca para verlas todas.</p>`) : lap(n, tx(n))}</div>`; };
   const br = BRU.filter(([k]) => k !== "nosuma").map(([k, t]) => vParte(k, t)).join("");
-  const lo = logros().map(n => editando === n.id ? `<li class="edita">${editor(n)}</li>` : `<li class="logro">${tx(n)}${n.cu || n.ar ? `<div class="gris">${esc([n.cu && LARGA(n.cu), n.ar].filter(Boolean).join(" · "))}</div>` : ""}</li>`).join("");
-  const e = x => `<span class="emo" aria-hidden="true">${x}</span>`, c = (k, x, t) => `<button type="button" data-a="cara" data-v="${k}" aria-pressed="${cara === k}">${e(x)}${t}</button>`;
-  return `<section class="otra">${volver}<div class="caras">${c("brujula", "🧭", "Mi brújula")}${c("logros", "🏆", "Logros")}${c("frases", "📖", "Frases")}${c("prior", "🎯", "Prioridades")}</div><div class="dos"><div class="cara alta${cara === "brujula" ? " ve" : ""}"><h2>${e("🧭")} Mi brújula</h2>${br}</div><div class="cara${cara === "logros" ? " ve" : ""}"><h2>${e("🏆")} Logros</h2><form class="nlogro" id="nlogro"><input id="logro" placeholder="Escribe un logro…" aria-label="Escribe un logro" enterkeyhint="done" autocomplete="off" value="${esc(borraLogro)}"><button class="azul" type="submit"${borraLogro.trim() ? "" : " hidden"}>Guardar</button></form>${lo ? `<ul>${lo}</ul>` : `<p class="vacio">Todavía no hay logros. Escribe el primero arriba.</p>`}</div><div class="cara${cara === "frases" ? " ve" : ""}"><h2>${e("📖")} Frases</h2><form class="ncita" id="ncita"><textarea id="cita" rows="1" placeholder="Escribe o pega una frase…" aria-label="Escribe una frase">${esc(borraCita.t)}</textarea><input id="citaau" placeholder="Autor o cita bíblica" aria-label="Autor o cita bíblica" enterkeyhint="done" autocomplete="off" value="${esc(borraCita.a)}"${borraCita.t.trim() ? "" : " hidden"}><button class="azul" type="submit"${borraCita.t.trim() ? "" : " hidden"}>Guardar</button></form>${citas().length ? `<ul>${citas().map(n => editando === n.id ? `<li class="edita">${editor(n)}</li>` : `<li class="cita">${tx(n)}${n.au ? `<div class="gris">${esc(n.au)}</div>` : ""}</li>`).join("")}</ul>` : `<p class="vacio">Todavía no hay frases. Escribe la primera arriba.</p>`}</div><div class="cara ancha${cara === "prior" ? " ve" : ""}"><h2>${e("🎯")} Prioridades</h2>${vMatriz(vParte("nosuma", TIT.nosuma))}</div></div></section>`;
+  const lo = logros().map(n => editando === n.id ? `<li class="edita">${editor(n)}</li>` : `<li class="logro">${lap(n, tx(n) + (n.cu || n.ar ? `<div class="gris">${esc([n.cu && LARGA(n.cu), n.ar].filter(Boolean).join(" · "))}</div>` : ""))}</li>`).join("");
+  const sec = (k, i, t, n, x) => `<div class="sec">${titulo("h2", k, ic(i), t, n)}${abre(k) ? `<div class="dent">${x()}</div>` : ""}</div>`, su = sueltas();
+  return `<section class="bl">${vMatriz()}<div>` + (su.length ? `<div class="sec sueltas">${titulo("h2", "sueltas", ic("lista"), "Sin ordenar", su.length)}${abre("sueltas") ? vSueltas(su) : ""}</div>` : "")
+    + sec("brujula", "brujula", "Mi brújula", "", () => br)
+    + sec("logros", "trofeo", "Logros", logros().length || "", () => `<form class="nlogro" id="nlogro"><input id="logro" placeholder="Escribe un logro…" aria-label="Escribe un logro" enterkeyhint="done" autocomplete="off" value="${esc(borraLogro)}"><button class="azul" type="submit"${borraLogro.trim() ? "" : " hidden"}>Guardar</button></form>${lo ? `<ul>${lo}</ul>` : `<p class="vacio">Todavía no hay logros. Escribe el primero arriba.</p>`}`)
+    + sec("frases", "frase", "Frases", citas().length || "", () => `<form class="ncita" id="ncita"><textarea id="cita" rows="1" placeholder="Escribe o pega una frase…" aria-label="Escribe una frase">${esc(borraCita.t)}</textarea><input id="citaau" placeholder="Autor o cita bíblica" aria-label="Autor o cita bíblica" enterkeyhint="done" autocomplete="off" value="${esc(borraCita.a)}"${borraCita.t.trim() ? "" : " hidden"}><button class="azul" type="submit"${borraCita.t.trim() ? "" : " hidden"}>Guardar</button></form>${citas().length ? `<ul>${citas().map(n => editando === n.id ? `<li class="edita">${editor(n)}</li>` : `<li class="cita">${lap(n, tx(n) + (n.au ? `<div class="gris">${esc(n.au)}</div>` : ""))}</li>`).join("")}</ul>` : `<p class="vacio">Todavía no hay frases. Escribe la primera arriba.</p>`}`)
+    + sec("nosuma", "no", TIT.nosuma, "", () => vParte("nosuma", "")) + `</div></section>`;
 }
-// ---------- prioridades (Eisenhower): las mismas notas, acomodadas por importante y urgente ----------
+// ---------- prioridades (Eisenhower): las mismas notas, en cuatro cuadros de 10 casillas fijas como el PDA ----------
 const CUA = [["Hazlo ya", "Hacer sí o sí", true, 1], ["Ponle fecha", "Ir programando", true, 0], ["Pide ayuda", "Delegar", false, 1], ["Déjalo", "No te suma", false, 0]];
-const enCuadro = n => n.u !== 0 && n.u !== 1 ? -1 : n.f && !n.u && esFecha(n.fe) && n.fe <= hoy() ? 0 : CUA.findIndex(c => c[2] === !!n.f && c[3] === n.u);
-let ubica = "", todasSueltas = false;
 // Los nombres son los mismos de la lista del PDA: no cambiarlos.
 const AV = ["E/P", "E/P 1", "E/p2", "E/p 3", "E/p 4", "Hecho"], avance = n => tachada(n) ? 5 : n.av > 0 && n.av < 5 ? Math.floor(n.av) : 0;
-const num = x => typeof x === "number" && isFinite(x);
-// Orden de un cuadro: lo que llegó hoy por su fecha, lo que la persona acomodó, y después lo demás
-function activas(i) {
-  const pre = n => i === 0 && n.u === 0 ? 0 : num(n.o) ? 1 : 2;
-  return notas().filter(n => !tachada(n) && enCuadro(n) === i).sort((a, b) => pre(a) - pre(b) || (pre(a) === 1 ? a.o - b.o : (a.fe || "9").localeCompare(b.fe || "9")));
+const num = x => typeof x === "number" && isFinite(x), cuadroDe = n => Number.isInteger(n.c) && n.c >= 0 && n.c < 400 ? Math.floor(n.c / 100) : -1;
+let ubica = "", todasSueltas = false, cas = null, elige = null;   // cas = la casilla que se está escribiendo: { i, k, id, v }
+// Lo ordenado hasta la 9.3 (estrella y urgencia) pasa a casillas con la misma cuenta en todos los equipos, sin marcarlo como cambio nuevo.
+function acomodar() {
+  const l = notas().filter(n => n.u === 0 || n.u === 1); if (!l.length) return;
+  if (!leerLS("mimapa_antes_v94")) ponerLS("mimapa_antes_v94", JSON.stringify(paquete()));
+  CUA.forEach((q, i) => {
+    const mias = l.filter(n => !!n.f === q[2] && n.u === q[3]); if (!mias.length) return;
+    const ya = new Set(notas().filter(n => n.u === undefined && cuadroDe(n) === i).map(n => n.c % 100)), sig = () => { let k = 0; while (ya.has(k)) k++; return k; };
+    const orden = (a, b) => (num(a.o) ? 0 : 1) - (num(b.o) ? 0 : 1) || (num(a.o) ? a.o - b.o : (a.fe || "9").localeCompare(b.fe || "9")) || (b.ts || 0) - (a.ts || 0) || (a.id < b.id ? -1 : 1);
+    [...mias.filter(n => !tachada(n)).sort(orden), ...mias.filter(tachada).sort((a, b) => (b.xd || "").localeCompare(a.xd || "") || (a.id < b.id ? -1 : 1))].forEach(n => { const k = sig(), cabe = k < 10 || !tachada(n) && k < 100; n.c = cabe ? i * 100 + k : -1; if (cabe) ya.add(k); delete n.u; delete n.o; });
+  });
 }
-const hechas = i => notas().filter(n => tachada(n) && enCuadro(n) === i).sort((a, b) => (b.xd || "").localeCompare(a.xd || "") || (b._m || 0) - (a._m || 0));
-let todasHechas = false;
-function vMatriz(nosuma) {
-  const va = (n, en) => { const f = tachada(n) ? "" : paraCuando(n), v = avance(n); return `<li class="mv${v === 5 ? " hecha" : ""}" data-id="${esc(n.id)}"><button class="va" type="button" data-a="ubicar" data-id="${esc(n.id)}"><span>${esc(n.texto)}</span>${f ? `<small${n.fe <= hoy() ? ` class="ya"` : ""}>${f}</small>` : ""}</button>${en ? `<button class="av" type="button" data-a="avance" data-id="${esc(n.id)}" aria-label="Avance: ${AV[v]}. Toca para cambiarlo"><span class="pill e${v}">${AV[v]}</span></button>` : ""}</li>`; };
-  const libres = notas().filter(n => !tachada(n) && enCuadro(n) < 0).sort((a, b) => !!b.f - !!a.f), ve = todasSueltas || libres.length < 8 ? libres : libres.slice(0, 5); let ocultas = 0;
-  const cu = i => { const h = hechas(i), x = todasHechas ? h : h.slice(0, 3); ocultas += h.length - x.length; return `<div class="cuadro" data-c="${i}"><h3>${CUA[i][0]}</h3><p>(${CUA[i][1].toLowerCase()})</p><ul class="act">${activas(i).map(n => va(n, 1)).join("")}</ul>${x.length ? `<ul>${x.map(n => va(n, 1)).join("")}</ul>` : ""}</div>`; };
-  const m = cu(0) + cu(1) + `<div class="eje fila">No tan importante</div>` + cu(2) + cu(3);
-  return `<p class="guia">${notas().length ? "Son tus mismas notas. Toca una para elegir su cuadro. Para moverla, mantenla presionada y arrástrala." : "Cuando escribas notas, aquí podrás ordenarlas."}</p><div class="matriz"><div class="eje col">Urgente</div><div class="eje col">Sin apuro</div><div class="eje fila">Importante</div>${m}</div>${ocultas ? `<button class="enlace" type="button" data-a="hechas">Ver todas las hechas</button>` : ""}${libres.length ? `<div class="sueltas" data-c="-1"><h3>Sin ordenar (${libres.length})</h3><ul class="act">${ve.map(n => va(n)).join("")}</ul>${ve.length < libres.length ? `<button class="enlace" type="button" data-a="sueltas">Ver las ${libres.length}</button>` : ""}</div>` : ""}${nosuma}`;
+// Las 10 casillas de un cuadro (s) y lo que no cabe (x). Si dos equipos usaron la misma casilla, la segunda nota va a la primera libre.
+function casillas(i) {
+  const s = Array(10).fill(null), l = notas().filter(n => cuadroDe(n) === i).sort((a, b) => a.c - b.c || (a.ts || 0) - (b.ts || 0) || (a.id < b.id ? -1 : 1)), x = [], resto = [];
+  l.forEach(n => { const k = n.c % 100; if (k < 10 && !s[k]) s[k] = n; else resto.push(n); });
+  resto.forEach(n => { const k = s.indexOf(null); if (k >= 0 && (n.c % 100 < 10 || l.length <= 10)) s[k] = n; else x.push(n); });
+  return { s, x };
+}
+const sueltas = () => notas().filter(n => !tachada(n) && cuadroDe(n) < 0).sort((a, b) => !!b.f - !!a.f);
+const rica = n => !!forma(n) || n.texto.includes("\n") || !!lista(n.fotos).length;   // con forma, varias líneas o fotos: se cambia con la barrita, para no perder nada
+function vaBoton(n, p) { const f = tachada(n) ? "" : paraCuando(n); return `<button class="va" type="button" data-a="${p ? "escribir" : "ubicar"}" data-id="${esc(n.id)}"${p ? ` data-p="${p}"` : ""}><span>${esc(n.texto)}</span>${f ? `<small${n.fe <= hoy() ? ` class="ya"` : ""}>${f}</small>` : ""}</button>`; }
+const util = (n, i) => n ? `<div class="util"><button class="enlace" type="button" data-a="vaciar" data-id="${esc(n.id)}">Vaciar</button><button class="enlace" type="button" data-a="ubicar" data-id="${esc(n.id)}">Mover</button>${i === 1 ? `<label>Para el <input type="date" data-fe="${esc(n.id)}" value="${esFecha(n.fe) ? n.fe : ""}"></label>` : ""}</div>` : "";
+function vCasilla(n, i, k) {
+  const p = `${i}-${k}`, c = `<i aria-hidden="true">${k + 1}</i>`, ab = cas && cas.i === i && cas.k === k;
+  if (ab) return `<li class="cas abierta" data-s="${k}">${c}<textarea id="cas" rows="1" enterkeyhint="done" placeholder="Escribe aquí" aria-label="Casilla ${k + 1} de ${CUA[i][0]}">${esc(cas.v)}</textarea>${util(n, i)}</li>`;
+  if (!n) return `<li class="cas" data-s="${k}">${c}<button class="vac" type="button" data-a="escribir" data-p="${p}" aria-label="Casilla ${k + 1} de ${CUA[i][0]}, vacía. Toca para escribir"></button></li>`;
+  if (editando === n.id) return `<li class="cas abierta" data-s="${k}">${c}<div class="edita">${editor(n)}${util(n, i)}</div></li>`;
+  const v = avance(n);
+  return `<li class="cas mv${v === 5 ? " hecha" : ""}" data-s="${k}" data-id="${esc(n.id)}">${c}${vaBoton(n, p)}<button class="av" type="button" data-a="avance" data-id="${esc(n.id)}" aria-haspopup="dialog" aria-label="Avance: ${AV[v]}. Toca para cambiarlo"><span class="pill e${v}">${AV[v]}</span></button></li>`;
+}
+function vMatriz() {
+  const q = CUA.map((c, i) => { const { s, x } = casillas(i), ab = abre("c" + i), n = s.filter(Boolean).length + x.length;
+    return `<div class="cuadro${ab ? " ab" : ""}" data-c="${i}">${titulo("h3", "c" + i, "", `${c[0]}<em>${c[1].toLowerCase()}</em>`, `${n} de 10`)}${x.length ? `<button class="sobran" type="button" data-a="elegir" data-p="${i}">Tienes ${n} notas aquí. Elige cuáles 10 van</button>` : ""}${ab ? `<ul>${s.map((m, k) => vCasilla(m, i, k)).join("")}</ul>` : ""}</div>`; });
+  return `<div class="prior${abre("prior") ? "" : " cerrada"}">${titulo("h2", "prior", ic("cuad"), "Prioridades", "")}<div class="matriz">${q.join("")}</div></div>`;
+}
+function vSueltas(l) {
+  const ve = todasSueltas || l.length < 8 ? l : l.slice(0, 6);
+  return `<ul>${ve.map(n => `<li class="mv libre" data-id="${esc(n.id)}">${vaBoton(n)}</li>`).join("")}</ul>${ve.length < l.length ? `<button class="enlace" type="button" data-a="sueltas">Ver las ${l.length}</button>` : ""}`;
 }
 function ponerAvance(i) {
   const n = I.get(ubica); dlg.close(); if (!n || avance(n) === i) return;
   cambiar(con(n.id, i === 5 ? { x: true, xd: hoy() } : { x: false, xd: undefined, av: i }), i === 5 ? "Hecho" : "Avance: " + AV[i]);
 }
-// Deja la nota id en el lugar idx del cuadro i. Cambia solo las notas necesarias, para no pisar lo escrito en el otro equipo.
-function soltar(id, i, idx) {
-  const n = I.get(id); if (!n) { pintar(); return; } const y = enCuadro(n), c = clon(n);
-  if (i < 0) { if (y < 0) { pintar(); return; } delete c.u; delete c.o; delete c.fe; cambiar([[id, c]], "Quedó sin ordenar"); return; }
-  const antes = activas(i), l = antes.filter(m => m.id !== id); idx = Math.max(0, Math.min(idx, l.length));
-  if (y === i && !tachada(n) && antes.findIndex(m => m.id === id) === idx) { pintar(); return; }
-  c.f = CUA[i][2]; c.u = CUA[i][3]; if (i > 1 || i === 1 && esFecha(c.fe) && c.fe <= hoy()) delete c.fe;
-  const a = l[idx - 1], b = l[idx], cs = [], vence = i === 0 && l.some(m => m.u === 0); let o = null;
-  if (!vence) { if (!a) o = b && num(b.o) ? b.o - 1 : 1; else if (num(a.o)) { o = b && num(b.o) ? (a.o + b.o) / 2 : a.o + 1; if (b && num(b.o) && !(a.o < o && o < b.o)) o = null; } }
-  if (o !== null) { c.o = o; cs.push([id, c]); }
-  else { l.splice(idx, 0, c); l.forEach((m, k) => { const z = m === c ? c : clon(m); z.o = k + 1; if (i === 0) z.u = 1; if (m === c || z.o !== m.o || z.u !== m.u) cs.push([z.id, z]); }); }
-  cambiar(cs, y === i ? "Cambiaste el orden" : `Ahora está en “${CUA[i][0]}”`);
+const casa = (n, c) => { const y = cuadroDe(n), z = Object.assign(clon(n), { c }); delete z.u; delete z.o; if (y === 1 && Math.floor(c / 100) !== 1) delete z.fe; return [n.id, z]; };
+function vaciar(id) {
+  const n = I.get(id); if (!n || cuadroDe(n) < 0) { pintar(); return; }
+  cambiar([casa(n, -1)], tachada(n) ? "Casilla vacía. La nota está en Tachadas" : "Casilla vacía. La nota está en Sin ordenar");
 }
-function subir(d) { const n = I.get(ubica); dlg.close(); if (!n) return; const i = enCuadro(n), k = activas(i).findIndex(m => m.id === n.id); if (k >= 0) soltar(n.id, i, k + d); }
-function ubicar(i, dia) {
-  const n = I.get(ubica); if (!n) { dlg.close(); return; }
-  if (i === 1 && dia === undefined) {
-    ventana("¿Para cuándo?", `<form class="cuerpo" id="f-fecha"><p>Ese día la nota pasa sola a “Hazlo ya”.</p><label style="width:100%">Fecha<input id="dia" type="date" min="${hoy()}" value="${esFecha(n.fe) && n.fe >= hoy() ? n.fe : ""}"></label><button class="azul" type="submit">Listo</button><button class="enlace" type="button" data-m="sin-fecha">Todavía no sé la fecha</button></form>`); return;
+// Pone la nota en la casilla k del cuadro i (sin k, en la primera libre). Las demás se corren solo hasta el hueco más cercano.
+function soltar(id, i, k) {
+  const n = I.get(id); if (!n) { pintar(); return; } if (i < 0) { vaciar(id); return; }
+  const L = casillas(i), s = L.s.slice(), cur = s.findIndex(m => m && m.id === id);
+  if (L.x.length || cur < 0 && !s.includes(null)) { pintar(); aviso(L.x.length ? `Primero elige cuáles 10 van en “${CUA[i][0]}”.` : `El cuadro “${CUA[i][0]}” está lleno. Vacía una casilla primero.`); return; }
+  if (k === undefined) k = cur >= 0 ? cur : s.indexOf(null);
+  if (cur === k) { pintar(); return; }
+  if (cur >= 0) s[cur] = null;
+  if (s[k]) { let h = cur >= 0 ? cur : s.indexOf(null, k); if (h < 0) h = s.lastIndexOf(null, k); for (; h > k; h--) s[h] = s[h - 1]; for (; h < k; h++) s[h] = s[h + 1]; }
+  s[k] = n;
+  cambiar(s.map((m, j) => m && (m === n || m.c !== i * 100 + j) ? casa(m, i * 100 + j) : null).filter(Boolean), cur >= 0 ? "Cambiaste el orden" : `Ahora está en “${CUA[i][0]}”`);
+}
+function subir(d) { const n = I.get(ubica); dlg.close(); if (!n) return; const i = cuadroDe(n), k = i < 0 ? -1 : casillas(i).s.findIndex(m => m && m.id === n.id); if (k >= 0 && k + d >= 0 && k + d < 10) soltar(n.id, i, k + d); }
+const alto = t => { if (t && !CSS.supports("field-sizing", "content")) { t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; } };
+function abrirCas(i, k) {
+  const n = casillas(i).s[k]; if (n && rica(n)) { ACC.editar(n.id); return; }
+  cas = { i, k, id: n ? n.id : "", v: n ? n.texto : "" }; pintar(); const t = $("#cas"); if (!t) { cas = null; return; }
+  alto(t); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); t.closest("li").scrollIntoView({ block: "nearest" });
+}
+function guardarCas() {   // borrar todo el texto vacía la casilla; la nota conserva lo que decía
+  const c = cas, v = c.v.replace(/\s*\n\s*/g, " ").trim(), n = c.id && I.get(c.id); cas = null;
+  if (n) {
+    if (!v) { vaciar(n.id); return; }
+    if (v !== n.texto) { const z = clon(n); z.texto = v; delete z.h; delete z.hk; cambiar([[n.id, z]], "Nota cambiada"); return; }
+  } else if (v) {
+    const s = casillas(c.i).s, k = s[c.k] ? s.indexOf(null) : c.k, z = Object.assign(enBlanco(), { texto: v }); if (k >= 0) z.c = c.i * 100 + k;
+    cambiar([[z.id, z]], k >= 0 ? "Nota guardada" : "El cuadro se llenó desde el otro equipo. La nota está en Sin ordenar"); return;
   }
-  dlg.close(); const c = clon(n), y = enCuadro(n); delete c.fe; if (i !== y) delete c.o;
-  if (i < 0) { delete c.u; cambiar([[n.id, c]], "Quedó sin ordenar"); return; }
-  c.f = CUA[i][2]; c.u = CUA[i][3]; if (dia) c.fe = dia;
-  if (c.f !== !!n.f || c.u !== n.u || (c.fe || "") !== (n.fe || "")) cambiar([[n.id, c]], dia ? `${dia === hoy() ? "Para hoy" : "Para el " + corta(dia)}` : `Ahora está en “${CUA[i][0]}”`);
+  pintar();
 }
-const volver = `<button class="enlace" type="button" data-a="volver">‹ Volver a mis notas</button>`;
+// Si hay más de 10, la persona elige; el resto queda en Sin ordenar
+function elegir(i) {
+  const { s, x } = casillas(i), l = s.filter(Boolean).concat(x); if (!x.length) return; elige = { i, l: l.map(n => n.id), si: new Set(l.slice(0, 10).map(n => n.id)) };
+  ventana(`${CUA[i][0]} tiene ${l.length} notas`, `<div class="cuerpo"><p>Elige las 10 que van. Las otras pasan a Sin ordenar, no se borran.</p></div><div class="elige">${l.map((n, k) => `<button type="button" data-m="el-${k}" aria-pressed="${k < 10}"><span class="caja">${ic("ok")}</span><span>${esc(recorte(n.texto, ""))}</span></button>`).join("")}</div><div class="pie"><span id="van">Elegidas: 10 de 10</span><button class="azul" type="button" data-m="eligio">Listo</button></div>`);
+}
+function marcaElige(k, b) { const id = elige.l[k]; if (elige.si.has(id)) elige.si.delete(id); else elige.si.add(id); b.setAttribute("aria-pressed", elige.si.has(id)); $("#van").textContent = `Elegidas: ${elige.si.size} de 10`; dlg.querySelector("[data-m=eligio]").disabled = elige.si.size > 10; }
+function eligio() {
+  const { i, l, si } = elige, s = casillas(i).s.map(n => n && si.has(n.id) ? n : null), cs = []; dlg.close();
+  l.map(id => I.get(id)).filter(Boolean).forEach(n => { if (!si.has(n.id)) cs.push(casa(n, -1)); else if (!s.includes(n)) { const k = s.indexOf(null); s[k] = n; } });
+  s.forEach((n, k) => { if (n && n.c !== i * 100 + k) cs.push(casa(n, i * 100 + k)); });
+  cambiar(cs, "Listo, las otras están en Sin ordenar"); preguntar();
+}
+function preguntar() { if (vista !== "brujula" || dlg.open) return; const i = CUA.findIndex((c, k) => casillas(k).x.length); if (i >= 0) elegir(i); }
 function vPapelera() {
   const l = [...I.values()].filter(n => n.del).sort((a, b) => b.del - a.del);
-  return `<section class="otra">${volver}<h2>Papelera</h2><p>${l.length ? "Cada nota se borra sola a los 30 días." : "La papelera está vacía."}</p><ul>${l.map(n => `<li class="vieja"><span>${esc(n.texto)}</span><button class="enlace" type="button" data-a="recuperar" data-id="${esc(n.id)}">Recuperar</button></li>`).join("")}</ul></section>`;
+  return `<section class="otra"><h2>Papelera</h2><p>${l.length ? "Cada nota se borra sola a los 30 días." : "La papelera está vacía."}</p><ul>${l.map(n => `<li class="vieja"><span>${esc(n.texto)}</span><button class="enlace" type="button" data-a="recuperar" data-id="${esc(n.id)}">Recuperar</button></li>`).join("")}</ul></section>`;
 }
 
 // ---------- plan anterior (solo lectura) ----------
@@ -710,13 +810,14 @@ function partesPlan() {
 }
 function vPlan() {
   const P = partesPlan();
-  return `<section class="otra">${volver}<h2>Plan anterior</h2><p>${P.length ? "Aquí queda todo lo que ya tenías. Es solo para leer." : "En este equipo no hay un plan anterior."}</p>${P.map(([t, h]) => `<details><summary>${ic("mas")}${esc(t)}</summary><div class="lee">${h}</div></details>`).join("")}</section>`;
+  return `<section class="otra"><h2>Plan anterior</h2><p>${P.length ? "Aquí queda todo lo que ya tenías. Es solo para leer." : "En este equipo no hay un plan anterior."}</p>${P.map(([t, h]) => `<details><summary>${ic("mas")}${esc(t)}</summary><div class="lee">${h}</div></details>`).join("")}</section>`;
 }
 
 let pendiente = false;
 function pintar() {
+  acomodar();
   const act = document.activeElement, enLogro = act && /^(logro|cita|citaau)$/.test(act.id) && act.selectionStart, cual = act && act.id, enLista = act && $("#lista").contains(act) && act.dataset.a ? { a: act.dataset.a, id: act.dataset.id, p: act.dataset.p, i: [...document.querySelectorAll(`#lista [data-a=${act.dataset.a}]`)].indexOf(act) } : null;
-  document.body.classList.toggle("buscando", buscando); document.body.classList.toggle("doble", vista === "brujula");
+  document.body.classList.toggle("buscando", buscando); document.body.classList.toggle("doble", vista === "brujula"); document.body.classList.toggle("fuera", vista !== "notas"); $("#volver").hidden = vista === "notas"; pintarEstado(); recordar();
   $("#nueva").hidden = vista !== "notas" || buscando || !!q.trim();
   $("#cierra-busca").hidden = !buscando && !q;
   $("#deshacer").disabled = !pila.length;
@@ -730,7 +831,7 @@ function pintar() {
     const f = l.find(b => b.dataset.id === enLista.id && b.dataset.p === enLista.p) || l[Math.min(enLista.i, l.length - 1)]; if (f) f.focus({ preventScroll: true });
   }
 }
-function pintarDeFuera() { const a = document.activeElement; if (editando || dr && dr.on || a && a.classList.contains("pin")) return; pintar(); }   // llegó algo del otro equipo: no molestar a quien está escribiendo
+function pintarDeFuera() { const a = document.activeElement; if (editando || cas || dr && dr.on || a && a.classList.contains("pin")) return; pintar(); }   // llegó algo del otro equipo: no molestar a quien está escribiendo
 
 let timAviso;
 function aviso(texto, conDeshacer, boton, fn) {
@@ -902,20 +1003,31 @@ const ACC = {
   paso: (id, b) => { const n = I.get(id), p = pasos(n).find(x => x.id === b.dataset.p); if (!p) return; const x = !hecho(n, p), c = pasos(n).map(y => y.id === p.id ? { id: y.id, t: y.t, x, d: x ? hoy() : undefined } : y), k = Object.assign(clon(n), { p: c }); cambiar([[id, k]], x ? c.every(y => hecho(k, y)) ? "Completaste todos los pasos" : "Paso tachado" : "El paso volvió a la lista"); },
   cambiapaso: (id, b) => { pasoEd = b.dataset.p; abiertos.add(id); pintar(); const i = $(".pin[aria-label='Cambiar el paso']"); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); i.scrollIntoView({ block: "nearest" }); } },
   quitapaso: (id, b) => { pasoEd = ""; ponerPasos(id, pasos(I.get(id)).filter(p => p.id !== b.dataset.p), "Paso quitado"); },
-  hechas: () => { todasHechas = true; pintar(); },
-  avance: id => { const n = I.get(id), v = avance(n); ubica = id; ventana("¿Cómo va?", `<div class="cuerpo"><p>${esc(n.texto.length > 140 ? n.texto.slice(0, 140) + "…" : n.texto)}</p></div>` + AV.map((x, i) => `<button class="op est" type="button" data-m="av-${i}" aria-pressed="${i === v}"><span class="pill e${i}">${x}</span>${i === v ? "✓" : ""}</button>`).join("")); },
-  ubicar: id => { const n = I.get(id), y = enCuadro(n), k = y < 0 ? -1 : activas(y).findIndex(m => m.id === id), t = y < 0 ? 0 : activas(y).length; ubica = id; ventana("¿Dónde va?", `<div class="cuerpo"><p>${esc(n.texto.length > 140 ? n.texto.slice(0, 140) + "…" : n.texto)}</p></div>` + (k >= 0 && t > 1 ? `<div class="par"><button type="button" data-m="sube"${k ? "" : " disabled"}>Subir</button><button type="button" data-m="baja"${k < t - 1 ? "" : " disabled"}>Bajar</button></div>` : "") + CUA.map((c, i) => op("cua-" + i, c[0] + (i === y ? " ✓" : ""), c[1] + ": " + ["importante y urgente", "importante, sin apuro", "urgente, no tan importante", "ni urgente ni importante"][i])).join("") + (y < 0 ? "" : op("cua--1", "Sin ordenar", "La nota sigue en tu lista"))); },
+  sec: (id, b) => { ponSec(b.dataset.p, !abre(b.dataset.p)); pintar(); },
+  escribir: (id, b) => { const [i, k] = b.dataset.p.split("-"); abrirCas(+i, +k); },
+  vaciar: id => { cas = null; vaciar(id); },
+  elegir: (id, b) => elegir(+b.dataset.p),
+  avance: (id, b) => {
+    const n = I.get(id), v = avance(n), q = (b.isConnected ? b : document.querySelector(`.av[data-id="${CSS.escape(id)}"]`)).getBoundingClientRect(); ubica = id;
+    ventana("¿Cómo va?", `<div class="cuerpo"><p>${esc(recorte(n.texto, ""))}</p></div><div class="seis">` + AV.map((x, i) => `<button class="op${i}" type="button" data-m="av-${i}" aria-pressed="${i === v}"><span class="pill e${i}">${x}</span>${i === v ? ic("ok") : ""}</button>`).join("") + "</div>");
+    if (matchMedia("(min-width:700px)").matches) { dlg.className = "pop"; dlg.style.inset = `${Math.max(8, Math.min(innerHeight - dlg.offsetHeight - 8, q.bottom + 4))}px auto auto ${Math.max(8, Math.min(innerWidth - 194, q.right - 186))}px`; }
+    dlg.querySelector(`[data-m=av-${v}]`).focus();
+  },
+  ubicar: id => {
+    const n = I.get(id), y = cuadroDe(n), k = y < 0 ? -1 : casillas(y).s.findIndex(m => m && m.id === id); ubica = id;
+    ventana("¿Dónde va?", `<div class="cuerpo"><p>${esc(recorte(n.texto, ""))}</p></div>` + (k >= 0 ? `<div class="par"><button type="button" data-m="sube"${k ? "" : " disabled"}>Subir</button><button type="button" data-m="baja"${k < 9 ? "" : " disabled"}>Bajar</button></div>` : "")
+      + CUA.map((c, i) => { const l = casillas(i), t = l.s.filter(Boolean).length + l.x.length; return op("cua-" + i, c[0] + (i === y ? " ✓" : ""), `${c[1]} · ${t < 10 ? `${t} de 10` : "lleno"}`); }).join("") + (y < 0 ? "" : op("cua--1", "Sin ordenar", "La nota sigue en tu lista")));
+  },
   sueltas: () => { todasSueltas = true; pintar(); },
-  cara: (id, b) => { cara = b.dataset.v; pintar(); },
-  ir: (id, b) => { irA = b.dataset.v; cara = (I.get(irA) || {}).k === "cita" ? "frases" : irA === "br-nosuma" ? "prior" : /^br-/.test(irA) ? "brujula" : "logros"; location.hash = "brujula"; },
+  ir: (id, b) => { irA = b.dataset.v; ponSec((I.get(irA) || {}).k === "cita" ? "frases" : irA === "br-nosuma" ? "nosuma" : /^br-/.test(irA) ? "brujula" : "logros", true); location.hash = "brujula"; },
   irplan: (id, b) => { irA = b.dataset.v; location.hash = "plan"; },
   plegar: () => { tachadasAb = !tachadasAb; pintar(); },
-  volver: () => { location.hash = ""; }
 };
 function ponerPasos(id, p, texto, mudo) { const c = clon(I.get(id)); if (p.length) c.p = p; else delete c.p; cambiar([[id, c]], texto, mudo); }
 function enfocaPaso(id) { const f = [...document.querySelectorAll(".agrega form")].find(x => x.dataset.id === id); if (f) { f.firstChild.focus({ preventScroll: true }); f.scrollIntoView({ block: "nearest" }); } }
 // Guarda lo escrito en una casilla de paso. true si había algo que guardar.
 function guardarPaso(i = document.activeElement, mudo = true) {
+  if (cas) { guardarCas(); return true; }
   if (!i || !i.classList || !i.classList.contains("pin") || !i.isConnected || i._ya) return false;
   const { id, p } = i.form.dataset, n = I.get(id), t = i.value.trim(); if (!n) return false;
   if (!p) { if (!t) return false; i.value = ""; ponerPasos(id, pasos(n).concat({ id: nid(), t }), "", mudo); return true; }
@@ -942,6 +1054,15 @@ $("#lista").addEventListener("input", e => {
   const t = $("#cita"); borraCita = { t: t.value, a: $("#citaau").value }; ponerLS("mimapa_borrador_cita", JSON.stringify(borraCita));
   $("#citaau").hidden = $("#ncita button").hidden = !t.value.trim(); if (!CSS.supports("field-sizing", "content")) { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
 });
+$("#lista").addEventListener("input", e => { if (e.target.id === "cas" && cas) { cas.v = e.target.value; alto(e.target); } });
+$("#lista").addEventListener("change", e => {
+  const id = e.target.dataset && e.target.dataset.fe, d = e.target.value, n = id && I.get(id); if (!n || d && !(esFecha(d) && d > "2000")) return;
+  cambiar(con(id, { fe: d || undefined }), d ? d === hoy() ? "Para hoy" : "Para el " + corta(d) : "Sin fecha", true);
+});
+$("#lista").addEventListener("focusout", e => {   // al salir de la casilla se guarda sola; se espera un momento para no perder ese toque
+  const li = e.target.closest(".cas.abierta"), c = cas; if (!li || !c) return;
+  setTimeout(() => { if (cas === c && document.hasFocus() && !li.contains(document.activeElement)) guardarCas(); }, 250);
+});
 $("#lista").addEventListener("input", e => { if (e.target.id !== "logro") return; borraLogro = e.target.value; ponerLS("mimapa_borrador_logro", borraLogro); $("#nlogro button").hidden = !borraLogro.trim(); });
 $("#lista").addEventListener("focusout", e => {   // tocar en otro lado también guarda; se dibuja después para no perder ese toque
   if (!e.target.classList.contains("pin") || !e.target.isConnected || !document.hasFocus()) return;
@@ -949,12 +1070,17 @@ $("#lista").addEventListener("focusout", e => {   // tocar en otro lado también
 });
 $("#lista").addEventListener("click", e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
-  const { a, id } = b.dataset; if (a !== "quitapaso") guardarPaso();
+  const { a, id } = b.dataset; if (a !== "quitapaso" && a !== "vaciar") guardarPaso();
   if (editando && a !== "borrar" && a !== "listo") cerrarEdicion();
   if (id && !deId(id)) { pintar(); return; }
   ACC[a](id, b);
 });
 $("#lista").addEventListener("keydown", e => {
+  if (e.target.id === "cas" && !e.isComposing && (e.key === "Enter" || e.key === "Escape")) {
+    e.preventDefault(); const { i, k, id, v } = cas; if (e.key === "Escape") { cas = null; pintar(); } else guardarCas();
+    if (e.key === "Enter" && !id && v.trim() && k < 9 && !casillas(i).s[k + 1]) abrirCas(i, k + 1); else { const b = document.querySelector(`#lista [data-p="${i}-${k}"]`); if (b) b.focus({ preventScroll: true }); }
+    return;
+  }
   if (e.target.id === "autor" && (e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); cerrarEdicion(); return; }
   if (e.target.id === "edita" && e.key === "Escape") { e.preventDefault(); cerrarEdicion(); }
   if (e.target.classList.contains("pin") && e.key === "Escape") { e.preventDefault(); e.target._ya = true; e.target.value = ""; pasoEd = ""; pintar(); }
@@ -964,22 +1090,21 @@ $("#lista").addEventListener("keydown", e => {
 // ---------- mover una nota en Prioridades: arrastrar con el mouse, o mantener presionado con el dedo ----------
 var dr = null, finDr = 0;
 function empiezaDr() {
-  const g = document.createElement("div"), h = document.createElement("li"); g.className = "fantasma"; g.textContent = dr.li.querySelector(".va span").textContent; h.className = "hueco"; h.setAttribute("aria-hidden", "true");
-  dr.on = true; dr.g = g; dr.h = h; document.body.append(g); dr.li.classList.add("lejos"); document.body.classList.add("arrastra");
+  const g = document.createElement("div"); g.className = "fantasma"; g.textContent = dr.li.querySelector(".va span").textContent;
+  dr.on = true; dr.g = g; document.body.append(g); dr.li.classList.add("lejos"); document.body.classList.add("arrastra");
   if (dr.dedo && navigator.vibrate) try { navigator.vibrate(15); } catch (e) {}
   const paso = () => { if (!dr || !dr.on) return; const v = dr.cy < 120 ? -9 : dr.cy > innerHeight - 80 ? 9 : 0; if (v) { scrollBy(0, v); mueveDr(); } requestAnimationFrame(paso); }; mueveDr(); requestAnimationFrame(paso);
 }
 function mueveDr() {
   dr.g.style.transform = `translate(${Math.max(4, Math.min(innerWidth - 184, dr.cx - 60))}px,${dr.cy - (dr.dedo ? 64 : 20)}px)`;
-  const el = document.elementFromPoint(dr.cx, dr.cy), z = el && el.closest(".cuadro,.sueltas"); if (!z) return;
-  const u = z.querySelector("ul.act"), l = [...u.children].filter(x => x !== dr.h && x !== dr.li), k = l.find(x => { const q = x.getBoundingClientRect(); return dr.cy < q.top + q.height / 2; }) || null;
-  if (dr.h.parentNode !== u || dr.h.nextSibling !== k) u.insertBefore(dr.h, k);
+  const el = document.elementFromPoint(dr.cx, dr.cy), z = el && el.closest(".cuadro,.sueltas"), c = z && el.closest("[data-s]") || z;
+  if (dr.z !== c) { if (dr.z) dr.z.classList.remove("aqui"); if (c) c.classList.add("aqui"); dr.z = c; }
 }
 function terminaDr(bien) {
   const d = dr; if (!d) return; dr = null; clearTimeout(d.t); if (!d.on) return;
   finDr = Date.now(); d.g.remove(); document.body.classList.remove("arrastra"); d.li.classList.remove("lejos");
-  const u = d.h.parentNode, i = u ? +u.parentNode.dataset.c : -2, k = u ? [...u.children].filter(x => x !== d.li).indexOf(d.h) : 0; d.h.remove();
-  if (bien && i > -2) soltar(d.li.dataset.id, i, k); else pintar();
+  const z = d.z; if (z) z.classList.remove("aqui");
+  if (bien && z) soltar(d.li.dataset.id, z.closest(".sueltas") ? -1 : +z.closest(".cuadro").dataset.c, z.dataset.s === undefined ? undefined : +z.dataset.s); else pintar();
 }
 $("#lista").addEventListener("pointerdown", e => {
   const li = e.target.closest(".mv"); if (!li || dr || e.button || !e.isPrimary) return;
@@ -996,6 +1121,21 @@ addEventListener("keydown", e => { if (dr && dr.on && e.key === "Escape") termin
 document.addEventListener("touchmove", e => { if (dr && dr.on) e.preventDefault(); }, { passive: false });
 $("#lista").addEventListener("contextmenu", e => { if (dr && dr.dedo && e.target.closest(".mv")) e.preventDefault(); });
 $("#lista").addEventListener("click", e => { if (Date.now() - finDr < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+// ---------- se guardó / celular y PC al día ----------
+function pintarEstado() {
+  const [l, c, mal] = falla ? ["No se pudo guardar aquí", "Sin guardar", 1] : !SY.token ? ["Guardado en este equipo", "Guardado"] : SY.estado === "token" ? ["Guardado aquí · Celular y PC sin conectar", "Sin conectar", 1] : SY.estado === "offline" ? ["Guardado aquí · Sin internet", "Sin internet"] : SY.estado === "error" ? ["Guardado aquí · Falta actualizar el otro equipo", "Falta actualizar"] : SY.estado === "ok" && !SY.pend ? ["Guardado · Celular y PC al día", "Al día"] : ["Guardado aquí · Actualizando…", "Actualizando…"];
+  const b = $("#estado"), h = `${ic(mal ? "nubeno" : "nube")}<span class="largo">${l}</span><span class="corto">${c}</span>`; if (b._h === h) return; b._h = h; b.innerHTML = h; b.className = mal ? "ojo" : ""; b.title = l; b.setAttribute("aria-label", l + ". Ver Celular y PC");
+}
+$("#estado").onclick = () => { guardarPaso(); if (editando) cerrarEdicion(); vSync(); };
+$("#volver").onclick = () => { location.hash = ""; };
+// Una copia cada 30 días: se recuerda una sola vez, hasta la próxima copia
+function recordar() {
+  const u = leerLS("mimapa_copia_ult"); if (!u) { ponerLS("mimapa_copia_ult", hoy()); $("#recuerda").hidden = true; return; }
+  $("#recuerda").hidden = vista !== "notas" || !!q.trim() || buscando || !I.size || Date.parse(hoy()) - Date.parse(u) < MES || leerLS("mimapa_copia_visto") === u;
+}
+$("#rec-si").onclick = () => bajarCopia().catch(() => aviso("No pude hacer la copia."));
+$("#rec-no").onclick = () => { ponerLS("mimapa_copia_visto", leerLS("mimapa_copia_ult")); recordar(); };
 
 // ---------- buscar, deshacer, teclado ----------
 let buscando = false;
@@ -1016,7 +1156,7 @@ function ruta() {
   guardarPaso(); if (editando) cerrarEdicion();
   const h = location.hash.slice(1); vista = h === "papelera" || h === "plan" || h === "brujula" ? h : "notas"; pendiente = true;
   if (vista !== "notas" && (q || buscando)) { buscando = false; q = cajaQ.value = ""; }
-  pintar(); scrollTo(0, 0);
+  pintar(); scrollTo(0, 0); preguntar();
   if (irA) {   // vino de la búsqueda
     const x = vista === "plan" ? [...document.querySelectorAll("#lista details")].find(d => d.textContent.startsWith(irA)) : [...document.querySelectorAll("#lista [data-id]")].find(d => d.dataset.id === irA); irA = "";
     if (x) { if (x.tagName === "DETAILS") x.open = true; scrollTo(0, Math.max(0, x.getBoundingClientRect().top - 130)); (x.firstElementChild && x.tagName === "DETAILS" ? x.firstElementChild : x).focus({ preventScroll: true }); }
@@ -1029,7 +1169,7 @@ addEventListener("hashchange", ruta);
 // ======================================================================
 const dlg = $("#dlg");
 function ventana(titulo, html, menu) {
-  dlg.className = menu ? "menu" : ""; dlg.setAttribute("aria-label", titulo);
+  dlg.className = menu ? "menu" : ""; dlg.style.inset = ""; dlg.setAttribute("aria-label", titulo);
   dlg.innerHTML = `<div class="dentro"><div class="cab"><h2>${titulo}</h2><button class="icono" type="button" data-m="cerrar" aria-label="Cerrar">${ic("x")}</button></div>${html}</div>`;
   if (!dlg.open) dlg.showModal();
 }
@@ -1049,20 +1189,20 @@ function vTraer() {
   ventana("Traer una copia", `<div class="cuerpo"><p>Se agregan las notas que te falten. No se borra ni cambia ninguna.</p><button class="azul" type="button" data-m="archivo">Elegir un archivo</button>${cs.length ? `<p class="gris">O vuelve a traer las notas de un día. Este equipo guarda los últimos 7.</p>` : ""}</div>${cs.map((c, i) => op("dia-" + i, fecha(c.fecha), lista(c.I).filter(n => !n.del).length + " notas")).join("")}`);
 }
 const MEN = {
-  cerrar: () => dlg.close(), "sin-fecha": () => ubicar(1, ""), sube: () => subir(-1), baja: () => subir(1), "pega-una": () => { dlg.close(); pegarJunto(); }, "pega-varias": () => { dlg.close(); pegarSeparado(); },
-  brujula: () => { dlg.close(); cara = "brujula"; if (location.hash === "#brujula") pintar(); else location.hash = "brujula"; },
+  cerrar: () => dlg.close(), eligio, sube: () => subir(-1), baja: () => subir(1), "pega-una": () => { dlg.close(); pegarJunto(); }, "pega-varias": () => { dlg.close(); pegarSeparado(); },
+  brujula: () => { dlg.close(); if (location.hash === "#brujula") pintar(); else location.hash = "brujula"; },
   papelera: () => { dlg.close(); location.hash = "papelera"; },
   sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
   "sync-ya": () => { sincronizar(); dlg.close(); aviso("Actualizando…"); },
-  "sync-salir": () => { Object.assign(SY, { token: "", gist: "", etag: "", huella: "", estado: "off" }); guardarSY(); dlg.close(); aviso("Este equipo quedó desconectado. Tus notas siguen aquí."); }
+  "sync-salir": () => { Object.assign(SY, { token: "", gist: "", etag: "", huella: "", estado: "off", pend: false }); guardarSY(); pintarEstado(); dlg.close(); aviso("Este equipo quedó desconectado. Tus notas siguen aquí."); }
 };
 dlg.addEventListener("click", e => {
   if (e.target === dlg) { dlg.close(); return; }
   const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m;
-  if (m.startsWith("dia-")) { const c = copias()[+m.slice(4)]; dlg.close(); if (c) traer(c).catch(() => aviso("No pude traer esa copia.")); } else if (m.startsWith("av-")) ponerAvance(+m.slice(3)); else if (m.startsWith("cua-")) ubicar(+m.slice(4)); else MEN[m]();
+  if (m.startsWith("dia-")) { const c = copias()[+m.slice(4)]; dlg.close(); if (c) traer(c).catch(() => aviso("No pude traer esa copia.")); } else if (m.startsWith("av-")) ponerAvance(+m.slice(3)); else if (m.startsWith("el-")) marcaElige(+m.slice(3), b); else if (m.startsWith("cua-")) { dlg.close(); const n = I.get(ubica); if (n && cuadroDe(n) !== +m.slice(4)) soltar(ubica, +m.slice(4)); } else MEN[m]();
 });
 dlg.addEventListener("submit", async e => {
-  e.preventDefault(); if (e.target.id === "f-fecha") { const d = $("#dia").value; if (esFecha(d)) ubicar(1, d); else $("#dia").focus(); return; } const c = $("#clave").value.trim(), b = e.target.querySelector("[type=submit]");
+  e.preventDefault(); const c = $("#clave").value.trim(), b = e.target.querySelector("[type=submit]");
   if (!/^(ghp_|github_pat_)\w{20,}$/.test(c)) { vSync("Esa clave no parece de GitHub. Debe empezar con ghp_", true); return; }
   b.disabled = true; $("#msg").className = "gris"; $("#msg").textContent = "Conectando…";
   try { await conectar(c); dlg.close(); aviso("Listo, este equipo quedó conectado"); }
@@ -1077,7 +1217,7 @@ function colorBarra() { $('meta[name="theme-color"]').content = noche() ? "#1216
 //  CELULAR Y PC: sincroniza con un gist secreto del GitHub de la persona.
 //  Gana siempre el cambio más nuevo de cada nota; nunca se reemplaza todo de golpe.
 // ======================================================================
-const SY = { token: "", gist: "", etag: "", huella: "", estado: "off", enCurso: false, otra: false };
+var SY = { token: "", gist: "", etag: "", huella: "", estado: "off", enCurso: false, otra: false };
 try { const g = JSON.parse(leerLS("mimapa_sync") || "{}"); SY.token = g.token || ""; SY.gist = g.gist || ""; } catch (e) {}
 const guardarSY = () => ponerLS("mimapa_sync", JSON.stringify({ token: SY.token, gist: SY.gist }));
 const estadoSync = () => ({ ok: "Conectados y al día", offline: "Sin internet: se actualiza al volver", token: "Revisa tu clave de GitHub", error: "No se pudo actualizar, reintentando" }[SY.estado] || "Actualizando…");
@@ -1127,7 +1267,7 @@ async function conectar(token) {
 async function sincronizar() {
   if (!SY.token) return;
   if (SY.enCurso) { SY.otra = true; return; }
-  if (!navigator.onLine) { SY.estado = "offline"; return; }
+  if (!navigator.onLine) { SY.estado = "offline"; pintarEstado(); return; }
   SY.enCurso = true; const antes = SY.estado, token = SY.token;
   try {
     if (!SY.gist) { SY.gist = await buscarGist(); SY.etag = ""; guardarSY(); }
@@ -1148,13 +1288,13 @@ async function sincronizar() {
         SY.huella = h; SY.etag = etag;
       }
     }
-    SY.estado = "ok"; moverFotos();
+    SY.estado = "ok"; SY.pend = huella(paquete()) !== SY.huella; moverFotos();
   } catch (e) {
     if (SY.token !== token) return;
     if (e && e.status === 401) { SY.estado = "token"; if (antes !== "token") aviso("El celular y la PC dejaron de estar conectados. Míralo en el menú, en Celular y PC."); }
     else if (e && e.status === 404) { SY.gist = ""; SY.etag = ""; guardarSY(); SY.estado = "error"; }
     else SY.estado = navigator.onLine ? "error" : "offline";
-  } finally { SY.enCurso = false; if (SY.otra) { SY.otra = false; setTimeout(sincronizar, 300); } }
+  } finally { SY.enCurso = false; pintarEstado(); if (SY.otra) { SY.otra = false; setTimeout(sincronizar, 300); } }
 }
 // Cada foto va en su propio gist y viaja una sola vez; en la nota queda solo dónde está (g).
 let moviendo = false; const sinFoto = new Set();
@@ -1175,7 +1315,7 @@ async function moverFotos() {
   } catch (e) {} finally { moviendo = false; if (llego) pintarDeFuera(); }
 }
 let timSync;
-function syncPronto() { if (!SY.token) return; clearTimeout(timSync); timSync = setTimeout(sincronizar, 1500); }
+function syncPronto() { if (!SY.token) return; SY.pend = true; pintarEstado(); clearTimeout(timSync); timSync = setTimeout(sincronizar, 1500); }
 
 // ======================================================================
 //  ARRANQUE
@@ -1205,7 +1345,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) naviga
   reg.addEventListener("updatefound", () => { const w = reg.installing; if (w && habia) w.addEventListener("statechange", () => { if (w.state === "activated") aviso("Hay una versión nueva de Mi Mapa", false, "Actualizar", () => location.reload()); }); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
 }).catch(() => {});
-window.__mimapa = { traerBrujula, hecho, VERSION, I, T, TB, get E() { return E; }, get B() { return B; }, SY, paquete, traer, fusionar, sincronizar, tachada, FO };
+window.__mimapa = { casillas, traerBrujula, hecho, VERSION, I, T, TB, get E() { return E; }, get B() { return B; }, SY, paquete, traer, fusionar, sincronizar, tachada, FO };
 })();
 </script>
 </body>
