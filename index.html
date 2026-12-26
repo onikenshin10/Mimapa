@@ -317,7 +317,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.4.1";
+const VERSION = "9.4.2";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -626,10 +626,12 @@ function fila(n) {
   const fs = lista(n.fotos).map(f => `<button class="foto" type="button" data-a="foto" data-id="${id}" data-f="${esc(f.id)}" aria-label="Ver la foto"><img data-foto="${esc(f.id)}" alt="" width="${+f.w || 120}" height="${+f.h || 120}"></button>`).join("");
   return `<li class="nota${x ? " tachada" : ""}"><button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button><div class="junto"><div class="texto" role="button" tabindex="0" data-a="editar" data-id="${id}" title="Toca para cambiarla">${forma(n) || t}${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${vPasos(n)}</div><button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button></li>`;
 }
+// Cada nota sale en un solo sitio: la que ocupa una casilla de Prioridades no se repite en Notas. El buscador las encuentra todas.
+const enCasilla = () => new Set(CUA.flatMap((q, i) => casillas(i).s).filter(Boolean).map(n => n.id));
 function vNotas() {
-  const b = plano(q.trim()), ver = notas().filter(n => !b || plano(n.texto).includes(b) || pasos(n).some(p => plano(p.t).includes(b))), mas = b ? vHalla(b) : "";
+  const b = plano(q.trim()), ya = b ? null : enCasilla(), ver = notas().filter(n => !b ? !ya.has(n.id) : plano(n.texto).includes(b) || pasos(n).some(p => plano(p.t).includes(b))), mas = b ? vHalla(b) : "";
   const imp = ver.filter(n => n.f && !tachada(n)), res = ver.filter(n => !n.f && !tachada(n)), tac = ver.filter(tachada), ab = tachadasAb || !!b;
-  if (!ver.length && !mas) return `<p class="vacio">${b ? "No hay nada con esa palabra." : "Todavía no hay notas. Escribe la primera arriba."}</p>`;
+  if (!ver.length && !mas) return `<p class="vacio">${b ? "No hay nada con esa palabra." : ya.size ? "Aquí no hay notas. Las que ordenaste están en Prioridades." : "Todavía no hay notas. Escribe la primera arriba."}</p>`;
   const sec = (t, l) => l.length ? `<section><h2>${t}</h2><ul>${l.map(fila).join("")}</ul></section>` : "";
   return sec("Importante", imp) + sec("Notas", res) + (tac.length ? `<section><button class="pliega" type="button" data-a="plegar" aria-expanded="${ab}">Tachadas (${tac.length})${ic("mas")}</button>${ab ? `<ul>${tac.map(fila).join("")}</ul>` : ""}</section>` : "") + mas;
 }
