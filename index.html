@@ -235,9 +235,9 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 #aviso button{min-height:44px;padding:0 12px;font-weight:700;color:var(--baract)}
 @media (hover:hover){.op:hover,header button:not(:disabled):hover,.marca:hover,.estrella:hover{background:var(--field)}}
 @media (min-width:700px){
- header{padding:14px 28px;gap:4px;background:var(--sheet);border-bottom:1px solid var(--line)}
+ header{flex-wrap:nowrap;padding:14px 28px;gap:4px;background:var(--sheet);border-bottom:1px solid var(--line)}
  header h1,.buscando header h1{display:block;flex:none;margin-right:20px;font-size:22px}
- .busca,.buscando .busca{display:flex;flex:0 1 420px;margin-right:auto}
+ .busca,.buscando .busca{display:flex;flex:1 1 0;min-width:80px;max-width:420px;margin-right:auto}
  .buscando header>.icono{display:flex}
  header>.icono.lupa{display:none}
  header>.icono{width:auto;padding:0 14px;gap:8px;font-weight:600}
@@ -317,7 +317,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.4";
+const VERSION = "9.4.1";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -1180,9 +1180,10 @@ function abrirMenu() {
   ventana("Menú", op("brujula", "Brújula y logros", "Tus frases, tus logros y tus prioridades") + op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo"), true);
 }
 function vSync(msg, mal) {
-  ventana("Celular y PC", SY.token
-    ? `<div class="cuerpo"><p>${esc(estadoSync())}.</p><p class="gris">Lo que escribes en un equipo aparece en el otro en unos segundos.</p>${SY.estado === "token" ? `<p>Tu clave de GitHub ya no sirve. Desconecta este equipo y conéctalo con una clave nueva. No pierdes tus notas.</p>` : `<button class="azul" type="button" data-m="sync-ya">Actualizar ahora</button>`}<button class="enlace" type="button" data-m="sync-salir">Desconectar este equipo</button></div>`
-    : `<form class="cuerpo" id="f-sync"><p>Se hace una vez en cada equipo. Necesitas una cuenta de GitHub, que es gratis.</p><ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Mi%20Mapa" target="_blank" rel="noopener">Crea tu clave en GitHub</a>. En “Expiration” elige “No expiration” y, abajo, toca “Generate token”.</li><li>Copia la clave y pégala aquí.</li></ol><label style="width:100%">Tu clave<input id="clave" type="password" autocomplete="off" placeholder="ghp_…"></label><p id="msg" role="status" class="${mal ? "mal" : "gris"}">${esc(msg || "La clave es como una contraseña: no se la pases a nadie.")}</p><button class="azul" type="submit">Conectar</button></form>`);
+  const roto = SY.token && SY.estado === "token"; if (roto && !msg) { msg = SY.motivo; mal = true; }
+  ventana("Celular y PC", SY.token && !roto
+    ? `<div class="cuerpo"><p>${esc(estadoSync())}.</p>${SY.motivo ? `<p class="mal">${esc(SY.motivo)}</p>` : ""}<p class="gris">Lo que escribes en un equipo aparece en el otro en unos segundos.</p><button class="azul" type="button" data-m="sync-ya">Actualizar ahora</button><button class="enlace" type="button" data-m="sync-salir">Desconectar este equipo</button></div>`
+    : `<form class="cuerpo" id="f-sync"><p>Se hace una vez en cada equipo. Necesitas una cuenta de GitHub, que es gratis.</p><ol><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Mi%20Mapa" target="_blank" rel="noopener">Crea tu clave en GitHub</a>. En “Expiration” elige “No expiration” y, abajo, toca “Generate token”.</li><li>Copia la clave y pégala aquí. Usa la misma en los dos equipos.</li></ol><label style="width:100%">Tu clave<input id="clave" type="password" autocomplete="off" placeholder="ghp_…"></label><p id="msg" role="status" class="${mal ? "mal" : "gris"}">${esc(msg || "La clave es como una contraseña: no se la pases a nadie.")}</p><button class="azul" type="submit">Conectar</button>${roto ? `<button class="enlace" type="button" data-m="sync-salir">Desconectar este equipo</button>` : ""}</form>`);
 }
 function vTraer() {
   const cs = copias();
@@ -1194,19 +1195,19 @@ const MEN = {
   papelera: () => { dlg.close(); location.hash = "papelera"; },
   sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
   "sync-ya": () => { sincronizar(); dlg.close(); aviso("Actualizando…"); },
-  "sync-salir": () => { Object.assign(SY, { token: "", gist: "", etag: "", huella: "", estado: "off", pend: false }); guardarSY(); pintarEstado(); dlg.close(); aviso("Este equipo quedó desconectado. Tus notas siguen aquí."); }
+  "sync-salir": () => { Object.assign(SY, { token: "", gist: "", etag: "", huella: "", estado: "off", pend: false, unir: 0, motivo: "" }); guardarSY(); pintarEstado(); dlg.close(); aviso("Este equipo quedó desconectado. Tus notas siguen aquí."); }
 };
 dlg.addEventListener("click", e => {
   if (e.target === dlg) { dlg.close(); return; }
   const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m;
-  if (m.startsWith("dia-")) { const c = copias()[+m.slice(4)]; dlg.close(); if (c) traer(c).catch(() => aviso("No pude traer esa copia.")); } else if (m.startsWith("av-")) ponerAvance(+m.slice(3)); else if (m.startsWith("el-")) marcaElige(+m.slice(3), b); else if (m.startsWith("cua-")) { dlg.close(); const n = I.get(ubica); if (n && cuadroDe(n) !== +m.slice(4)) soltar(ubica, +m.slice(4)); } else MEN[m]();
+  if (m.startsWith("dia-")) { const c = copias()[+m.slice(4)]; dlg.close(); if (c) traer(c).catch(() => aviso("No pude traer esa copia.")); } else if (m.startsWith("duda-")) respondeDuda(m.slice(5)); else if (m.startsWith("av-")) ponerAvance(+m.slice(3)); else if (m.startsWith("el-")) marcaElige(+m.slice(3), b); else if (m.startsWith("cua-")) { dlg.close(); const n = I.get(ubica); if (n && cuadroDe(n) !== +m.slice(4)) soltar(ubica, +m.slice(4)); } else MEN[m]();
 });
 dlg.addEventListener("submit", async e => {
   e.preventDefault(); const c = $("#clave").value.trim(), b = e.target.querySelector("[type=submit]");
   if (!/^(ghp_|github_pat_)\w{20,}$/.test(c)) { vSync("Esa clave no parece de GitHub. Debe empezar con ghp_", true); return; }
   b.disabled = true; $("#msg").className = "gris"; $("#msg").textContent = "Conectando…";
-  try { await conectar(c); dlg.close(); aviso("Listo, este equipo quedó conectado"); }
-  catch (x) { vSync(x && x.status === 401 ? "GitHub no aceptó esa clave. Revisa que esté completa." : x && (x.status === 403 || x.status === 404) ? "A esa clave le falta el permiso “gist”. Crea otra con el enlace de arriba." : "No pude conectar. Revisa tu internet y prueba otra vez.", true); }
+  try { const ya = await conectar(c); dlg.close(); aviso(ya ? "Listo, este equipo quedó conectado" : SY.motivo); preguntarDuda(); }
+  catch (x) { vSync(x && x.status || !/^(No|A|GitHub) /.test(x && x.message) ? motivo(x) : x.message, true); }
 });
 $("#abre-menu").onclick = abrirMenu;
 $("#tema").onclick = () => { const m = noche() ? "dia" : "noche"; let t = {}; try { t = JSON.parse(leerLS("mimapa_tema") || "{}") || {}; } catch (e) {} t.modo = m; ponerLS("mimapa_tema", JSON.stringify(t)); document.documentElement.dataset.modo = m; colorBarra(); };
@@ -1216,18 +1217,32 @@ function colorBarra() { $('meta[name="theme-color"]').content = noche() ? "#1216
 // ======================================================================
 //  CELULAR Y PC: sincroniza con un gist secreto del GitHub de la persona.
 //  Gana siempre el cambio más nuevo de cada nota; nunca se reemplaza todo de golpe.
+//  Al conectar un equipo no gana nadie: si una nota es distinta, quedan las dos y se pregunta.
 // ======================================================================
-var SY = { token: "", gist: "", etag: "", huella: "", estado: "off", enCurso: false, otra: false };
-try { const g = JSON.parse(leerLS("mimapa_sync") || "{}"); SY.token = g.token || ""; SY.gist = g.gist || ""; } catch (e) {}
-const guardarSY = () => ponerLS("mimapa_sync", JSON.stringify({ token: SY.token, gist: SY.gist }));
+var SY = { unir: 0, motivo: "", token: "", gist: "", etag: "", huella: "", estado: "off", enCurso: false, otra: false };
+try { const g = JSON.parse(leerLS("mimapa_sync") || "{}"); SY.token = g.token || ""; SY.gist = g.gist || ""; SY.unir = g.unir || 0; } catch (e) {}
+const guardarSY = () => ponerLS("mimapa_sync", JSON.stringify({ token: SY.token, gist: SY.gist, unir: SY.unir }));
 const estadoSync = () => ({ ok: "Conectados y al día", offline: "Sin internet: se actualiza al volver", token: "Revisa tu clave de GitHub", error: "No se pudo actualizar, reintentando" }[SY.estado] || "Actualizando…");
+// La clave no sirve (hay que cambiarla) o hay un problema que pasa solo
+const claveMala = e => !!e && !e.espera && (e.status === 401 || e.status === 403 || e.status === 404 && e.escribe);
+function motivo(e) {
+  if (!navigator.onLine) return "No hay internet. Se actualiza solo cuando vuelva, no tienes que hacer nada.";
+  if (e && e.espera) return "GitHub pide esperar un rato. Se intenta otra vez solo, no tienes que hacer nada.";
+  if (e && e.status === 401) return "GitHub no acepta la clave. Pasa si la regeneraste, si venció o si no se copió completa. Pega aquí la clave nueva.";
+  if (claveMala(e)) return "A esta clave le falta el permiso “gist”. Crea otra con el enlace de aquí, que ya lo trae marcado.";
+  if (e && e.status === 404) return "No encontré las notas compartidas en GitHub. Se vuelven a crear solas con las de este equipo.";
+  if (e && e.status >= 500) return "GitHub está fallando en este momento. Se intenta otra vez solo, no tienes que hacer nada.";
+  if (e && e.status) return `GitHub respondió con un error (${e.status}). Se intenta otra vez solo. Si sigue así, guarda una copia desde el menú.`;
+  if (e instanceof SyntaxError) return "No pude leer las notas compartidas en GitHub y no cambié nada. Guarda una copia en los dos equipos antes de seguir.";
+  return "No pude llegar a GitHub. Revisa tu internet. Si usas un bloqueador de anuncios, prueba a desactivarlo en esta página.";
+}
 async function gh(ruta, opt = {}) {
   const h = { Authorization: "Bearer " + (opt.token || SY.token), Accept: "application/vnd.github+json" };
   if (opt.body) h["Content-Type"] = "application/json";
   if (opt.etag) h["If-None-Match"] = opt.etag;
   const r = await fetch("https://api.github.com" + ruta, { method: opt.method || "GET", headers: h, body: opt.body, cache: "no-store" });
   if (r.status === 304) return { igual: true };
-  if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error("GitHub " + r.status); e.status = r.status; e.escribe = !!opt.method; e.espera = r.status === 429 || r.status === 403 && (r.headers.get("x-ratelimit-remaining") === "0" || !!r.headers.get("retry-after")); throw e; }
   if (r.status === 204) return {};
   return { j: await r.json(), etag: r.headers.get("ETag") || "" };
 }
@@ -1258,11 +1273,64 @@ function fusionar(r) {
   }
   return c;
 }
+// Lo que la persona ve de una nota. El lugar exacto dentro del cuadro no cuenta como diferencia.
+const seVe = n => JSON.stringify([n.texto || "", n.h || "", lista(n.fotos).map(f => f.id), pasos(n).map(p => [p.t, hecho(n, p)]), tachada(n), !!n.f, n.r || "", avance(n), n.fe || "", n.au || "", n.cu || "", n.ar || ""]);
+const cuadroEn = n => n.c === undefined ? null : n.c < 0 ? -1 : Math.floor(n.c / 100);
+const iguales = (a, b) => seVe(a) === seVe(b) && (cuadroEn(a) === null || cuadroEn(b) === null || cuadroEn(a) === cuadroEn(b));
+const dudas = () => lista(leerJSON("mimapa_dudas"));
+function unir(r) {
+  const ds = dudas(), de = new Map(lista(r.I).filter(x => x && x.id).map(x => [x.id, x])), rB = r.B || {}; let c = false;
+  const deja = (n, m, donde) => { const z = Object.assign(clon(n), { _m: m + 1 }); delete z.del; I.set(z.id, z); ds.push({ id: z.id, borrada: donde }); c = true; };
+  for (const x of de.values()) {
+    const y = I.get(x.id), b = B["i:" + x.id] || 0;
+    if (!y) { if (!x.del && b && b >= (x._m || 1)) deja(x, b, "este"); continue; }
+    if ((x._m || 0) === (y._m || 0) || x.del && y.del) continue;
+    const m = Math.max(x._m || 0, y._m || 0);
+    if (x.del || y.del) { if (x.del ? (x._m || 0) > (y._m || 0) : (y._m || 0) > (x._m || 0)) deja(x.del ? y : x, m, x.del ? "otro" : "este"); continue; }
+    if (iguales(x, y)) continue;
+    const pierde = (x._m || 0) > (y._m || 0) ? y : x, id = x.id + "-" + (huellaTexto(seVe(pierde) + cuadroEn(pierde)) >>> 0).toString(36);
+    if (!pierde.texto && !lista(pierde.fotos).length || I.has(id) || de.has(id) || B["i:" + id] || rB["i:" + id]) continue;   // vacía, o ya se preguntó en el otro equipo
+    const z = Object.assign(clon(pierde), { id, _m: Date.now() }); if (/^br-/.test(x.id)) delete z.k;   // de la brújula hay una sola de cada una: la otra queda como nota
+    I.set(id, z); ds.push({ id: x.id, copia: id, aqui: clon(y), otra: clon(x) }); c = true;
+  }
+  for (const y of [...I.values()]) { const b = rB["i:" + y.id] || 0; if (!y.del && !de.has(y.id) && b >= (y._m || 1)) deja(y, b, "otro"); }
+  if (c) ponerLS("mimapa_dudas", JSON.stringify(ds));
+  return c;
+}
+// Pregunta de una en una. Mientras no responda, las dos siguen guardadas.
+let duda = null;
+function preguntarDuda() {
+  const ds = dudas(); if (!ds.length || dlg.open || editando || cas) return;
+  const viva = id => I.has(id) && !I.get(id).del, sirve = d => viva(d.id) && (d.borrada || viva(d.copia) && [d.aqui, d.otra].some(v => iguales(v, I.get(d.id)))), l = ds.filter(sirve);
+  if (l.length !== ds.length) ponerLS("mimapa_dudas", JSON.stringify(l)); if (!l.length) return;
+  duda = l[0]; const n = I.get(duda.id), mas = l.length > 1 ? `<p class="gris">Quedan ${l.length} por revisar.</p>` : "";
+  if (duda.borrada) { ventana("Borrada en un solo equipo", `<div class="cuerpo"><p>${duda.borrada === "este" ? "La borraste en este equipo, pero en el otro sigue." : "La borraste en el otro equipo, pero en este sigue."} La conservé. ¿Qué hago?</p>${mas}</div>` + op("duda-las2", "Conservarla", esc(n.texto || "Foto")) + op("duda-borra", "Borrarla", "Queda 30 días en la Papelera")); return; }
+  const e = duda.aqui, o = duda.otra, br = BRU.find(b => "br-" + b[0] === duda.id), que = (v, w) => { const s = [];
+    if (tachada(v) !== tachada(w)) s.push(tachada(v) ? "Tachada" : "Sin tachar"); if (!!v.f !== !!w.f) s.push(v.f ? "Con estrella" : "Sin estrella");
+    if (cuadroEn(v) !== null && cuadroEn(w) !== null && cuadroEn(v) !== cuadroEn(w)) s.push(cuadroEn(v) < 0 ? "Sin ordenar" : "En " + CUA[cuadroEn(v)][0]);
+    if (avance(v) !== avance(w) && !tachada(v)) s.push("Avance " + AV[avance(v)]); if ((v.fe || "") !== (w.fe || "")) s.push(v.fe ? paraCuando(v) : "Sin fecha"); if ((v.r || "") !== (w.r || "")) s.push(v.r ? v.r === "dia" ? "Cada día" : "Cada semana" : "No se repite");
+    if (lista(v.fotos).length !== lista(w.fotos).length) s.push(lista(v.fotos).length + " fotos"); const p = x => JSON.stringify(pasos(x).map(q => [q.t, hecho(x, q)])); if (p(v) !== p(w)) s.push(`Pasos: ${pasos(v).map(q => (hecho(v, q) ? "✓ " : "") + q.t).join(", ") || "ninguno"}`);
+    if ((v.au || "") !== (w.au || "")) s.push("Autor: " + (v.au || "ninguno")); if ((v.cu || "") !== (w.cu || "")) s.push("Cuándo: " + (v.cu || "sin fecha")); if ((v.ar || "") !== (w.ar || "")) s.push("De: " + (v.ar || "nada"));
+    if (!s.length && v.texto === w.texto) s.push(v.h ? "Con negritas, listas o colores" : "Texto simple"); return `<span style="white-space:pre-line">${esc(v.texto || "Foto")}</span>${s.length ? `<br><b>${esc(s.join(" · "))}</b>` : ""}`; };
+  ventana(br ? `${br[1]}: hay dos versiones` : "Esta nota tiene dos versiones", `<div class="cuerpo"><p>Guardé las dos. ¿Cuál dejo? La otra queda 30 días en la Papelera.</p>${mas}</div>` + op("duda-aqui", "La de este equipo", que(e, o)) + op("duda-otra", "La otra versión", que(o, e)) + op("duda-las2", "Dejar las dos", "No se borra ninguna"));
+}
+function respondeDuda(que) {
+  const d = duda; duda = null; dlg.close(); if (!d) return;
+  ponerLS("mimapa_dudas", JSON.stringify(dudas().filter(x => x.id !== d.id || x.copia !== d.copia)));
+  if (que === "borra") cambiar(con(d.id, { del: Date.now() }), "Nota en la papelera");
+  else if (que !== "las2") cambiar([[d.id, Object.assign(clon(d[que]), { id: d.id })], ...con(d.copia, { del: Date.now() })], "Listo, la otra está en la Papelera");
+  preguntarDuda();
+}
 async function conectar(token) {
   const gist = await buscarGist(token);
   ponerLS("mimapa_antes_de_unir", JSON.stringify(paquete()));   // foto de este equipo antes de juntarlo con el otro
-  Object.assign(SY, { token, gist, etag: "", huella: "", estado: "listo" }); guardarSY();
+  while (SY.enCurso) await new Promise(f => setTimeout(f, 50));
+  const antes = { token: SY.token, gist: SY.gist, unir: SY.unir, estado: SY.estado, motivo: SY.motivo };
+  Object.assign(SY, { token, gist, etag: "", huella: "", estado: "listo", motivo: "", unir: 1 }); guardarSY();
   await sincronizar();
+  while (SY.enCurso) await new Promise(f => setTimeout(f, 50));
+  if (SY.estado === "token") { const m = SY.motivo; Object.assign(SY, antes, { etag: "", huella: "" }); guardarSY(); pintarEstado(); throw new Error(m); }
+  return SY.estado === "ok";
 }
 async function sincronizar() {
   if (!SY.token) return;
@@ -1274,13 +1342,15 @@ async function sincronizar() {
     if (!SY.gist) {
       const p = paquete(), h = huella(p), { j, etag } = await gh("/gists", { method: "POST", body: JSON.stringify({ description: "Mi Mapa · tus datos (no borrar)", public: false, files: { "mimapa.json": { content: JSON.stringify(p) } } }) });
       if (SY.token !== token) return;
-      SY.gist = j.id; SY.etag = etag; SY.huella = h; guardarSY();
+      SY.gist = j.id; SY.etag = etag; SY.huella = h; SY.unir = 0; guardarSY();
     } else {
       const g = await gh(`/gists/${SY.gist}`, { etag: SY.etag });
       if (!g.igual) {
         const r = await contenido(g.j); if (SY.token !== token) return;
         SY.etag = g.etag; SY.huella = r ? huella(r) : "";
-        if (r && (fusionar(r) | traerBrujula())) { guardarLocal(); pintarDeFuera(); }
+        const nuevas = r && SY.unir ? unir(r) : 0;
+        if (r && (nuevas | fusionar(r) | traerBrujula())) { guardarLocal(); pintarDeFuera(); }
+        if (SY.unir) { SY.unir = 0; guardarSY(); }
       }
       if (huella(paquete()) !== SY.huella) {
         const p = paquete(), h = huella(p), { etag } = await gh(`/gists/${SY.gist}`, { method: "PATCH", body: JSON.stringify({ files: { "mimapa.json": { content: JSON.stringify(p) } } }) });
@@ -1288,13 +1358,14 @@ async function sincronizar() {
         SY.huella = h; SY.etag = etag;
       }
     }
-    SY.estado = "ok"; SY.pend = huella(paquete()) !== SY.huella; moverFotos();
+    SY.estado = "ok"; SY.motivo = ""; SY.pend = huella(paquete()) !== SY.huella; moverFotos();
   } catch (e) {
     if (SY.token !== token) return;
-    if (e && e.status === 401) { SY.estado = "token"; if (antes !== "token") aviso("El celular y la PC dejaron de estar conectados. Míralo en el menú, en Celular y PC."); }
+    SY.motivo = motivo(e);
+    if (claveMala(e)) { SY.estado = "token"; if (antes !== "token" && antes !== "listo") aviso("El celular y la PC dejaron de estar conectados. Míralo en el menú, en Celular y PC."); }
     else if (e && e.status === 404) { SY.gist = ""; SY.etag = ""; guardarSY(); SY.estado = "error"; }
     else SY.estado = navigator.onLine ? "error" : "offline";
-  } finally { SY.enCurso = false; pintarEstado(); if (SY.otra) { SY.otra = false; setTimeout(sincronizar, 300); } }
+  } finally { SY.enCurso = false; pintarEstado(); if (SY.otra) { SY.otra = false; setTimeout(sincronizar, 300); } preguntarDuda(); }
 }
 // Cada foto va en su propio gist y viaja una sola vez; en la nota queda solo dónde está (g).
 let moviendo = false; const sinFoto = new Set();
@@ -1339,7 +1410,7 @@ document.addEventListener("visibilitychange", () => { if (document.hidden) { gua
     if (editando) { const c = $("#edita"); ponerLS("mimapa_edicion", JSON.stringify(Object.assign({ id: editando, h: c.innerHTML, fotos: c.closest(".campo")._fotos || [] }, extra()))); } clearTimeout(timSync);
   } else { ponerLS("mimapa_edicion", ""); nuevoDia(); copiaDiaria(); } sincronizar(); });
 addEventListener("focus", sincronizar); addEventListener("online", sincronizar);
-sincronizar(); setInterval(() => { if (!document.hidden && SY.estado !== "token") sincronizar(); }, 8000);
+preguntarDuda(); sincronizar(); setInterval(() => { if (!document.hidden && SY.estado !== "token") sincronizar(); }, 8000);
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").then(reg => {
   const habia = !!navigator.serviceWorker.controller;
   reg.addEventListener("updatefound", () => { const w = reg.installing; if (w && habia) w.addEventListener("statechange", () => { if (w.state === "activated") aviso("Hay una versión nueva de Mi Mapa", false, "Actualizar", () => location.reload()); }); });
