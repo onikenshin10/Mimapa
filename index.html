@@ -111,11 +111,15 @@ section>h2{padding-bottom:6px;border-bottom:1px solid var(--line)}
 header{flex-wrap:wrap}
 #volver{order:5;min-height:44px;display:flex;align-items:center;gap:4px;margin-left:-4px;padding-right:6px;font-weight:600;color:var(--ac);white-space:nowrap}
 #volver .ic{width:20px;height:20px}
-#estado{order:6;flex:1 1 100%;min-width:0;min-height:44px;margin:-10px 0 -8px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+#estado{order:6;min-width:0;min-height:44px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
 #estado span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#estado .ic{width:18px;height:18px}#estado.ojo{color:var(--bad);font-weight:600}#estado .corto{display:none}
-.fuera #estado{flex:0 1 auto;margin:0;margin-left:auto;padding-right:8px}.fuera #estado .corto{display:inline}.fuera #estado .largo{display:none}
-.buscando #volver,.buscando #estado{display:none}
+#estado .ic{width:18px;height:18px}#estado.ojo{color:var(--bad);font-weight:600}
+.buscando #volver,.buscando #estado,.buscando #pest{display:none}
+#pest{order:5;display:flex;border-radius:12px;background:var(--field)}
+#pest button{min-height:44px;padding:0 12px;border:3px solid transparent;border-radius:12px;background-clip:padding-box;font-size:16px;font-weight:600;color:var(--mut)}
+#pest [aria-current]{background-color:var(--sheet);color:var(--ink)}
+#estado{flex:0 1 auto;margin:0 0 0 auto;padding-right:8px}#estado .corto{display:inline}#estado .largo{display:none}
+.abajo{margin-top:36px}.trio .sec:last-child{border-bottom:0}
 #recuerda{display:flex;align-items:center;gap:8px;margin-bottom:16px;padding:6px 6px 6px 16px;border-radius:12px;background:var(--field);font-size:16px}
 #recuerda span{flex:1}#recuerda .enlace{font-weight:700;padding:0 6px}
 .tit button{width:100%;min-height:48px;display:flex;align-items:center;gap:10px;text-align:left;border-radius:10px;font-size:17px}
@@ -243,8 +247,21 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  header>.icono{width:auto;padding:0 14px;gap:8px;font-weight:600}
  .palabra{display:inline}
  main{padding:32px 24px 110px}
- .doble main{max-width:1640px;padding:14px 28px 110px}
- #volver{order:0;margin-right:16px}#estado{order:0;max-width:none;margin:0 8px 0 0;flex:none}
+ .doble main{max-width:1480px;padding:20px 28px 110px}
+ #pest{order:0;margin-right:16px;flex:none}
+ .cas.mv:hover,.libre:hover{background:var(--field)}
+ .cuadro.ab{align-self:stretch}
+ #volver{order:0;margin-right:16px}#estado{order:0;max-width:none;margin:0 8px 0 0;padding:0;flex:none}
+ .bl .sueltas{margin-top:14px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
+ .bl .sueltas ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:28px;padding-bottom:8px}.bl .sueltas .va{padding-left:0}
+ .abajo{margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}.abajo>.sec{border:0}
+ .abajo>.sec>.tit button{font-size:20px}
+ .abajo>.sec>.dent{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start;padding-top:6px}
+ .abajo>.sec .parte{padding:12px 8px 10px 16px;border:1px solid var(--line);border-radius:14px;background:var(--sheet);align-self:stretch}
+ .abajo>.sec .frase{grid-column:1/-1}.abajo .frase .texto{font-size:24px}
+ .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin-top:14px}
+ .trio .sec,.trio .sec:last-child{padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
+ .trio .parte,.trio li:last-child{border-bottom:0}.trio .vacio{margin:16px 0}
  .matriz{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
  .cas{min-height:34px}.cas .va,.cas .vac{min-height:34px;padding:4px 0}.cas .av{height:33px;width:66px}
  .cuadro h3 button{min-height:40px}.cas .va{display:flex;align-items:center;gap:10px}.cas .va small{margin:0;white-space:nowrap}.cas.abierta>.util{flex:none;padding:0}
@@ -259,9 +276,11 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  dialog.menu::backdrop{background:transparent}
  .dentro{padding:8px}
 }
+@media (min-width:700px) and (max-width:899px){#pest{margin-right:10px}#pest button{padding:0 8px}#estado{flex:0 1 auto}header h1,.buscando header h1{margin-right:12px}header>.icono{padding:0 9px}}
+@media (min-width:700px) and (max-width:1099px){.trio{grid-template-columns:minmax(0,1fr)}}
 @media (min-width:700px) and (max-width:1199px){#estado .largo{display:none}#estado .corto{display:inline}.palabra{display:none}}
-@media (min-width:1200px){.fuera #estado .largo{display:inline}.fuera #estado .corto{display:none}}
-@media (min-width:1100px){.bl{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}.prior>.tit{display:none}.prior.cerrada .matriz{display:grid}}
+@media (min-width:1200px){#estado .largo{display:inline}#estado .corto{display:none}}
+@media (min-width:1100px){.prior{margin:0}.prior>.tit{display:none}.prior.cerrada .matriz{display:grid}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -296,6 +315,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 </defs></svg>
 <header>
  <h1>Mi Mapa</h1>
+ <nav id="pest" aria-label="Pantallas"><button type="button" data-v="">Notas</button><button type="button" data-v="brujula">Prioridades</button></nav>
  <button id="volver" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#s-atras"/></svg>Volver a mis notas</button>
  <label class="busca"><svg class="ic" aria-hidden="true"><use href="#s-lupa"/></svg><span class="oculto">Buscar en todo</span><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Buscar en todo" autocomplete="off"><button class="icono" id="cierra-busca" type="button" aria-label="Cerrar la búsqueda"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></label>
  <button id="estado" type="button"></button>
@@ -317,7 +337,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.4.2";
+const VERSION = "9.6";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -662,11 +682,11 @@ function vBrujula() {
   const br = BRU.filter(([k]) => k !== "nosuma").map(([k, t]) => vParte(k, t)).join("");
   const lo = logros().map(n => editando === n.id ? `<li class="edita">${editor(n)}</li>` : `<li class="logro">${lap(n, tx(n) + (n.cu || n.ar ? `<div class="gris">${esc([n.cu && LARGA(n.cu), n.ar].filter(Boolean).join(" · "))}</div>` : ""))}</li>`).join("");
   const sec = (k, i, t, n, x) => `<div class="sec">${titulo("h2", k, ic(i), t, n)}${abre(k) ? `<div class="dent">${x()}</div>` : ""}</div>`, su = sueltas();
-  return `<section class="bl">${vMatriz()}<div>` + (su.length ? `<div class="sec sueltas">${titulo("h2", "sueltas", ic("lista"), "Sin ordenar", su.length)}${abre("sueltas") ? vSueltas(su) : ""}</div>` : "")
-    + sec("brujula", "brujula", "Mi brújula", "", () => br)
+  return `<section class="bl">${vMatriz()}` + (su.length ? `<div class="sec sueltas">${titulo("h2", "sueltas", ic("lista"), "Sin ordenar", su.length)}${abre("sueltas") ? vSueltas(su) : ""}</div>` : "")
+    + `</section><section class="abajo" id="abajo">` + sec("brujula", "brujula", "Mi brújula", "", () => br) + `<div class="trio">`
     + sec("logros", "trofeo", "Logros", logros().length || "", () => `<form class="nlogro" id="nlogro"><input id="logro" placeholder="Escribe un logro…" aria-label="Escribe un logro" enterkeyhint="done" autocomplete="off" value="${esc(borraLogro)}"><button class="azul" type="submit"${borraLogro.trim() ? "" : " hidden"}>Guardar</button></form>${lo ? `<ul>${lo}</ul>` : `<p class="vacio">Todavía no hay logros. Escribe el primero arriba.</p>`}`)
     + sec("frases", "frase", "Frases", citas().length || "", () => `<form class="ncita" id="ncita"><textarea id="cita" rows="1" placeholder="Escribe o pega una frase…" aria-label="Escribe una frase">${esc(borraCita.t)}</textarea><input id="citaau" placeholder="Autor o cita bíblica" aria-label="Autor o cita bíblica" enterkeyhint="done" autocomplete="off" value="${esc(borraCita.a)}"${borraCita.t.trim() ? "" : " hidden"}><button class="azul" type="submit"${borraCita.t.trim() ? "" : " hidden"}>Guardar</button></form>${citas().length ? `<ul>${citas().map(n => editando === n.id ? `<li class="edita">${editor(n)}</li>` : `<li class="cita">${lap(n, tx(n) + (n.au ? `<div class="gris">${esc(n.au)}</div>` : ""))}</li>`).join("")}</ul>` : `<p class="vacio">Todavía no hay frases. Escribe la primera arriba.</p>`}`)
-    + sec("nosuma", "no", TIT.nosuma, "", () => vParte("nosuma", "")) + `</div></section>`;
+    + sec("nosuma", "no", TIT.nosuma, "", () => vParte("nosuma", "")) + `</div></section>`;   // .trio y .abajo
 }
 // ---------- prioridades (Eisenhower): las mismas notas, en cuatro cuadros de 10 casillas fijas como el PDA ----------
 const CUA = [["Hazlo ya", "Hacer sí o sí", true, 1], ["Ponle fecha", "Ir programando", true, 0], ["Pide ayuda", "Delegar", false, 1], ["Déjalo", "No te suma", false, 0]];
@@ -819,7 +839,7 @@ let pendiente = false;
 function pintar() {
   acomodar();
   const act = document.activeElement, enLogro = act && /^(logro|cita|citaau)$/.test(act.id) && act.selectionStart, cual = act && act.id, enLista = act && $("#lista").contains(act) && act.dataset.a ? { a: act.dataset.a, id: act.dataset.id, p: act.dataset.p, i: [...document.querySelectorAll(`#lista [data-a=${act.dataset.a}]`)].indexOf(act) } : null;
-  document.body.classList.toggle("buscando", buscando); document.body.classList.toggle("doble", vista === "brujula"); document.body.classList.toggle("fuera", vista !== "notas"); $("#volver").hidden = vista === "notas"; pintarEstado(); recordar();
+  document.body.classList.toggle("buscando", buscando); document.body.classList.toggle("doble", vista === "brujula"); document.body.classList.toggle("fuera", vista !== "notas"); $("#volver").hidden = !($("#pest").hidden = vista === "papelera" || vista === "plan"); $("#pest").querySelectorAll("button").forEach(b => { if (b.dataset.v === (vista === "notas" ? "" : vista)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); pintarEstado(); recordar();
   $("#nueva").hidden = vista !== "notas" || buscando || !!q.trim();
   $("#cierra-busca").hidden = !buscando && !q;
   $("#deshacer").disabled = !pila.length;
@@ -1131,6 +1151,7 @@ function pintarEstado() {
 }
 $("#estado").onclick = () => { guardarPaso(); if (editando) cerrarEdicion(); vSync(); };
 $("#volver").onclick = () => { location.hash = ""; };
+$("#pest").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (location.hash.slice(1) === b.dataset.v) scrollTo(0, 0); else location.hash = b.dataset.v; };
 // Una copia cada 30 días: se recuerda una sola vez, hasta la próxima copia
 function recordar() {
   const u = leerLS("mimapa_copia_ult"); if (!u) { ponerLS("mimapa_copia_ult", hoy()); $("#recuerda").hidden = true; return; }
@@ -1159,12 +1180,14 @@ function ruta() {
   const h = location.hash.slice(1); vista = h === "papelera" || h === "plan" || h === "brujula" ? h : "notas"; pendiente = true;
   if (vista !== "notas" && (q || buscando)) { buscando = false; q = cajaQ.value = ""; }
   pintar(); scrollTo(0, 0); preguntar();
+  if (irA === "abajo") { irA = ""; const x = $("#abajo"); if (x) { scrollTo(0, Math.max(0, x.getBoundingClientRect().top + scrollY - $("header").offsetHeight - 12)); x.querySelector("button").focus({ preventScroll: true }); } }
   if (irA) {   // vino de la búsqueda
     const x = vista === "plan" ? [...document.querySelectorAll("#lista details")].find(d => d.textContent.startsWith(irA)) : [...document.querySelectorAll("#lista [data-id]")].find(d => d.dataset.id === irA); irA = "";
     if (x) { if (x.tagName === "DETAILS") x.open = true; scrollTo(0, Math.max(0, x.getBoundingClientRect().top - 130)); (x.firstElementChild && x.tagName === "DETAILS" ? x.firstElementChild : x).focus({ preventScroll: true }); }
   }
 }
 addEventListener("hashchange", ruta);
+$("#lista").addEventListener("pointerover", e => { const v = e.pointerType === "mouse" && e.target.closest(".va"), x = v && v.querySelector("span"); if (x) { if (x.scrollHeight > x.clientHeight + 2) v.title = x.textContent; else v.removeAttribute("title"); } });
 
 // ======================================================================
 //  MENÚ Y VENTANAS
@@ -1179,7 +1202,7 @@ const op = (m, t, s) => `<button class="op" type="button" data-m="${m}"><b>${t}<
 const noche = () => document.documentElement.dataset.modo === "noche";
 function abrirMenu() {
   guardarPaso(); if (editando) cerrarEdicion();
-  ventana("Menú", op("brujula", "Brújula y logros", "Tus frases, tus logros y tus prioridades") + op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo"), true);
+  ventana("Menú", op("brujula", "Brújula y logros", "Tu porqué, tus principios, tus logros y tus frases") + op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo"), true);
 }
 function vSync(msg, mal) {
   const roto = SY.token && SY.estado === "token"; if (roto && !msg) { msg = SY.motivo; mal = true; }
@@ -1193,7 +1216,7 @@ function vTraer() {
 }
 const MEN = {
   cerrar: () => dlg.close(), eligio, sube: () => subir(-1), baja: () => subir(1), "pega-una": () => { dlg.close(); pegarJunto(); }, "pega-varias": () => { dlg.close(); pegarSeparado(); },
-  brujula: () => { dlg.close(); if (location.hash === "#brujula") pintar(); else location.hash = "brujula"; },
+  brujula: () => { dlg.close(); irA = "abajo"; if (location.hash === "#brujula") ruta(); else location.hash = "brujula"; },
   papelera: () => { dlg.close(); location.hash = "papelera"; },
   sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
   "sync-ya": () => { sincronizar(); dlg.close(); aviso("Actualizando…"); },
