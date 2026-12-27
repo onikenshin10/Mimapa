@@ -74,8 +74,10 @@ mark,.ed [style*="rgb(255, 226, 122)"]{background:rgb(255,226,122);color:#16202C
 .grande{display:block;max-width:100%;max-height:74dvh;margin:0 auto;border-radius:10px}
 .rep{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:15px;white-space:nowrap}
 .rep .ic{width:16px;height:16px}
-#dictar{color:var(--mut)}
-#dictar.oye{background:var(--bad);color:var(--bg)}
+[data-mic]{color:var(--mut);flex:none}
+[data-mic].oye{background:var(--bad);color:var(--bg)}
+.edita .campo{position:relative}.edita .mic{position:absolute;top:0;right:0}.edita .mic~*{clear:both}.edita .campo:has(.mic) .ed{padding-right:46px}
+.web{color:var(--ac);text-decoration:underline;text-underline-offset:3px}
 section{margin-top:22px}
 section>h2,.pliega{font-size:15px;font-weight:700;color:var(--mut)}
 section>h2{padding-bottom:6px;border-bottom:1px solid var(--line)}
@@ -330,7 +332,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 </header>
 <main>
  <div id="recuerda" hidden><span>Hace 30 días que no guardas una copia de tus notas.</span><button class="enlace" id="rec-si" type="button">Guardar copia</button><button class="icono" id="rec-no" type="button" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></div>
- <form class="nueva campo" id="nueva"><div class="ed vacia" id="nota" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escribe una nota" data-pista="Escribe una nota…" enterkeyhint="done"></div><button class="icono" id="dictar" type="button" aria-label="Dictar con la voz" hidden><svg class="ic" aria-hidden="true"><use href="#s-mic"/></svg></button><button class="azul" id="guardar" type="submit" hidden>Guardar</button><div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto" hidden></div></form>
+ <form class="nueva campo" id="nueva"><div class="ed vacia" id="nota" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escribe una nota" data-pista="Escribe una nota…" enterkeyhint="done"></div><button class="icono" id="dictar" data-mic type="button" aria-label="Dictar con la voz" hidden><svg class="ic" aria-hidden="true"><use href="#s-mic"/></svg></button><button class="azul" id="guardar" type="submit" hidden>Guardar</button><div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto" hidden></div></form>
  <div id="lista"></div>
 </main>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -341,7 +343,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.8";
+const VERSION = "9.9";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -466,6 +468,23 @@ function forma(n) {   // la forma guardada, siempre limpiada: puede venir de un 
   if (!n.h || n.hk !== huellaTexto(n.texto)) return "";
   const c = limpias.get(n.id); if (c && c.de === n.h) return c.h;
   const h = canon(inerte(n.h)).h; limpias.set(n.id, { de: n.h, h }); return h;
+}
+// Las direcciones web se vuelven enlaces al mostrar la nota. Solo http y https; el texto guardado no cambia.
+const WEB = /(^|[^\w@.\/-])((?:https?:\/\/|www\.)[^\s<>"]+|(?:[a-z0-9-]+\.)+(?:com|org|net|edu|gob|pe|io|app|dev)(?![\w-]|\.\w)(?:\/[^\s<>"]*)?)/gi;
+function enlaces(html) {
+  if (!/https?:\/\/|www\.|\w\.(com|org|net|edu|gob|pe|io|app|dev)/i.test(html)) return html;
+  const c = inerte(html), w = document.createTreeWalker(c, 4), l = []; while (w.nextNode()) l.push(w.currentNode);
+  for (const n of l) {
+    let d = 0; const t = n.data, f = document.createDocumentFragment(); WEB.lastIndex = 0;
+    for (let m; (m = WEB.exec(t));) {
+      let v = m[2].replace(/[.,;:!?'’”»*]+$/, ""); while (v.endsWith(")") && v.split("(").length < v.split(")").length) v = v.slice(0, -1).replace(/[.,;:!?]+$/, "");
+      const i = m.index + m[1].length; let u; try { u = new URL(/^https?:/i.test(v) ? v : "https://" + v); } catch (e) { continue; } if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".")) continue;
+      const a = document.createElement("a"), ve = v.replace(/^(https?:\/\/)?(www\.)?/i, "").replace(/\/$/, ""); a.className = "web"; a.href = u.href; a.target = "_blank"; a.rel = "noopener noreferrer"; a.title = v; a.draggable = false; a.textContent = ve.length > 26 ? ve.slice(0, 25) + "…" : ve;
+      f.append(t.slice(d, i), a); d = i + v.length; WEB.lastIndex = d;
+    }
+    if (d) { f.append(t.slice(d)); n.replaceWith(f); }
+  }
+  return c.innerHTML;
 }
 const enLineas = t => t.split("\n").map(x => `<div>${esc(x) || "<br>"}</div>`).join("");
 const paraEditar = n => { const h = forma(n); return h ? h.replace(/<mark>/g, `<span style="background-color:${AMARILLO}">`).replace(/<\/mark>/g, "</span>") : enLineas(n.texto); };
@@ -632,9 +651,10 @@ let q = "", tachadasAb = false, editando = null, vista = "notas";
 const notas = () => [...I.values()].filter(n => !n.del && !n.k).sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
 // Lo que se abre al tocar una nota, una parte de la brújula o un logro
+const mic = () => hayVoz ? `<button class="icono mic" type="button" data-mic aria-label="Dictar con la voz">${ic("mic")}</button>` : "";
 function editor(n) {
   const id = esc(n.id), si = !n.k, bar = si ? BARRA : BARRA.replace(/<button[^>]*data-b="foto".*?<\/button>/, "");
-  return `<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}"></div><div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${bar}</div></div>${si && !pasos(n).length ? `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Dividir en pasos</button>` : ""}${n.k === "cita" ? `<label class="autor">Autor o cita<input id="autor" value="${esc(n.au)}" autocomplete="off" enterkeyhint="done"></label>` : ""}<div class="fin">${TIT[n.k] ? "<span></span>" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}${si ? `<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>` : n.k === "logro" ? `<label class="cuando"><span class="oculto">Cuándo lo lograste</span><input type="date" id="cuando" value="${esFecha(n.cu) ? n.cu : ""}"></label>` : ""}<button class="azul" type="button" data-a="listo">Listo</button></div>`;
+  return `<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}"></div>${mic()}<div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${bar}</div></div>${si && !pasos(n).length ? `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Dividir en pasos</button>` : ""}${n.k === "cita" ? `<label class="autor">Autor o cita<input id="autor" value="${esc(n.au)}" autocomplete="off" enterkeyhint="done"></label>` : ""}<div class="fin">${TIT[n.k] ? "<span></span>" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}${si ? `<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>` : n.k === "logro" ? `<label class="cuando"><span class="oculto">Cuándo lo lograste</span><input type="date" id="cuando" value="${esFecha(n.cu) ? n.cu : ""}"></label>` : ""}<button class="azul" type="button" data-a="listo">Listo</button></div>`;
 }
 const abiertos = new Set(); let pasoEd = "";   // notas con sus pasos a la vista, y el paso que se está cambiando
 function vPasos(n) {
@@ -648,7 +668,7 @@ function fila(n) {
   const t = esc(n.texto), id = esc(n.id), x = tachada(n);
   if (editando === n.id) return `<li class="edita">${editor(n)}</li>`;
   const fs = lista(n.fotos).map(f => `<button class="foto" type="button" data-a="foto" data-id="${id}" data-f="${esc(f.id)}" aria-label="Ver la foto"><img data-foto="${esc(f.id)}" alt="" width="${+f.w || 120}" height="${+f.h || 120}"></button>`).join("");
-  return `<li class="nota${x ? " tachada" : ""}"><button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button><div class="junto"><div class="texto" role="button" tabindex="0" data-a="editar" data-id="${id}" title="Toca para cambiarla">${forma(n) || t}${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${vPasos(n)}</div><button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button></li>`;
+  return `<li class="nota${x ? " tachada" : ""}"><button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button><div class="junto"><div class="texto" role="button" tabindex="0" data-a="editar" data-id="${id}" title="Toca para cambiarla">${enlaces(forma(n) || t)}${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${vPasos(n)}</div><button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button></li>`;
 }
 // Cada nota sale en un solo sitio: la que ocupa una casilla de Prioridades no se repite en Notas. El buscador las encuentra todas.
 const enCasilla = () => new Set(CUA.flatMap((q, i) => casillas(i).s).filter(Boolean).map(n => n.id));
@@ -683,8 +703,8 @@ let borraCita = Object.assign({ t: "", a: "" }, leerJSON("mimapa_borrador_cita")
 let borraLogro = leerLS("mimapa_borrador_logro") || "", irA = "";
 function vBrujula() {
   const lap = (n, h) => `<div class="fila"><div>${h}</div><button class="icono lapiz" type="button" data-a="editar" data-id="${esc(n.id)}" aria-label="Cambiar: ${esc(TIT[n.k] || recorte(n.texto, ""))}">${ic("lapiz")}</button></div>`;
-  const tx = n => `<div class="texto${n.texto ? "" : " nada"}" data-a="editar" data-id="${esc(n.id)}">${n.texto ? forma(n) || esc(n.texto) : n.k === "filosofia" ? "Toca aquí para escribir ideas o reglas que te sirven, como la del 80/20" : n.k === "frase" ? "Toca aquí para escribir una o varias frases" : n.k === "nosuma" ? "Toca aquí para escribir hábitos o cosas que decidiste dejar" : "Toca aquí para escribir"}</div>`;
-  const vParte = (k, t) => { const n = parte(k), fr = k === "frase" ? frases(n) : []; return `<div class="parte ${k}">${t ? `<h3>${fr.length > 1 ? "Mi frase de hoy" : t}</h3>` : ""}${editando === n.id ? `<div class="edita">${k === "frase" ? `<p class="pista">Escribe una frase por línea. Cada día verás una distinta.</p>` : ""}${editor(n)}</div>` : fr.length > 1 ? lap(n, `<div class="texto" data-a="editar" data-id="br-frase">${esc(fr[Math.round(Date.parse(hoy()) / 864e5) % fr.length])}</div><p class="cuantas">Tienes ${fr.length} frases. Toca para verlas todas.</p>`) : lap(n, tx(n))}</div>`; };
+  const tx = n => `<div class="texto${n.texto ? "" : " nada"}" data-a="editar" data-id="${esc(n.id)}">${n.texto ? enlaces(forma(n) || esc(n.texto)) : n.k === "filosofia" ? "Toca aquí para escribir ideas o reglas que te sirven, como la del 80/20" : n.k === "frase" ? "Toca aquí para escribir una o varias frases" : n.k === "nosuma" ? "Toca aquí para escribir hábitos o cosas que decidiste dejar" : "Toca aquí para escribir"}</div>`;
+  const vParte = (k, t) => { const n = parte(k), fr = k === "frase" ? frases(n) : []; return `<div class="parte ${k}">${t ? `<h3>${fr.length > 1 ? "Mi frase de hoy" : t}</h3>` : ""}${editando === n.id ? `<div class="edita">${k === "frase" ? `<p class="pista">Escribe una frase por línea. Cada día verás una distinta.</p>` : ""}${editor(n)}</div>` : fr.length > 1 ? lap(n, `<div class="texto" data-a="editar" data-id="br-frase">${enlaces(esc(fr[Math.round(Date.parse(hoy()) / 864e5) % fr.length]))}</div><p class="cuantas">Tienes ${fr.length} frases. Toca para verlas todas.</p>`) : lap(n, tx(n))}</div>`; };
   const br = BRU.filter(([k]) => k !== "nosuma").map(([k, t]) => vParte(k, t)).join("");
   const lo = logros().map(n => editando === n.id ? `<li class="edita">${editor(n)}</li>` : `<li class="logro">${lap(n, tx(n) + (n.cu || n.ar ? `<div class="gris">${esc([n.cu && LARGA(n.cu), n.ar].filter(Boolean).join(" · "))}</div>` : ""))}</li>`).join("");
   const sec = (k, i, t, n, x) => `<div class="sec">${titulo("h2", k, ic(i), t, n)}${abre(k) ? `<div class="dent">${x()}</div>` : ""}</div>`, su = sueltas();
@@ -720,11 +740,11 @@ function casillas(i) {
 }
 const sueltas = () => notas().filter(n => !tachada(n) && cuadroDe(n) < 0).sort((a, b) => !!b.f - !!a.f);
 const rica = n => !!forma(n) || n.texto.includes("\n") || !!lista(n.fotos).length;   // con forma, varias líneas o fotos: se cambia con la barrita, para no perder nada
-function vaBoton(n, p) { const f = tachada(n) ? "" : paraCuando(n); return `<button class="va" type="button" data-a="${p ? "escribir" : "ubicar"}" data-id="${esc(n.id)}"${p ? ` data-p="${p}"` : ""}><span>${esc(n.texto)}</span>${f ? `<small${n.fe <= hoy() ? ` class="ya"` : ""}>${f}</small>` : ""}</button>`; }
+function vaBoton(n, p) { const f = tachada(n) ? "" : paraCuando(n), h = enlaces(esc(n.texto)), w = h.includes("<a "); return `<${w ? `div class="va" role="button" tabindex="0"` : `button class="va" type="button"`} data-a="${p ? "escribir" : "ubicar"}" data-id="${esc(n.id)}"${p ? ` data-p="${p}"` : ""}><span>${h}</span>${f ? `<small${n.fe <= hoy() ? ` class="ya"` : ""}>${f}</small>` : ""}</${w ? "div" : "button"}>`; }
 const util = (n, i) => n ? `<div class="util"><button class="enlace" type="button" data-a="vaciar" data-id="${esc(n.id)}">Vaciar</button><button class="enlace" type="button" data-a="ubicar" data-id="${esc(n.id)}">Mover</button>${i === 1 ? `<label>Para el <input type="date" data-fe="${esc(n.id)}" value="${esFecha(n.fe) ? n.fe : ""}"></label>` : ""}</div>` : "";
 function vCasilla(n, i, k, libres) {
   const p = `${i}-${k}`, c = `<i aria-hidden="true">${k + 1}</i>`, ab = cas && cas.i === i && cas.k === k;
-  if (ab) return `<li class="cas abierta" data-s="${k}">${c}<textarea id="cas" rows="1" enterkeyhint="done" placeholder="Escribe aquí" aria-label="Casilla ${k + 1} de ${CUA[i][0]}">${esc(cas.v)}</textarea>${util(n, i)}</li>`;
+  if (ab) return `<li class="cas abierta" data-s="${k}">${c}<textarea id="cas" rows="1" enterkeyhint="done" placeholder="Escribe aquí" aria-label="Casilla ${k + 1} de ${CUA[i][0]}">${esc(cas.v)}</textarea>${mic()}${util(n, i)}</li>`;
   if (!n) return `<li class="cas" data-s="${k}">${c}<button class="vac" type="button" data-a="escribir" data-p="${p}" aria-label="Casilla ${k + 1} de ${CUA[i][0]}, vacía. Toca para escribir">${libres > 1 ? libres === 10 ? "Toca para escribir" : `${libres} libres` : ""}</button></li>`;
   if (editando === n.id) return `<li class="cas abierta" data-s="${k}">${c}<div class="edita">${editor(n)}${util(n, i)}</div></li>`;
   const v = avance(n);
@@ -859,7 +879,7 @@ function pintar() {
   $("#cierra-busca").hidden = !buscando && !q;
   $("#deshacer").disabled = !pila.length;
   if (vista === "plan" && $("#lista .otra details") && !pendiente) return;   // no cerrar lo que está leyendo
-  pendiente = false;
+  pendiente = false; if (oyendo && $("#lista").contains(oyendo._b)) oyendo.abort();   // se cerró lo que se dictaba
   $("#lista").innerHTML = vista === "papelera" ? vPapelera() : vista === "plan" ? vPlan() : vista === "brujula" ? vBrujula() : vNotas();
   verFotos($("#lista"));
   if (typeof enLogro === "number" && $("#" + cual)) { $("#" + cual).focus({ preventScroll: true }); $("#" + cual).setSelectionRange(enLogro, enLogro); }
@@ -980,7 +1000,7 @@ const nota = $("#nota"), fNueva = $("#nueva"), barraN = fNueva.querySelector(".b
 let hayVoz = false, callado = false;
 const hayNota = () => !sinTexto(nota) || !!(fNueva._fotos || []).length;
 function alEscribir() {
-  const si = hayNota(); $("#guardar").hidden = !si; $("#dictar").hidden = si && !oyendo || !hayVoz; if (si) barraN.hidden = false;
+  const si = hayNota(); $("#guardar").hidden = !si; $("#dictar").hidden = !hayVoz; if (si) barraN.hidden = false;
   ponerLS("mimapa_borrador2", si ? JSON.stringify({ h: nota.innerHTML, fotos: fNueva._fotos || [] }) : "");
 }
 function enfocarNota() { callado = true; nota.focus({ preventScroll: true }); callado = false; }
@@ -998,14 +1018,23 @@ let oyendo = null;
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (SR) {
   hayVoz = true;
-  $("#dictar").onclick = () => {
-    if (oyendo) { oyendo.stop(); return; }
-    const r = new SR(); r.lang = "es-PE";
-    r.onresult = x => { const t = [...x.results].map(y => y[0].transcript).join(" ").trim(); if (t) { alFinal(nota); orden("insertText", (nota.textContent && !/\s$/.test(nota.textContent) ? " " : "") + t); } };
-    r.onerror = x => { if (x.error === "not-allowed" || x.error === "service-not-allowed") aviso("El navegador no dejó usar el micrófono."); else if (x.error === "network") aviso("Para dictar necesitas internet."); };
-    r.onend = () => { oyendo = null; $("#dictar").classList.remove("oye"); $("#dictar").setAttribute("aria-label", "Dictar con la voz"); alEscribir(); alFinal(nota); };
-    try { r.start(); oyendo = r; $("#dictar").classList.add("oye"); $("#dictar").setAttribute("aria-label", "Terminar de dictar"); } catch (e) { oyendo = null; }
+  const marca = (b, si) => { b.classList.toggle("oye", si); b.setAttribute("aria-label", si ? "Terminar de dictar" : "Dictar con la voz"); };
+  // Lo dictado entra donde está el cursor, con un espacio si hace falta
+  const escribe = (b, t) => {
+    const x = b.parentNode.querySelector("#cas"), ed = !x && b.closest(".campo") && edDe(b.closest(".campo"));
+    if (x) { const i = x.selectionStart, j = /\S$/.test(x.value.slice(0, i)) ? " " : "", k = /^\S/.test(x.value.slice(x.selectionEnd)) ? " " : ""; x.setRangeText(j + t + k, i, x.selectionEnd, "end"); x.dispatchEvent(new Event("input", { bubbles: true })); x.focus({ preventScroll: true }); }
+    else if (ed) { enfocar(ed); const g = getSelection().getRangeAt(0), a = g.cloneRange(), z = g.cloneRange(); a.setStart(ed, 0); z.setEnd(ed, ed.childNodes.length); a.setEnd(g.startContainer, g.startOffset); z.setStart(g.endContainer, g.endOffset); orden("insertText", (/\S$/.test(a.toString()) ? " " : "") + t + (/^\S/.test(z.toString()) ? " " : "")); }
   };
+  document.addEventListener("mousedown", e => { if (e.target.closest("[data-mic]")) e.preventDefault(); });   // no perder el cursor ni cerrar la casilla
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-mic]"); if (!b) return;
+    if (oyendo) { const mismo = oyendo._b === b; oyendo.stop(); if (mismo) return; }
+    const r = new SR(); r.lang = "es-PE"; r._b = b;
+    r.onresult = x => { const t = [...x.results].map(y => y[0].transcript).join(" ").trim(); if (t && b.isConnected) escribe(b, t); };
+    r.onerror = x => { if (x.error === "not-allowed" || x.error === "service-not-allowed") aviso("El navegador no dejó usar el micrófono."); else if (x.error === "network") aviso("Para dictar necesitas internet."); else if (x.error === "no-speech") aviso("No escuché nada. Toca el micrófono y habla."); };
+    r.onend = () => { if (oyendo === r) oyendo = null; marca(b, false); if (b.id === "dictar") alEscribir(); };
+    try { r.start(); oyendo = r; marca(b, true); } catch (e) { if (oyendo === r) oyendo = null; }
+  });
 }
 
 // ---------- cambiar una nota ----------
@@ -1110,6 +1139,7 @@ $("#lista").addEventListener("focusout", e => {   // tocar en otro lado también
   const cambia = !!pasoEd; if (guardarPaso(e.target) || cambia) setTimeout(() => { const a = document.activeElement; if (!editando && !(a && a.classList.contains("pin"))) pintar(); }, 350);
 });
 $("#lista").addEventListener("click", e => {
+  if (e.target.closest("a.web")) return;   // el enlace se abre; no se edita la nota
   const b = e.target.closest("[data-a]"); if (!b) return;
   const { a, id } = b.dataset; if (a !== "quitapaso" && a !== "vaciar") guardarPaso();
   if (editando && a !== "borrar" && a !== "listo") cerrarEdicion();
@@ -1125,7 +1155,7 @@ $("#lista").addEventListener("keydown", e => {
   if (e.target.id === "autor" && (e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); cerrarEdicion(); return; }
   if (e.target.id === "edita" && e.key === "Escape") { e.preventDefault(); cerrarEdicion(); }
   if (e.target.classList.contains("pin") && e.key === "Escape") { e.preventDefault(); e.target._ya = true; e.target.value = ""; pasoEd = ""; pintar(); }
-  if (e.target.classList.contains("texto") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.target.click(); }
+  if ((e.target.classList.contains("texto") || e.target.matches("div.va")) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.target.click(); }
 });
 
 // ---------- mover una nota en Prioridades: arrastrar con el mouse, o mantener presionado con el dedo ----------
