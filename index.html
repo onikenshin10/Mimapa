@@ -17,6 +17,7 @@
   var m = t && t.modo;
   if (m !== "dia" && m !== "noche") m = matchMedia("(prefers-color-scheme: dark)").matches ? "noche" : "dia";
   document.documentElement.dataset.modo = m;
+  if (location.search === "?mini" && window.top !== window) document.documentElement.className = "mini-v";
 })();
 </script>
 <style>
@@ -135,7 +136,7 @@ header{flex-wrap:wrap}
 .cuadro{min-width:0;padding:0 12px 0 6px;border:1px solid var(--line);border-radius:14px;background:var(--sheet)}
 .cuadro.ab{padding-bottom:4px}
 .cuadro h3 button{padding-left:8px;gap:8px}.cuadro h3 em{font-style:normal;font-size:14px;font-weight:400;color:var(--mut);white-space:nowrap}.cuadro h3 small{white-space:nowrap}.tit .ya{color:var(--ac);font-weight:700}
-#deshacer:disabled{display:none}.op:disabled{opacity:.5;cursor:default}
+#deshacer:disabled{display:none}#flotar[aria-pressed]{color:var(--ac)}.op:disabled{opacity:.5;cursor:default}
 .bien{animation:bien 1s ease-out}.bien .pill{animation:salta .4s ease-out}.mira{animation:mira 1.6s ease-out}
 @keyframes bien{0%{background:#A5D66F66}100%{background:transparent}}@keyframes salta{0%{transform:scale(.7)}60%{transform:scale(1.14)}100%{transform:none}}@keyframes mira{0%,50%{background:var(--field)}100%{background:transparent}}
 .cas{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--line);border-radius:0}
@@ -161,7 +162,7 @@ header{flex-wrap:wrap}
 .elige [aria-pressed=true] .caja{background:var(--box)}.elige [aria-pressed=true] .caja .ic{display:block}
 .pie{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--sheet)}
 @media (max-width:699px){.seis .pill{background:none;color:inherit}.seis .op0,.seis .op5{color:#fff}.seis .op1,.seis .op2,.seis .op3,.seis .op4{color:#16202C}.seis .op0{background:#C62828}.seis .op1{background:#F57C00}.seis .op2{background:#FFD54F}.seis .op3{background:#81D4FA}.seis .op4{background:#A5D66F}.seis .op5{background:#1B6B35}}
-.luna,[data-modo=noche] .sol{display:block}.sol,[data-modo=noche] .luna{display:none}
+.fin .ch,.fin [data-a=listo] .ic{display:none}.luna,[data-modo=noche] .sol{display:block}.sol,[data-modo=noche] .luna{display:none}
 .ncita{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 8px;padding:6px 6px 6px 16px;border:2px solid var(--ac);border-radius:14px;background:var(--sheet)}
 .ncita:focus-within{outline:3px solid var(--ac);outline-offset:1px}
 .ncita textarea{flex:1 0 100%;min-width:0;min-height:44px;max-height:40vh;overflow-y:auto;padding:9px 0;border:0;background:none;font-size:18px;field-sizing:content}
@@ -288,6 +289,29 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 @media (min-width:1200px){#estado .largo{display:inline}#estado .corto{display:none}}
 @media (min-width:1100px) and (hover:hover){.cuadro.ab .gira{opacity:0}.cuadro h3 button:hover .gira,.cuadro h3 button:focus-visible .gira{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ventana chica en la PC: una fila arriba y las notas en tarjetas */
+@media (max-width:699px) and (hover:hover) and (pointer:fine){
+ header h1,#estado:not(.ojo),#tema,.mini-v #estado,.mini-v #abre-menu,.mini-v #flotar{display:none}
+ header{padding:8px 6px 6px 12px;border-bottom:1px solid var(--line)}#pest{order:0;margin-right:auto}#pest button{font-size:15px;padding:0 9px}
+ main,.doble main{padding:12px 12px 72px}
+ .nueva .ed{font-size:16px}
+ .nota{margin-top:10px;padding:6px 8px 6px 14px;border:0;border-top:4px solid var(--star);border-radius:4px;background:var(--sheet)}
+ .nota.tachada{border-top-color:var(--line)}
+ .nota .texto{font-size:16px;-webkit-line-clamp:5;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0;margin-bottom:8px;min-height:32px}
+ section{margin-top:12px}section>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .nota:not(:hover):not(:focus-within) .estrella[aria-pressed=false]{opacity:0}
+ /* la nota abierta ocupa toda la ventana, como una hoja */
+ body:has(.edita){overflow:hidden}
+ .edita,.cas .edita{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;padding:0 14px 8px;border:0;background:var(--sheet)}
+ .edita .fin{order:-1;margin:0 -8px 4px;padding:6px 0;justify-content:flex-start;border-bottom:1px solid var(--line)}
+ .edita .fin [data-a=listo]{order:-2;display:flex;align-items:center;gap:2px;padding:0 10px 0 2px;background:none;color:var(--ac)}
+ .edita .fin .ch{display:flex;order:-1;margin-right:auto}.edita .fin .ic{display:block}
+ .edita .repite>.ic{display:none!important}.edita .repite select{max-width:128px;font-size:15px}.edita .fin .borrar{padding:0 8px}
+ .edita .campo{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;border:0;background:none}
+ .edita .ed{flex:1;min-height:0;overflow-y:auto;font-size:17px}
+ .edita .fotos,.edita .barra{flex:none}.edita .barra{border-top:1px solid var(--line);margin:0;padding-top:4px}
+ .edita .dividir{flex:none;margin:0;font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -302,6 +326,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <symbol id="s-est" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
 <symbol id="s-luna" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
 <symbol id="s-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol>
+<symbol id="s-flota" viewBox="0 0 24 24"><path d="M20 10V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="7" rx="1.500"/></symbol>
 <symbol id="s-lapiz" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
 <symbol id="s-brujula" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
 <symbol id="s-trofeo" viewBox="0 0 24 24"><path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 4.500 3.500 4.500M16 6h3.500c0 3-1.500 4.500-3.500 4.500M12 14v4M8.500 20h7"/></symbol>
@@ -327,6 +352,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  <button id="estado" type="button"></button>
  <button class="icono" id="deshacer" type="button" title="Ctrl + Z" aria-label="Deshacer" disabled><svg class="ic" aria-hidden="true"><use href="#s-des"/></svg><span class="palabra">Deshacer</span></button>
  <button class="icono lupa" id="abre-busca" type="button" aria-label="Buscar"><svg class="ic" aria-hidden="true"><use href="#s-lupa"/></svg></button>
+ <button class="icono" id="flotar" type="button" title="Ventanita siempre a la vista" aria-label="Ventanita siempre a la vista" hidden><svg class="ic" aria-hidden="true"><use href="#s-flota"/></svg></button>
  <button class="icono" id="tema" type="button" aria-label="Modo noche"><svg class="ic luna" aria-hidden="true"><use href="#s-luna"/></svg><svg class="ic sol" aria-hidden="true"><use href="#s-sol"/></svg></button>
  <button class="icono" id="abre-menu" type="button" aria-label="Menú" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#s-menu"/></svg><span class="palabra">Menú</span></button>
 </header>
@@ -343,7 +369,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.9";
+const VERSION = "9.10";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -380,9 +406,12 @@ const I = new Map(), T = new Map(), TB = new Map();
 const vacioE = e => !e || !Object.keys(e).some(k => k !== "_m");
 const paquete = () => ({ v: 1, E, T: [...T.values()], I: [...I.values()], TB: [...TB.values()], B });
 
+// La ventanita comparte las notas, pero lo que está a medio escribir es de cada ventana, y conectarse con otros equipos lo hace solo la grande
+const MINI = document.documentElement.className === "mini-v", deMini = k => MINI && /^mimapa_(borrador|edicion)/.test(k) ? k + "_mini" : k, ajena = k => MINI && /^mimapa_(sync|hoja)$/.test(k);
+let flota = null;
 const leerJSON = k => { try { return JSON.parse(leerLS(k) || "null"); } catch (e) { return null; } };
-function leerLS(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-function ponerLS(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+function leerLS(k) { try { return ajena(k) ? null : localStorage.getItem(deMini(k)); } catch (e) { return null; } }
+function ponerLS(k, v) { try { if (!ajena(k)) localStorage.setItem(deMini(k), v); return true; } catch (e) { return false; } }
 
 function cargar() {
   const crudo = leerLS(CLAVE); if (!crudo) return;
@@ -572,7 +601,7 @@ async function achicar(archivo) {   // como mucho 1280 de lado y unos 400 KB
   } finally { URL.revokeObjectURL(u); }
 }
 async function barrerFotos() {   // una foto que ya no está en ninguna nota espera 30 días y se va
-  const usa = new Set([...I.values(), leerJSON("mimapa_borrador2"), leerJSON("mimapa_edicion")].flatMap(n => lista(n && n.fotos).map(f => f.id)));
+  const usa = new Set([...I.values(), leerJSON("mimapa_borrador2"), leerJSON("mimapa_edicion"), leerJSON("mimapa_borrador2_mini"), leerJSON("mimapa_edicion_mini")].flatMap(n => lista(n && n.fotos).map(f => f.id)));
   for (const id of await FO.ids()) {
     const f = await FO.lee(id); if (!f) continue;
     if (usa.has(id)) { if (f.suelta) { delete f.suelta; await FO.guarda(f); } }
@@ -654,7 +683,7 @@ const notas = () => [...I.values()].filter(n => !n.del && !n.k).sort((a, b) => (
 const mic = () => hayVoz ? `<button class="icono mic" type="button" data-mic aria-label="Dictar con la voz">${ic("mic")}</button>` : "";
 function editor(n) {
   const id = esc(n.id), si = !n.k, bar = si ? BARRA : BARRA.replace(/<button[^>]*data-b="foto".*?<\/button>/, "");
-  return `<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}"></div>${mic()}<div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${bar}</div></div>${si && !pasos(n).length ? `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Dividir en pasos</button>` : ""}${n.k === "cita" ? `<label class="autor">Autor o cita<input id="autor" value="${esc(n.au)}" autocomplete="off" enterkeyhint="done"></label>` : ""}<div class="fin">${TIT[n.k] ? "<span></span>" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}${si ? `<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>` : n.k === "logro" ? `<label class="cuando"><span class="oculto">Cuándo lo lograste</span><input type="date" id="cuando" value="${esFecha(n.cu) ? n.cu : ""}"></label>` : ""}<button class="azul" type="button" data-a="listo">Listo</button></div>`;
+  return `<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}"></div>${mic()}<div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${bar}</div></div>${si && !pasos(n).length ? `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Dividir en pasos</button>` : ""}${n.k === "cita" ? `<label class="autor">Autor o cita<input id="autor" value="${esc(n.au)}" autocomplete="off" enterkeyhint="done"></label>` : ""}<div class="fin">${TIT[n.k] ? "<span></span>" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}${si ? `<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>` : n.k === "logro" ? `<label class="cuando"><span class="oculto">Cuándo lo lograste</span><input type="date" id="cuando" value="${esFecha(n.cu) ? n.cu : ""}"></label>` : ""}<button class="icono ch" type="button" data-a="atras" title="Deshacer (Ctrl + Z)" aria-label="Deshacer lo último que escribiste">${ic("des")}</button><button class="azul" type="button" data-a="listo">${ic("atras")}Listo</button></div>`;
 }
 const abiertos = new Set(); let pasoEd = "";   // notas con sus pasos a la vista, y el paso que se está cambiando
 function vPasos(n) {
@@ -916,7 +945,7 @@ function pintarBarra() {
   if (ed === nota) ed.setAttribute("enterkeyhint", enListaTxt() ? "enter" : "done");
 }
 document.addEventListener("selectionchange", pintarBarra);
-document.addEventListener("mousedown", e => { if (e.target.closest(".barra")) e.preventDefault(); });   // no perder lo seleccionado ni cerrar el teclado
+document.addEventListener("mousedown", e => { if (e.target.closest(".barra,[data-a=atras]")) e.preventDefault(); });   // no perder lo seleccionado ni cerrar el teclado
 let campoFoto = null;
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-b],[data-q]"); if (!b) return;
@@ -1059,6 +1088,7 @@ const ACC = {
   borrar: id => { editando = null; ponerLS("mimapa_edicion", ""); cambiar(con(id, { del: Date.now() }), dice(I.get(id), 1)); },
   recuperar: id => { const n = clon(I.get(id)); delete n.del; cambiar([[id, n]], dice(n, 2)); },
   listo: () => cerrarEdicion(),
+  atras: () => { const e = $("#edita"); if (document.activeElement !== e) e.focus(); orden("undo"); },
   pasos: id => { if (abiertos.has(id)) abiertos.delete(id); else abiertos.add(id); pintar(); },
   dividir: id => {   // si la nota ya tenía una lista, sus puntos pasan a ser los pasos
     const n = I.get(id); abiertos.add(id);
@@ -1142,7 +1172,7 @@ $("#lista").addEventListener("click", e => {
   if (e.target.closest("a.web")) return;   // el enlace se abre; no se edita la nota
   const b = e.target.closest("[data-a]"); if (!b) return;
   const { a, id } = b.dataset; if (a !== "quitapaso" && a !== "vaciar") guardarPaso();
-  if (editando && a !== "borrar" && a !== "listo") cerrarEdicion();
+  if (editando && a !== "borrar" && a !== "listo" && a !== "atras") cerrarEdicion();
   if (id && !deId(id)) { pintar(); return; }
   ACC[a](id, b);
 });
@@ -1374,6 +1404,7 @@ function unir(r) {
 // Pregunta de una en una. Mientras no responda, las dos siguen guardadas.
 let duda = null;
 function preguntarDuda() {
+  if (MINI) return;
   const ds = dudas(); if (!ds.length || dlg.open || editando || cas) return;
   const viva = id => I.has(id) && !I.get(id).del, sirve = d => viva(d.id) && (d.borrada || viva(d.copia) && [d.aqui, d.otra].some(v => iguales(v, I.get(d.id)))), l = ds.filter(sirve);
   if (l.length !== ds.length) ponerLS("mimapa_dudas", JSON.stringify(l)); if (!l.length) return;
@@ -1477,15 +1508,39 @@ ruta();
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && vista === "notas") enfocarNota();
 if (window.visualViewport) visualViewport.addEventListener("resize", () => { const c = $("#edita"); if (c && document.activeElement === c) c.closest(".edita").scrollIntoView({ block: "nearest" }); });   // que el teclado no tape la barrita
 let dia = hoy(); const nuevoDia = () => { if (dia !== hoy()) { dia = hoy(); pintarDeFuera(); } }; setInterval(nuevoDia, 30000);
-setTimeout(() => { barrerFotos().catch(() => {}); if (I.size && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }, 5000);
+setTimeout(() => { if (MINI) return; barrerFotos().catch(() => {}); if (I.size && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }, 5000);
 // otra ventana de Mi Mapa abierta en este mismo equipo
-addEventListener("storage", e => { if (e.key !== CLAVE || !e.newValue) return; try { if (fusionar(JSON.parse(e.newValue))) pintarDeFuera(); } catch (x) {} });
+addEventListener("storage", e => { if (e.key !== CLAVE || !e.newValue) return; try { if (fusionar(JSON.parse(e.newValue))) { pintarDeFuera(); if (flota) { syncPronto(); } } } catch (x) {} });
+if (MINI) {
+  addEventListener("storage", e => { if (e.key === "mimapa_tema") try { document.documentElement.dataset.modo = JSON.parse(e.newValue).modo; colorBarra(); } catch (x) {} });
+  addEventListener("pagehide", () => { guardarPaso(); if (editando) cerrarEdicion(); });   // al cerrarla se guarda lo que se estaba cambiando
+} else if (matchMedia("(display-mode: standalone)").matches && matchMedia("(hover: hover) and (pointer: fine)").matches) {   // instalada: la misma ventana se achica o vuelve a su tamaño
+  const b = $("#flotar"), di = () => { const t = innerWidth < 700 ? "Agrandar" : "Achicar, como una nota"; b.title = t; b.setAttribute("aria-label", t); }; b.hidden = false; di(); addEventListener("resize", di);
+  b.onclick = () => {
+    const chica = innerWidth < 700, g = leerJSON("mimapa_grande") || [1200, 800], w = chica ? Math.min(g[0], screen.availWidth) : 400, h = chica ? Math.min(g[1], screen.availHeight) : 640;
+    if (!chica) ponerLS("mimapa_grande", JSON.stringify([outerWidth, outerHeight]));
+    resizeTo(w, h);
+    setTimeout(() => { if (chica === innerWidth < 700) aviso("La ventana está a pantalla completa. Toca el cuadrado de arriba, junto a la X, y prueba otra vez."); }, 700);
+  };
+} else if ("documentPictureInPicture" in window && window.top === window && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  const b = $("#flotar"); b.hidden = false;
+  b.onclick = async () => {
+    if (flota) { flota.close(); return; }
+    guardarPaso(); if (editando) cerrarEdicion();
+    try {
+      const w = await documentPictureInPicture.requestWindow({ width: 380, height: 560 }), d = w.document, f = d.createElement("iframe");
+      flota = w; b.setAttribute("aria-pressed", "true"); d.title = "Mi Mapa"; d.body.style.cssText = "margin:0;overflow:hidden;background:" + (noche() ? "#12161B" : "#F5F7FA");
+      f.title = "Mi Mapa"; f.allow = "microphone; clipboard-write"; f.style.cssText = "display:block;border:0;width:100%;height:100vh"; f.src = location.href.split(/[?#]/)[0] + "?mini"; f.onload = () => f.focus(); d.body.append(f);
+      w.addEventListener("pagehide", () => { flota = null; b.removeAttribute("aria-pressed"); });
+    } catch (e) { aviso("Este navegador no dejó abrir la ventanita."); }
+  };
+}
 document.addEventListener("visibilitychange", () => { if (document.hidden) { guardarPaso();   // no se cierra lo que está escribiendo (puede haber ido a sacar una foto), pero queda a salvo
-    if (editando) { const c = $("#edita"); ponerLS("mimapa_edicion", JSON.stringify(Object.assign({ id: editando, h: c.innerHTML, fotos: c.closest(".campo")._fotos || [] }, extra()))); } clearTimeout(timSync);
+    if (editando) { const c = $("#edita"); ponerLS("mimapa_edicion", JSON.stringify(Object.assign({ id: editando, h: c.innerHTML, fotos: c.closest(".campo")._fotos || [] }, extra()))); } if (!flota) clearTimeout(timSync);
   } else { ponerLS("mimapa_edicion", ""); nuevoDia(); copiaDiaria(); } sincronizar(); });
 addEventListener("focus", sincronizar); addEventListener("online", sincronizar);
-preguntarDuda(); sincronizar(); setInterval(() => { if (!document.hidden && SY.estado !== "token") sincronizar(); }, 8000);
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").then(reg => {
+preguntarDuda(); sincronizar(); setInterval(() => { if ((!document.hidden || flota) && SY.estado !== "token") sincronizar(); }, 8000);
+if (!MINI && "serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").then(reg => {
   const habia = !!navigator.serviceWorker.controller;
   reg.addEventListener("updatefound", () => { const w = reg.installing; if (w && habia) w.addEventListener("statechange", () => { if (w.state === "activated") aviso("Hay una versión nueva de Mi Mapa", false, "Actualizar", () => location.reload()); }); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
