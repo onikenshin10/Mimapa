@@ -246,6 +246,8 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 .cuerpo input:focus{border-color:var(--ac)}
 .cuerpo .gris{color:var(--mut);font-size:15px}
 .mal{color:var(--bad);font-weight:600}
+.dif{margin:0 12px;padding:10px 0;border:0;border-top:1px solid var(--line)}.dif legend{float:left;width:100%;padding:0;font-weight:600}
+.dif label{clear:both;display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 0}.dif input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac)}.dif b{display:block;font-size:14px;font-weight:600;color:var(--mut)}.dif label span{min-width:0;overflow-wrap:anywhere}
 #aviso{position:fixed;z-index:3;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
 #aviso>div{pointer-events:auto;width:100%;max-width:400px;min-height:52px;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 18px;border-radius:12px;background:var(--bar);color:var(--onbar)}
 #aviso span{flex:1;padding:8px 0}
@@ -374,7 +376,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.12";
+const VERSION = "9.13";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -1343,7 +1345,7 @@ const op = (m, t, s, no) => `<button class="op" type="button" data-m="${m}"${no 
 const noche = () => document.documentElement.dataset.modo === "noche";
 function abrirMenu() {
   guardarPaso(); if (editando) cerrarEdicion();
-  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo") + op("tema", noche() ? "Modo día" : "Modo noche", noche() ? "Fondo claro" : "Fondo oscuro, para descansar la vista"), true);
+  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("hoja", "Mi hoja PDA", HJ.url ? estadoHoja() : "Los cuatro cuadros iguales en tu hoja") + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo") + op("tema", noche() ? "Modo día" : "Modo noche", noche() ? "Fondo claro" : "Fondo oscuro, para descansar la vista"), true);
 }
 function vSync(msg, mal) {
   const roto = SY.token && SY.estado === "token"; if (roto && !msg) { msg = SY.motivo; mal = true; }
@@ -1359,6 +1361,9 @@ const MEN = {
   cerrar: () => dlg.close(), eligio, sube: () => subir(-1), baja: () => subir(1), "pega-una": () => { dlg.close(); pegarJunto(); }, "pega-varias": () => { dlg.close(); pegarSeparado(); },
   papelera: () => { dlg.close(); location.hash = "papelera"; },
   tema: () => { cambiaTema(); dlg.close(); }, sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
+  hoja: () => vHoja(), "hoja-ya": () => { dlg.close(); aviso("Actualizando…"); sincronizarHoja(); }, "hoja-si": () => empezarHoja(),
+  "hoja-copia": () => navigator.clipboard.writeText(HJ.url + "#" + HJ.clave).then(() => aviso("Copiado. Pégalo en el otro equipo, en Enlace de tu hoja."), () => aviso("No se pudo copiar.")),
+  "hoja-salir": () => { Object.assign(HJ, { url: "", clave: "", nueva: 0, estado: "", motivo: "", r: null }); guardarHJ(); dlg.close(); aviso("La hoja quedó desconectada. Tus notas y la hoja siguen como están."); },
   "sync-ya": () => { sincronizar(); dlg.close(); aviso("Actualizando…"); },
   "sync-salir": () => { Object.assign(SY, { token: "", gist: "", etag: "", huella: "", estado: "off", pend: false, unir: 0, motivo: "" }); guardarSY(); pintarEstado(); dlg.close(); aviso("Este equipo quedó desconectado. Tus notas siguen aquí."); }
 };
@@ -1368,7 +1373,7 @@ dlg.addEventListener("click", e => {
   if (m.startsWith("dia-")) { const c = copias()[+m.slice(4)]; dlg.close(); if (c) traer(c).catch(() => aviso("No pude traer esa copia.")); } else if (m.startsWith("duda-")) respondeDuda(m.slice(5)); else if (m.startsWith("av-")) ponerAvance(+m.slice(3)); else if (m.startsWith("el-")) marcaElige(+m.slice(3), b); else if (m.startsWith("cua-")) { dlg.close(); const n = I.get(ubica); if (n && cuadroDe(n) !== +m.slice(4)) soltar(ubica, +m.slice(4)); } else MEN[m]();
 });
 dlg.addEventListener("submit", async e => {
-  e.preventDefault(); const c = $("#clave").value.trim(), b = e.target.querySelector("[type=submit]");
+  e.preventDefault(); if (e.target.id === "f-hoja") { conectarHoja(e.target); return; } const c = $("#clave").value.trim(), b = e.target.querySelector("[type=submit]");
   if (!/^(ghp_|github_pat_)\w{20,}$/.test(c)) { vSync("Esa clave no parece de GitHub. Debe empezar con ghp_", true); return; }
   b.disabled = true; $("#msg").className = "gris"; $("#msg").textContent = "Conectando…";
   try { const ya = await conectar(c); dlg.close(); aviso(ya ? "Listo, este equipo quedó conectado" : SY.motivo); preguntarDuda(); }
@@ -1570,7 +1575,151 @@ async function moverFotos() {
   } catch (e) {} finally { moviendo = false; if (llego) pintarDeFuera(); }
 }
 let timSync;
-function syncPronto() { if (!SY.token) return; SY.pend = true; pintarEstado(); clearTimeout(timSync); timSync = setTimeout(sincronizar, 1500); }
+function syncPronto() { hojaPronto(); if (!SY.token) return; SY.pend = true; pintarEstado(); clearTimeout(timSync); timSync = setTimeout(sincronizar, 1500); }
+
+// ======================================================================
+//  MI HOJA PDA: los cuatro cuadros iguales en Prioridades y en la hoja de la persona.
+//  El enlace y la clave los pega la persona y quedan solo en su equipo; nunca van en este código, ni en las copias, ni en GitHub.
+//  La hoja recuerda lo último que se acordó en cada casilla (base). Si algo difiere de la base, ese lado cambió;
+//  si cambiaron los dos, gana lo más reciente y lo otro queda en la Papelera.
+// ======================================================================
+var HJ = { url: "", clave: "", nueva: 0, estado: "", motivo: "", enCurso: false, espera: 0, r: null };
+Object.assign(HJ, leerJSON("mimapa_hoja") || {});
+const guardarHJ = () => ponerLS("mimapa_hoja", JSON.stringify({ url: HJ.url, clave: HJ.clave, nueva: HJ.nueva }));
+const estadoHoja = () => HJ.estado === "ok" ? HJ.espera ? "Esperando los cambios del otro equipo" : "Al día con tu hoja" : HJ.estado === "falta" ? "Falta que revises las diferencias" : HJ.estado === "mal" ? "No se pudo actualizar" : "Conectando…";
+const FALLA_HOJA = {
+  clave: "La hoja no acepta la clave. Cópiala otra vez, completa.",
+  acceso: "La hoja no respondió como debía. Si es la primera vez, revisa en Apps Script: “Quién tiene acceso” debe decir “Cualquier persona”.",
+  pestana: "No encontré la pestaña “Evaluacion y análisis”. ¿Le cambiaste el nombre? No toqué nada.",
+  forma: "Los cuadros de la hoja no están en su sitio: cambió un título o un número del 1 al 10, o se movieron filas. No toqué nada.",
+  prueba: "Por ahora solo funciona con la hoja que tiene PRUEBA en su nombre. No toqué nada.",
+  ocupada: "La hoja está ocupada. Se intenta otra vez solo."
+};
+async function hoja(d) {
+  if (!navigator.onLine) throw new Error("No hay internet. Se actualiza solo cuando vuelva.");
+  let r; try { r = await fetch(HJ.url, { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ clave: HJ.clave }, d)) }); } catch (e) { throw new Error("No pude llegar a tu hoja. Revisa tu internet y que el enlace esté completo."); }
+  let j; try { j = JSON.parse(await r.text()); } catch (e) { throw new Error(FALLA_HOJA.acceso); }
+  if (j.error) throw new Error(FALLA_HOJA[j.error] || "La hoja respondió con un error. Se intenta otra vez solo.");
+  if (!Array.isArray(j.filas || j.rechazadas)) throw new Error(FALLA_HOJA.acceso);
+  return j;
+}
+const enUna = t => String(t || "").replace(/\s*\n\s*/g, " ").trim(), norma = t => { const x = enUna(t).replace(/\s+/g, " "); return x.length <= 500 ? x : x.slice(0, 480) + "#" + x.length + "#" + huellaTexto(x); };   // para comparar, sin contar espacios de más
+const textoDe = n => enUna(n.texto) || "Foto", deHoja = a => Math.max(0, AV.findIndex(x => x.replace(/\s/g, "").toLowerCase() === String(a).replace(/\s/g, "").toLowerCase()));
+const veApp = n => n ? { id: n.id, t: norma(textoDe(n)), a: avance(n) } : { id: "", t: "", a: 0 };
+const mismo = (p, b) => p.t === b.t && (!p.t || p.a === b.a), en40 = () => CUA.flatMap((q, i) => casillas(i).s), sitio = j => Math.floor(j / 10) * 100 + j % 10;
+// Lo que hay en la hoja. "Actividad 5" en la casilla 5 es relleno: cuenta como vacía.
+const veHoja = (f, j, b) => { let t = norma(f[0]); if (t.toLowerCase() === "actividad " + (j % 10 + 1) && !(b && b.t === t)) t = ""; return { t, a: t ? deHoja(f[1]) : 0, txt: t ? enUna(f[0]) : "", sin: !!t && !String(f[1]).trim() }; };
+// Cuándo cambió por última vez lo que está, o estaba, en una casilla
+function horaDe(n, b) {
+  return Math.max(0, ...[n && n.id, b && b.id].filter(Boolean).map(id => { const m = I.get(id); if (!m) return B["i:" + id] || 0; return Math.max(m._m || 0, m.r && m.x && !tachada(m) ? Date.parse(inicio(m.r) + "T00:00") : 0); }));
+}
+function aPapelera(n, id) { if (I.has(id)) return; const z = Object.assign(clon(n), { id, del: Date.now() }); delete z.c; escribir(id, z); }
+// Pone en Prioridades lo que dice la hoja. ops = [{ j, t, txt, a }]
+function aplicarHoja(ops, A, base, primera) {
+  const usada = new Set(), va = new Map(), nota = op => A[op.j], busca = (op, l) => l.find(n => n && !usada.has(n.id) && norma(textoDe(n)) === op.t), toma = (op, n) => { usada.add(n.id); va.set(op, n); };
+  const llenas = ops.filter(o => o.t), viejas = ops.map(nota).filter(Boolean);
+  llenas.forEach(o => { const n = nota(o); if (n && norma(textoDe(n)) === o.t) toma(o, n); });          // sigue la misma
+  llenas.forEach(o => { if (!va.has(o)) { const n = busca(o, viejas); if (n) toma(o, n); } });           // la movió en la hoja
+  const libres = notas().filter(n => cuadroDe(n) < 0); llenas.forEach(o => { if (!va.has(o)) { const n = busca(o, libres); if (n) toma(o, n); } });   // la cortó antes y la pegó ahora
+  if (!primera) llenas.forEach(o => { const n = nota(o); if (!va.has(o) && n && !usada.has(n.id)) toma(o, n); });   // le cambió el texto
+  const fuera = viejas.filter(n => !usada.has(n.id)); fuera.forEach(n => { const [id, z] = casa(n, -1); escribir(id, z); });
+  llenas.forEach(o => {
+    let n = va.get(o); const nueva = !n, b = base && base[o.j] || {};
+    if (!n) { n = enBlanco(); const id = `hoja-${o.j}-${(huellaTexto(o.t + (b.m || 0) + (b.id || "")) >>> 0).toString(36)}`; if (!I.has(id)) n.id = id; }   // el mismo nombre en los dos equipos, para que no salga doble
+    const z = nueva ? n : casa(n, sitio(o.j))[1]; z.c = sitio(o.j);
+    if (nueva || norma(textoDe(n)) !== o.t) { if (!nueva && rica(n)) aPapelera(n, n.id + "-h" + (huellaTexto(n.texto) >>> 0).toString(36)); z.texto = o.txt; delete z.h; delete z.hk; }
+    if (avance(z) !== o.a && !(o.sin && !nueva)) {   // sin avance en la hoja: conserva el que tenía
+      if (o.a === 5) { z.x = true; z.xd = hoy(); } else { z.x = false; delete z.xd; z.av = o.a; } }
+    escribir(z.id, z);
+  });
+  return fuera;
+}
+// Compara los dos lados con la base, junta los cambios y dice qué hay que escribir en la hoja
+function juntarHoja(r, dif, eleccion) {
+  CUA.forEach((q, i) => casillas(i).s.forEach((n, k) => { if (n && n.c !== i * 100 + k) { const [id, z] = casa(n, i * 100 + k); escribir(id, z); } }));   // si dos equipos usaron la misma casilla, queda escrito dónde está cada una
+  const A = en40(), H = r.filas.map((f, j) => veHoja(f, j, r.base && r.base[j])), ops = [], quietas = new Set(), guarda = [], tocadas = new Set();
+  H.forEach((h, j) => {
+    const n = A[j], ap = veApp(n), b = r.base && r.base[j] || { id: "", t: "", a: 0, m: 0 };
+    const deLaHoja = () => guarda.push([Object.assign(enBlanco(), { texto: h.txt, av: h.a < 5 ? h.a : 0, x: h.a === 5 }), `hoja-p-${j}-${(huellaTexto(h.t + (b.m || 0)) >>> 0).toString(36)}`]);
+    if (eleccion) { if (mismo(h, ap)) return; if (eleccion[j] === "hoja") ops.push(Object.assign({ j }, h)); else if (h.t && h.t !== ap.t && !A.some(m => m && norma(textoDe(m)) === h.t)) deLaHoja(); return; }
+    const enHoja = !mismo(h, b), enApp = ap.id !== b.id || !mismo(ap, b), hora = horaDe(n, b);
+    if (enApp && hora <= b.m) { quietas.add(j); return; }   // este equipo está atrasado: espera a que se junte con el otro
+    if (!enHoja) return; tocadas.add(j);
+    if (mismo(h, ap)) return;
+    if (!enApp) { ops.push(Object.assign({ j }, h)); return; }
+    if (ap.id && ap.id === b.id && h.t) {   // un lado cambió el texto y el otro el avance: valen los dos
+      const ta = ap.t !== b.t, th = h.t !== b.t, aa = ap.a !== b.a, ah = h.a !== b.a;
+      if (!(ta && th) && !(aa && ah)) { ops.push({ j, t: th ? h.t : ap.t, txt: th ? h.txt : textoDe(n), a: ah ? h.a : ap.a, sin: ah && h.sin }); return; }
+    }
+    if (hora > (r.filas[j][2] || r.ahora) - dif) { if (h.t && h.t !== b.t && h.t !== ap.t) deLaHoja(); }
+    else { if (n && ap.t !== b.t && ap.id === b.id && ap.t !== h.t) guarda.push([n, n.id + "-h" + (huellaTexto(ap.t) >>> 0).toString(36)]); ops.push(Object.assign({ j }, h)); }
+  });
+  guarda.forEach(([n, id]) => aPapelera(n, id));
+  const fuera = aplicarHoja(ops, A, r.base, !!eleccion), Z = en40(), cambios = [];
+  H.forEach((h, j) => {
+    if (quietas.has(j)) return; const n = Z[j], z = veApp(n), b = r.base && r.base[j];
+    if (!eleccion && z.id === b.id && mismo(z, b) && !tocadas.has(j)) return;
+    const f = r.filas[j], t = z.t === h.t ? null : n ? textoDe(n) : "", a = z.t ? (z.a === h.a && t === null && f[1] || f[1] === AV[z.a]) ? null : AV[z.a] : t === "" && f[1] ? "" : null;
+    cambios.push({ j, esp: [f[0], f[1]], t, a, b: Object.assign(z, { m: horaDe(n, b) }) });
+  });
+  return { cambios, fuera, guardadas: guarda.length, quietas: quietas.size, hubo: ops.length + guarda.length };
+}
+const ocupada = () => editando || cas || dr && dr.on;
+function avisoHoja(c) {
+  const ver = () => { $("#aviso").textContent = ""; if (location.hash !== "#brujula") location.hash = "brujula"; }, l = c.fuera.filter(n => !I.get(n.id) || cuadroDe(I.get(n.id)) < 0);
+  if (l.length) aviso(l.length === 1 ? `Vaciaste una casilla en la hoja. “${recorte(l[0].texto || "Foto", "")}” está en ${tachada(l[0]) ? "Tachadas" : "Sin ordenar"}.` : `Vaciaste ${l.length} casillas en la hoja. Esas notas están en Sin ordenar.`, false, "Ver", ver);
+  else if (c.guardadas) aviso("Cambiaste lo mismo en los dos lados. Quedó lo más reciente, y lo anterior está en la Papelera.", false, "Entendido", () => { $("#aviso").textContent = ""; });
+}
+async function sincronizarHoja() {
+  if (!HJ.url || HJ.enCurso || document.hidden && !flota || ocupada() || HJ.estado === "falta" && dlg.open) return;
+  if (SY.token && navigator.onLine && (SY.enCurso || SY.pend && SY.estado === "ok")) { hojaPronto(); return; }   // primero se juntan el celular y la PC
+  HJ.enCurso = true; const url = HJ.url; let otra = false;
+  try {
+    const t0 = Date.now(), r = await hoja({ op: "leer" }), dif = r.ahora - (t0 + Date.now()) / 2; if (HJ.url !== url) return;
+    if (!r.base || HJ.nueva) { HJ.r = r; HJ.estado = "falta"; HJ.motivo = ""; return; }
+    if (ocupada()) { otra = true; return; }
+    const c = juntarHoja(r, dif); HJ.espera = c.quietas;
+    if (c.hubo) { guardarLocal(); syncPronto(); pintarDeFuera(); avisoHoja(c); }
+    if (c.cambios.length) { const e = await hoja({ op: "escribir", cambios: c.cambios }); otra = e.rechazadas.length > 0; }
+    HJ.estado = "ok"; HJ.motivo = "";
+  } catch (e) { if (HJ.url !== url) return; const antes = HJ.estado; HJ.estado = "mal"; HJ.motivo = e.message; if (antes === "ok" && navigator.onLine && e.message !== FALLA_HOJA.ocupada) aviso("Mi Mapa y tu hoja dejaron de estar conectados. Míralo en el menú, en Mi hoja PDA."); }
+  finally { HJ.enCurso = false; if (otra) hojaPronto(); }
+}
+let timHoja; function hojaPronto() { if (!HJ.url || HJ.estado === "falta") return; clearTimeout(timHoja); timHoja = setTimeout(sincronizarHoja, 2500); }
+function difHoja() { const A = en40(); return HJ.r.filas.map((f, j) => ({ j, h: veHoja(f, j, HJ.r.base && HJ.r.base[j]), n: A[j], p: veApp(A[j]) })).filter(d => !mismo(d.h, d.p)); }
+function vHoja(msg) {
+  if (!HJ.url) { ventana("Mi hoja PDA", `<form class="cuerpo" id="f-hoja"><p>Pega el enlace y la clave de tu hoja. Quedan solo en este equipo.</p><label style="width:100%">Enlace de tu hoja<input id="h-url" type="text" inputmode="url" autocomplete="off" placeholder="https://script.google.com/…/exec"></label><label style="width:100%">Clave<input id="h-clave" type="password" autocomplete="off"></label><p id="h-msg" role="status" class="${msg ? "mal" : "gris"}">${esc(msg || "Al conectar no cambia nada: primero verás las diferencias.")}</p><button class="azul" type="submit">Conectar</button></form>`); $("#h-url").focus(); return; }
+  const salir = `<button class="enlace" type="button" data-m="hoja-salir">Desconectar la hoja</button>`;
+  if (HJ.estado === "falta" && HJ.r) {
+    const l = difHoja(), dice = (t, a) => t ? `${esc(t)} · ${AV[a]}` : "Vacía";
+    ventana("Revisa antes de conectar", `<div class="cuerpo"><p>${l.length ? `${l.length === 1 ? "Hay 1 casilla distinta" : `Hay ${l.length} casillas distintas`}. Elige qué queda en cada una.` : "Las 40 casillas ya son iguales."} Todavía no cambié nada.</p>${msg ? `<p class="mal">${esc(msg)}</p>` : ""}</div>${l.map(d => `<fieldset class="dif"><legend>${CUA[Math.floor(d.j / 10)][0]}, casilla ${d.j % 10 + 1}</legend><label><input type="radio" name="d${d.j}" value="app" checked><span><b>Mi Mapa</b>${dice(d.n ? textoDe(d.n) : "", d.p.a)}</span></label><label><input type="radio" name="d${d.j}" value="hoja"><span><b>Hoja</b>${dice(d.h.txt, d.h.a)}</span></label></fieldset>`).join("")}<div class="cuerpo">${l.length ? `<p class="gris">Lo que no elijas no se pierde: lo de la hoja queda 30 días en la Papelera de Mi Mapa, y lo de Mi Mapa pasa a Sin ordenar.</p>` : ""}<button class="azul" type="button" data-m="hoja-si">${l.length ? "Sí, dejarlo así" : "Sí, conectar"}</button>${salir}</div>`); return;
+  }
+  ventana("Mi hoja PDA", `<div class="cuerpo"><p>${esc(estadoHoja())}.</p>${HJ.motivo ? `<p class="mal">${esc(HJ.motivo)}</p>` : ""}<p class="gris">Lo que cambies en Prioridades aparece en la hoja en unos segundos, y al revés cuando Mi Mapa está abierto.</p><button class="azul" type="button" data-m="hoja-ya">Actualizar ahora</button><button class="enlace" type="button" data-m="hoja-copia">Copiar enlace y clave para el otro equipo</button>${salir}</div>`);
+}
+async function conectarHoja(f) {
+  let u = $("#h-url").value.trim(), k = $("#h-clave").value.trim(); if (!u && k.startsWith("https://")) { u = k; k = ""; $("#h-url").value = u; $("#h-clave").value = ""; } const m = $("#h-msg"), b = f.querySelector("[type=submit]"), di = t => { m.className = "mal"; m.textContent = t; b.disabled = false; };
+  if (u.includes("#")) [u, k] = [u.split("#")[0], u.split("#")[1]];
+  if (/\/dev$/.test(u)) { di("Ese enlace es el de prueba de Google. Copia el que termina en /exec."); return; }
+  if (!/^https:\/\/script\.google\.com\/[\w./-]+\/exec$/.test(u)) { di("Ese enlace no parece el de tu hoja. Empieza con https://script.google.com y termina en /exec."); return; }
+  if (!k) { di("Falta la clave."); return; }
+  b.disabled = true; m.className = "gris"; m.textContent = "Leyendo tu hoja…";
+  Object.assign(HJ, { url: u, clave: k, nueva: 1, estado: "", motivo: "" });
+  try { HJ.r = await hoja({ op: "leer" }); HJ.estado = "falta"; guardarHJ(); vHoja(); }
+  catch (e) { HJ.url = HJ.clave = ""; di(e.message); }
+}
+async function empezarHoja() {
+  if (HJ.enCurso) return; HJ.enCurso = true; const b = dlg.querySelector("[data-m=hoja-si]"), el = {}, vistas = JSON.stringify(difHoja().map(d => [d.j, d.h, d.p])); dlg.querySelectorAll(".dif input:checked").forEach(i => { el[+i.name.slice(1)] = i.value; }); b.disabled = true; b.textContent = "Un momento…";
+  try {
+    const t0 = Date.now(), r = await hoja({ op: "leer" }); HJ.r = r;
+    if (JSON.stringify(difHoja().map(d => [d.j, d.h, d.p])) !== vistas) { vHoja("Algo cambió mientras mirabas. Revisa otra vez."); return; }
+    // primero la hoja y después Mi Mapa: se calcula en un ensayo y, si la hoja no acepta, aquí no cambia nada
+    const antes = JSON.stringify([[...I], B]), c = juntarHoja(r, r.ahora - (t0 + Date.now()) / 2, el);
+    let e; try { e = await hoja({ op: "escribir", todo: true, cambios: c.cambios }); if (e.rechazadas.length) throw new Error("La hoja cambió mientras tanto. Revisa otra vez."); }
+    catch (x) { const [l, b0] = JSON.parse(antes); I.clear(); l.forEach(([id, n]) => I.set(id, n)); B = b0; guardarLocal(); throw x; }
+    HJ.nueva = 0; HJ.estado = "ok"; HJ.motivo = ""; HJ.r = null; guardarHJ(); guardarLocal(); syncPronto(); dlg.close(); pintar(); aviso("Listo, Mi Mapa y tu hoja están conectados");
+  } catch (x) { vHoja(x.message); }
+  finally { HJ.enCurso = false; }
+}
 
 // ======================================================================
 //  ARRANQUE
@@ -1591,7 +1740,7 @@ if (window.visualViewport) visualViewport.addEventListener("resize", () => { con
 let dia = hoy(); const nuevoDia = () => { if (dia !== hoy()) { dia = hoy(); pintarDeFuera(); } }; setInterval(nuevoDia, 30000);
 setTimeout(() => { if (MINI) return; barrerFotos().catch(() => {}); if (I.size && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }, 5000);
 // otra ventana de Mi Mapa abierta en este mismo equipo
-addEventListener("storage", e => { if (e.key !== CLAVE || !e.newValue) return; try { if (fusionar(JSON.parse(e.newValue))) { pintarDeFuera(); if (flota) { syncPronto(); } } } catch (x) {} });
+addEventListener("storage", e => { if (e.key !== CLAVE || !e.newValue) return; try { if (fusionar(JSON.parse(e.newValue))) { pintarDeFuera(); if (flota) { syncPronto(); hojaPronto(); } } } catch (x) {} });
 if (MINI) {
   addEventListener("storage", e => { if (e.key === "mimapa_tema") try { document.documentElement.dataset.modo = JSON.parse(e.newValue).modo; colorBarra(); } catch (x) {} });
   addEventListener("pagehide", () => { guardarPaso(); if (editando) cerrarEdicion(); });   // al cerrarla se guarda lo que se estaba cambiando
@@ -1619,14 +1768,14 @@ if (MINI) {
 document.addEventListener("visibilitychange", () => { if (document.hidden) { guardarPaso();   // no se cierra lo que está escribiendo (puede haber ido a sacar una foto), pero queda a salvo
     if (editando) { const c = $("#edita"); ponerLS("mimapa_edicion", JSON.stringify(Object.assign({ id: editando, h: c.innerHTML, fotos: c.closest(".campo")._fotos || [] }, extra()))); } if (!flota) clearTimeout(timSync);
   } else { ponerLS("mimapa_edicion", ""); nuevoDia(); copiaDiaria(); } sincronizar(); });
-addEventListener("focus", sincronizar); addEventListener("online", sincronizar);
+addEventListener("focus", sincronizar); addEventListener("focus", sincronizarHoja); addEventListener("online", sincronizarHoja); setInterval(sincronizarHoja, 15000); setTimeout(sincronizarHoja, 3000); addEventListener("online", sincronizar);
 preguntarDuda(); sincronizar(); setInterval(() => { if ((!document.hidden || flota) && SY.estado !== "token") sincronizar(); }, 8000);
 if (!MINI && "serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").then(reg => {
   const habia = !!navigator.serviceWorker.controller;
   reg.addEventListener("updatefound", () => { const w = reg.installing; if (w && habia) w.addEventListener("statechange", () => { if (w.state === "activated") aviso("Hay una versión nueva de Mi Mapa", false, "Actualizar", () => location.reload()); }); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
 }).catch(() => {});
-window.__mimapa = { casillas, traerBrujula, hecho, VERSION, I, T, TB, get E() { return E; }, get B() { return B; }, SY, paquete, traer, fusionar, sincronizar, tachada, FO };
+window.__mimapa = { HJ, sincronizarHoja, casillas, traerBrujula, hecho, VERSION, I, T, TB, get E() { return E; }, get B() { return B; }, SY, paquete, traer, fusionar, sincronizar, tachada, FO };
 })();
 </script>
 </body>
