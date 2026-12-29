@@ -102,8 +102,10 @@ section>h2{padding-bottom:6px;border-bottom:1px solid var(--line)}
 .dividir .ic,.agrega .ic{width:20px;height:20px}
 .paso{display:flex;align-items:flex-start;min-height:44px;padding-left:4px}
 .paso{flex-wrap:wrap}.debajo{color:var(--mut);opacity:.55}.debajo .ic{width:18px;height:18px}
-.det,.fdet{flex:1 1 100%!important;margin:-4px 0 8px 38px;min-width:0}.det{padding:2px 8px 4px 10px;border-left:3px solid var(--line);font-size:15px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
-textarea.pin{height:auto;min-height:64px;padding:8px 10px;background:var(--field);border-radius:10px;overflow-y:auto;field-sizing:content;line-height:1.4}
+.det,.fsub[data-parte=d]{flex:1 1 100%;margin:-4px 0 8px 38px;min-width:0}.det ul,.det ol{margin:0;padding-left:22px}.det ul{list-style:disc}.det ol{list-style:decimal}
+.fsub{position:relative;flex:1;min-width:0;padding:0 10px;border:2px solid var(--ac);border-radius:10px;background:var(--sheet)}.fsub .ed{height:auto;min-height:40px;padding:8px 40px 4px 0;background:none!important;box-shadow:none!important;font-size:16px;text-decoration:none;color:var(--ink)}.fsub[data-parte=d] .ed{min-height:62px}.fsub .mic{position:absolute;top:0;right:0}.fsub .barra button{height:40px}
+.mas2{display:flex;flex-wrap:wrap;gap:4px 22px}.vcom{margin-left:16px}.avance.vcom:first-child{margin-left:0}
+.coms{margin:0 0 8px;padding:0}.com{display:flex;align-items:flex-start;min-height:40px}.com form{flex:1;min-width:0;display:flex}.ctx{display:flex;align-items:baseline;flex:1;min-width:0;padding:6px 8px 6px 4px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}.ctx span{min-width:0}.web{padding:3px 0}.ctx small{flex:none;min-width:52px;margin-right:10px;font-size:14px;color:var(--mut)}.ncom .pin{border-bottom:1px solid var(--line)}.det{padding:2px 8px 4px 10px;border-left:3px solid var(--line);font-size:15px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
 .cas.conp{flex-wrap:wrap;column-gap:10px;row-gap:0}.pz{flex:1 1 100%;padding:0 0 4px 28px;cursor:default}.pz .avance{min-height:36px;margin:0;padding:0}
 .paso .ptx:has(+.debajo){flex:0 1 auto}.paso:hover .debajo,.debajo:focus-visible{opacity:1}
 .paso .marca{margin-left:-10px}
@@ -116,7 +118,7 @@ textarea.pin{height:auto;min-height:64px;padding:8px 10px;background:var(--field
 .guia{margin:8px 0 12px;color:var(--mut);font-size:15px}
 .va{width:100%;min-height:44px;padding:8px 0;text-align:left;border-radius:0;cursor:inherit;font-size:16px;line-height:1.3}
 .va span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
-header{flex-wrap:wrap}
+header{flex-wrap:wrap}header h1{white-space:nowrap}header::after{content:"";order:4;flex:0 0 100%}.buscando header::after{display:none}
 #volver{order:5;min-height:44px;display:flex;align-items:center;gap:4px;margin-left:-4px;padding-right:6px;font-weight:600;color:var(--ac);white-space:nowrap}
 #volver .ic{width:20px;height:20px}
 #estado{order:6;min-width:0;min-height:44px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
@@ -167,7 +169,7 @@ header{flex-wrap:wrap}
 .elige [aria-pressed=true] .caja{background:var(--box)}.elige [aria-pressed=true] .caja .ic{display:block}
 .pie{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--sheet)}
 @media (max-width:699px){.seis .pill{background:none;color:inherit}.seis .op0,.seis .op5{color:#fff}.seis .op1,.seis .op2,.seis .op3,.seis .op4{color:#16202C}.seis .op0{background:#C62828}.seis .op1{background:#F57C00}.seis .op2{background:#FFD54F}.seis .op3{background:#81D4FA}.seis .op4{background:#A5D66F}.seis .op5{background:#1B6B35}}
-.fin .ch,.fin [data-a=listo] .ic{display:none}.luna,[data-modo=noche] .sol{display:block}.sol,[data-modo=noche] .luna{display:none}
+.fin .ch,.fin [data-a=listo] .ic{display:none}
 .ncita{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 8px;padding:6px 6px 6px 16px;border:2px solid var(--ac);border-radius:14px;background:var(--sheet)}
 .ncita:focus-within{outline:3px solid var(--ac);outline-offset:1px}
 .ncita textarea{flex:1 0 100%;min-width:0;min-height:44px;max-height:40vh;overflow-y:auto;padding:9px 0;border:0;background:none;font-size:18px;field-sizing:content}
@@ -251,7 +253,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 @media (hover:hover){.op:hover,header button:not(:disabled):hover,.marca:hover,.estrella:hover{background:var(--field)}}
 @media (min-width:700px){
  header{flex-wrap:nowrap;padding:14px 28px;gap:4px;background:var(--sheet);border-bottom:1px solid var(--line)}
- header h1,.buscando header h1{display:block;flex:none;margin-right:20px;font-size:22px}
+ header::after{display:none}header h1,.buscando header h1{display:block;flex:none;margin-right:20px;font-size:22px}
  .busca,.buscando .busca{display:flex;flex:1 1 0;min-width:80px;max-width:420px;margin-right:auto}
  .buscando header>.icono{display:flex}
  header>.icono.lupa{display:none}
@@ -296,8 +298,9 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* ventana chica en la PC: una fila arriba y las notas en tarjetas */
 @media (max-width:699px) and (hover:hover) and (pointer:fine){
- header h1,#estado:not(.ojo),#tema,.mini-v #estado,.mini-v #abre-menu,.mini-v #flotar{display:none}
+ header::after,header h1,#estado:not(.ojo),.mini-v #estado,.mini-v #abre-menu,.mini-v #flotar{display:none}
  header{padding:8px 6px 6px 12px;border-bottom:1px solid var(--line)}#pest{order:0;margin-right:auto}#pest button{font-size:15px;padding:0 9px}
+@media (max-width:380px){#pest button{padding:0 5px}}
  main,.doble main{padding:12px 12px 72px}
  .nueva .ed{font-size:16px}
  .nota{margin-top:10px;padding:6px 8px 6px 14px;border:0;border-top:4px solid var(--star);border-radius:4px;background:var(--sheet)}
@@ -315,7 +318,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  .edita .campo{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;border:0;background:none}
  .edita .ed{flex:1;min-height:0;overflow-y:auto;font-size:17px}
  .edita .fotos,.edita .barra{flex:none}.edita .barra{border-top:1px solid var(--line);margin:0;padding-top:4px}
- .nota .pasos .marca{margin-left:-10px}.edita .dividir{flex:none;margin:0;font-size:15px}
+ .nota .pasos .marca{margin-left:-10px}.edita .mas2{flex:none}.edita .dividir{margin:0;font-size:15px}
 }
 </style>
 </head>
@@ -329,8 +332,6 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <symbol id="s-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="s-mas" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
 <symbol id="s-est" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
-<symbol id="s-luna" viewBox="0 0 24 24"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></symbol>
-<symbol id="s-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol>
 <symbol id="s-flota" viewBox="0 0 24 24"><path d="M20 10V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="7" rx="1.500"/></symbol>
 <symbol id="s-lapiz" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
 <symbol id="s-brujula" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
@@ -358,7 +359,6 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  <button class="icono" id="deshacer" type="button" title="Ctrl + Z" aria-label="Deshacer" disabled><svg class="ic" aria-hidden="true"><use href="#s-des"/></svg><span class="palabra">Deshacer</span></button>
  <button class="icono lupa" id="abre-busca" type="button" aria-label="Buscar"><svg class="ic" aria-hidden="true"><use href="#s-lupa"/></svg></button>
  <button class="icono" id="flotar" type="button" title="Ventanita siempre a la vista" aria-label="Ventanita siempre a la vista" hidden><svg class="ic" aria-hidden="true"><use href="#s-flota"/></svg></button>
- <button class="icono" id="tema" type="button" aria-label="Modo noche"><svg class="ic luna" aria-hidden="true"><use href="#s-luna"/></svg><svg class="ic sol" aria-hidden="true"><use href="#s-sol"/></svg></button>
  <button class="icono" id="abre-menu" type="button" aria-label="Menú" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#s-menu"/></svg><span class="palabra">Menú</span></button>
 </header>
 <main>
@@ -374,7 +374,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.11";
+const VERSION = "9.12";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -446,7 +446,9 @@ const corta = x => new Date(x + "T12:00").toLocaleDateString("es-PE", { day: "nu
 const paraCuando = n => !esFecha(n.fe) ? "" : n.fe === hoy() ? "Para hoy" : (n.fe < hoy() ? "Era para el " : "Para el ") + corta(n.fe);
 const pasos = n => lista(n.p).filter(p => p && p.id && p.t);
 const detalle = (n, p) => n.pd && typeof n.pd === "object" && typeof n.pd[p.id] === "string" ? n.pd[p.id] : "";
-const enPasos = (n, b) => pasos(n).some(p => plano(p.t).includes(b) || plano(detalle(n, p)).includes(b));
+const comentarios = n => lista(n.cm).filter(c => c && c.id && typeof c.t === "string" && c.t);
+const subTexto = (n, k, p) => { const f = n.pf && n.pf[k + ":" + p.id]; return { id: `${n.id}/${k}:${p.id}`, texto: k === "d" ? detalle(n, p) : p.t, h: f && typeof f.h === "string" ? f.h : "", hk: f ? f.hk : 0 }; };
+const enPasos = (n, b) => comentarios(n).some(c => plano(c.t).includes(b)) || pasos(n).some(p => plano(p.t).includes(b) || plano(detalle(n, p)).includes(b));
 const faltan = n => pasos(n).filter(p => !hecho(n, p)).length, diceFaltan = k => k === 1 ? "Te falta 1 subtarea" : `Te faltan ${k} subtareas`;
 const hecho = (n, p) => !!p.x && !(n.r && (p.d || "") < inicio(n.r));
 
@@ -523,6 +525,7 @@ function enlaces(html) {
   }
   return c.innerHTML;
 }
+const toca = h => h.includes("<a ") ? 'tabindex="0"' : 'role="button" tabindex="0"';
 const enLineas = t => t.split("\n").map(x => `<div>${esc(x) || "<br>"}</div>`).join("");
 const paraEditar = n => { const h = forma(n); return h ? h.replace(/<mark>/g, `<span style="background-color:${AMARILLO}">`).replace(/<\/mark>/g, "</span>") : enLineas(n.texto); };
 const MARCA = /^\s*(?:[-*•–]|\d{1,3}[.)]|[☐☑✓○])\s+/;
@@ -691,21 +694,36 @@ const notas = () => [...I.values()].filter(n => !n.del && !n.k).sort((a, b) => (
 const mic = () => hayVoz ? `<button class="icono mic" type="button" data-mic aria-label="Dictar con la voz">${ic("mic")}</button>` : "";
 function editor(n) {
   const id = esc(n.id), si = !n.k, bar = si ? BARRA : BARRA.replace(/<button[^>]*data-b="foto".*?<\/button>/, "");
-  return `<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}"></div>${mic()}<div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${bar}</div></div>${si && !pasos(n).length ? `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Agregar subtareas</button>` : ""}${n.k === "cita" ? `<label class="autor">Autor o cita<input id="autor" value="${esc(n.au)}" autocomplete="off" enterkeyhint="done"></label>` : ""}<div class="fin">${TIT[n.k] ? "<span></span>" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}${si ? `<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>` : n.k === "logro" ? `<label class="cuando"><span class="oculto">Cuándo lo lograste</span><input type="date" id="cuando" value="${esFecha(n.cu) ? n.cu : ""}"></label>` : ""}<button class="icono ch" type="button" data-a="atras" title="Deshacer (Ctrl + Z)" aria-label="Deshacer lo último que escribiste">${ic("des")}</button><button class="azul" type="button" data-a="listo">${ic("atras")}Listo</button></div>`;
+  return `<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}"></div>${mic()}<div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${bar}</div></div>${si ? `<div class="mas2">${pasos(n).length ? "" : `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Agregar subtareas</button>`}<button class="dividir" type="button" data-a="comentar" data-id="${id}">${ic("frase")}Comentar</button></div>` : ""}${n.k === "cita" ? `<label class="autor">Autor o cita<input id="autor" value="${esc(n.au)}" autocomplete="off" enterkeyhint="done"></label>` : ""}<div class="fin">${TIT[n.k] ? "<span></span>" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}${si ? `<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>` : n.k === "logro" ? `<label class="cuando"><span class="oculto">Cuándo lo lograste</span><input type="date" id="cuando" value="${esFecha(n.cu) ? n.cu : ""}"></label>` : ""}<button class="icono ch" type="button" data-a="atras" title="Deshacer (Ctrl + Z)" aria-label="Deshacer lo último que escribiste">${ic("des")}</button><button class="azul" type="button" data-a="listo">${ic("atras")}Listo</button></div>`;
 }
 const abiertos = new Set(); let pasoEd = "", detEd = "";   // notas con sus pasos a la vista, y el paso que se está cambiando
+const sinFotoBarra = () => BARRA.replace(/<button[^>]*data-b="foto".*?<\/button>/, ""), sinLista = () => sinFotoBarra().replace(/<button[^>]*data-b="(puntos|nums)".*?<\/button>/g, "");
+// Un renglón que se escribe con la barrita: el nombre de la subtarea (t) o el texto de abajo (d)
+const cajaSub = (id, p, k) => `<div class="campo fsub" data-k="sub" data-id="${id}" data-p="${esc(p.id)}" data-parte="${k}"><div class="ed pin" contenteditable="true" role="textbox" aria-multiline="${k === "d"}" aria-label="${k === "t" ? "Cambiar la subtarea" : "Detalle de: " + esc(p.t)}" data-pista="Escribe aquí lo que quieras"></div>${mic()}<div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${k === "t" ? sinLista() : sinFotoBarra()}</div></div>`;
+const verCom = new Set(); let comEd = "";   // notas con sus comentarios a la vista, y el que se está cambiando
 function vPasos(n) {
-  const ps = pasos(n), id = esc(n.id), b = plano(q.trim()), ab = abiertos.has(n.id) || !!b && enPasos(n, b); if (!ps.length && !ab) return "";
-  const caja = (v, pl, x) => `<form data-id="${id}" data-p="${x}"><input class="pin" value="${esc(v)}" placeholder="${pl}" aria-label="${pl}" enterkeyhint="${x ? "done" : "next"}" autocomplete="off"></form>`;
-  return (ps.length ? `<button class="avance" type="button" data-a="pasos" data-id="${id}" aria-expanded="${ab}" aria-label="${ps.filter(p => hecho(n, p)).length} de ${ps.length} subtareas">${ps.filter(p => hecho(n, p)).length} de ${ps.length}${ic("mas")}</button>` : "")
-    + (ab ? `<ul class="pasos">${ps.map(p => `<li class="paso${hecho(n, p) ? " hecho" : ""}"><button class="icono marca" type="button" data-a="paso" data-id="${id}" data-p="${esc(p.id)}" aria-pressed="${hecho(n, p)}" aria-label="Marcar la subtarea: ${esc(p.t)}"><span class="caja">${ic("ok")}</span></button>${pasoEd === p.id ? caja(p.t, "Cambiar la subtarea", esc(p.id)) + `<button class="icono" type="button" data-a="quitapaso" data-id="${id}" data-p="${esc(p.id)}" aria-label="Quitar la subtarea">${ic("x")}</button>` : `<button class="ptx" type="button" data-a="cambiapaso" data-id="${id}" data-p="${esc(p.id)}">${esc(p.t)}</button>${detalle(n, p) || detEd === p.id ? "" : `<button class="icono debajo" type="button" data-a="detalle" data-id="${id}" data-p="${esc(p.id)}" title="Escribir debajo" aria-label="Escribir debajo de: ${esc(p.t)}">${ic("lapiz")}</button>`}`}${detEd === p.id ? `<form class="fdet" data-id="${id}" data-p="${esc(p.id)}" data-det="1"><textarea class="pin" rows="2" placeholder="Escribe aquí lo que quieras" aria-label="Detalle de: ${esc(p.t)}">${esc(detalle(n, p))}</textarea></form>` : detalle(n, p) ? `<div class="det" role="button" tabindex="0" data-a="detalle" data-id="${id}" data-p="${esc(p.id)}">${enlaces(esc(detalle(n, p)))}</div>` : ""}</li>`).join("")}<li class="paso agrega">${ic("plus")}${caja("", "Agregar una subtarea", "")}</li></ul>` : "");
+  const ps = pasos(n), cs = comentarios(n), id = esc(n.id), b = plano(q.trim()), si = !!b && enPasos(n, b), ab = abiertos.has(n.id) || si && ps.length > 0, cab = verCom.has(n.id) || si && cs.length > 0; if (!ps.length && !ab && !cs.length && !cab) return "";
+  const caja = (v, pl, x, com) => `<form data-id="${id}" ${com ? "data-com" : "data-p"}="${x}"><input class="pin" value="${esc(v)}" placeholder="${pl}" aria-label="${pl}" enterkeyhint="${x ? "done" : "next"}" autocomplete="off"></form>`;
+  const quita = (a, x, t) => `<button class="icono" type="button" data-a="${a}" data-id="${id}" data-p="${x}" aria-label="${t}">${ic("x")}</button>`;
+  const paso = p => {
+    const pi = esc(p.id), d = subTexto(n, "d", p), t = `data-id="${id}" data-p="${pi}"`;
+    return `<li class="paso${hecho(n, p) ? " hecho" : ""}"><button class="icono marca" type="button" data-a="paso" ${t} aria-pressed="${hecho(n, p)}" aria-label="Marcar la subtarea: ${esc(p.t)}"><span class="caja">${ic("ok")}</span></button>`
+      + (pasoEd === p.id ? cajaSub(id, p, "t") + quita("quitapaso", pi, "Quitar la subtarea") : `<button class="ptx" type="button" data-a="cambiapaso" ${t}>${forma(subTexto(n, "t", p)) || esc(p.t)}</button>` + (d.texto || detEd === p.id ? "" : `<button class="icono debajo" type="button" data-a="detalle" ${t} title="Escribir debajo" aria-label="Escribir debajo de: ${esc(p.t)}">${ic("lapiz")}</button>`))
+      + (detEd === p.id ? cajaSub(id, p, "d") : d.texto ? (h => `<div class="det" ${toca(h)} data-a="detalle" ${t}>${h}</div>`)(enlaces(forma(d) || esc(d.texto))) : "") + `</li>`;
+  };
+  const com = c => { const ci = esc(c.id); return `<li class="com">${comEd === c.id ? caja(c.t, "Cambiar el comentario", ci, 1) + quita("quitacom", ci, "Quitar el comentario") : `<div class="ctx" ${toca(enlaces(esc(c.t)))} data-a="cambiacom" data-id="${id}" data-p="${ci}"><small>${c.ts ? corta(iso(new Date(c.ts))) : ""}</small><span>${enlaces(esc(c.t))}</span></div>`}</li>`; };
+  const van = ps.filter(p => hecho(n, p)).length;
+  return (ps.length ? `<button class="avance" type="button" data-a="pasos" data-id="${id}" aria-expanded="${ab}" aria-label="${van} de ${ps.length} subtareas">${van} de ${ps.length}${ic("mas")}</button>` : "")
+    + (cs.length ? `<button class="avance vcom" type="button" data-a="comentarios" data-id="${id}" aria-expanded="${cab}">${cs.length} ${cs.length === 1 ? "comentario" : "comentarios"}${ic("mas")}</button>` : "")
+    + (ab ? `<ul class="pasos">${ps.map(paso).join("")}<li class="paso agrega">${ic("plus")}${caja("", "Agregar una subtarea", "")}</li></ul>` : "")
+    + (cab ? `<ul class="coms">${cs.map(com).join("")}<li class="com ncom">${caja("", "Escribe un comentario", "", 1)}</li></ul>` : "");
 }
 const CADA = { dia: "Cada día", semana: "Cada semana" };
 function fila(n) {
-  const t = esc(n.texto), id = esc(n.id), x = tachada(n);
+  const t = esc(n.texto), id = esc(n.id), x = tachada(n), h = enlaces(forma(n) || t);
   if (editando === n.id) return `<li class="edita">${editor(n)}</li>`;
   const fs = lista(n.fotos).map(f => `<button class="foto" type="button" data-a="foto" data-id="${id}" data-f="${esc(f.id)}" aria-label="Ver la foto"><img data-foto="${esc(f.id)}" alt="" width="${+f.w || 120}" height="${+f.h || 120}"></button>`).join("");
-  return `<li class="nota${x ? " tachada" : ""}"><button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button><div class="junto"><div class="texto" role="button" tabindex="0" data-a="editar" data-id="${id}" title="Toca para cambiarla">${enlaces(forma(n) || t)}${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${vPasos(n)}</div><button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button></li>`;
+  return `<li class="nota${x ? " tachada" : ""}"><button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button><div class="junto"><div class="texto" ${toca(h)} data-a="editar" data-id="${id}" title="Toca para cambiarla">${h}${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${vPasos(n)}</div><button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button></li>`;
 }
 // Cada nota sale en un solo sitio: la que ocupa una casilla de Prioridades no se repite en Notas. El buscador las encuentra todas.
 const enCasilla = () => new Set(CUA.flatMap((q, i) => casillas(i).s).filter(Boolean).map(n => n.id));
@@ -777,8 +795,8 @@ function casillas(i) {
 }
 const sueltas = () => notas().filter(n => !tachada(n) && cuadroDe(n) < 0).sort((a, b) => !!b.f - !!a.f);
 const rica = n => !!forma(n) || n.texto.includes("\n") || !!lista(n.fotos).length;   // con forma, varias líneas o fotos: se cambia con la barrita, para no perder nada
-function vaBoton(n, p) { const f = tachada(n) ? "" : paraCuando(n), h = enlaces(esc(n.texto)), w = h.includes("<a "); return `<${w ? `div class="va" role="button" tabindex="0"` : `button class="va" type="button"`} data-a="${p ? "escribir" : "ubicar"}" data-id="${esc(n.id)}"${p ? ` data-p="${p}"` : ""}><span>${h}</span>${f ? `<small${n.fe <= hoy() ? ` class="ya"` : ""}>${f}</small>` : ""}</${w ? "div" : "button"}>`; }
-const util = (n, i) => n ? `<div class="util"><button class="enlace" type="button" data-a="vaciar" data-id="${esc(n.id)}">Vaciar</button><button class="enlace" type="button" data-a="ubicar" data-id="${esc(n.id)}">Mover</button>${pasos(n).length ? "" : `<button class="enlace" type="button" data-a="dividir" data-id="${esc(n.id)}">Subtareas</button>`}${i === 1 ? `<label>Para el <input type="date" data-fe="${esc(n.id)}" value="${esFecha(n.fe) ? n.fe : ""}"></label>` : ""}</div>` : "";
+function vaBoton(n, p) { const f = tachada(n) ? "" : paraCuando(n), h = enlaces(esc(n.texto)), w = h.includes("<a "); return `<${w ? `div class="va" tabindex="0"` : `button class="va" type="button"`} data-a="${p ? "escribir" : "ubicar"}" data-id="${esc(n.id)}"${p ? ` data-p="${p}"` : ""}><span>${h}</span>${f ? `<small${n.fe <= hoy() ? ` class="ya"` : ""}>${f}</small>` : ""}</${w ? "div" : "button"}>`; }
+const util = (n, i) => n ? `<div class="util"><button class="enlace" type="button" data-a="vaciar" data-id="${esc(n.id)}">Vaciar</button><button class="enlace" type="button" data-a="ubicar" data-id="${esc(n.id)}">Mover</button>${pasos(n).length ? "" : `<button class="enlace" type="button" data-a="dividir" data-id="${esc(n.id)}">Subtareas</button>`}<button class="enlace" type="button" data-a="comentar" data-id="${esc(n.id)}">Comentar</button>${i === 1 ? `<label>Para el <input type="date" data-fe="${esc(n.id)}" value="${esFecha(n.fe) ? n.fe : ""}"></label>` : ""}</div>` : "";
 function vCasilla(n, i, k, libres) {
   const p = `${i}-${k}`, c = `<i aria-hidden="true">${k + 1}</i>`, ab = cas && cas.i === i && cas.k === k;
   if (ab) return `<li class="cas abierta" data-s="${k}">${c}<textarea id="cas" rows="1" enterkeyhint="done" placeholder="Escribe aquí" aria-label="Casilla ${k + 1} de ${CUA[i][0]}">${esc(cas.v)}</textarea>${mic()}${util(n, i)}</li>`;
@@ -986,7 +1004,7 @@ $("#elige-foto").addEventListener("change", e => { const l = [...e.target.files]
 
 // "- " o "1. " al empezar una línea: comienza la lista
 function listaSola(ed) {
-  const g = getSelection(), n = g.anchorNode; if (!g.isCollapsed || !n || n.nodeType !== 3 || !ed.contains(n) || enListaTxt()) return;
+  const g = getSelection(), n = g.anchorNode; if (ed.parentNode.dataset.parte === "t") return; if (!g.isCollapsed || !n || n.nodeType !== 3 || !ed.contains(n) || enListaTxt()) return;
   const m = /^(?:([-*•])|1[.)])[ \u00a0]$/.exec(n.data.slice(0, g.anchorOffset)); if (!m) return;
   for (let x = n; x !== ed && !/^(DIV|P)$/.test(x.nodeName); x = x.parentNode) { const p = x.previousSibling; if (p && !/^(BR|DIV|P|UL|OL)$/.test(p.nodeName) && p.textContent) return; }
   g.setBaseAndExtent(n, 0, n, g.anchorOffset); orden("delete"); orden(m[1] ? "insertUnorderedList" : "insertOrderedList"); pintarBarra();
@@ -1020,11 +1038,13 @@ document.addEventListener("drop", e => traido(e, e.dataTransfer));
 document.addEventListener("beforeinput", e => {
   const ed = e.target; if (!ed.classList || !ed.classList.contains("ed")) return;
   if (/^insert/.test(e.inputType) && e.data && /\n./.test(e.data)) { e.preventDefault(); pegar(ed.closest(".campo"), e.data); }   // el portapapeles de algunos teclados de celular
+  else if (e.inputType === "insertParagraph" && ed.parentNode.dataset.parte === "t") { e.preventDefault(); guardarPaso(ed); pintar(); }   // teclados de celular
   else if (e.inputType === "insertParagraph" && ed === nota && !enListaTxt()) { e.preventDefault(); $("#nueva").requestSubmit(); }
   else if (/^format(?!(Bold|Italic|Underline|StrikeThrough)$)/.test(e.inputType)) e.preventDefault();
 });
 document.addEventListener("keydown", e => {
   const ed = e.target; if (!ed.classList || !ed.classList.contains("ed") || e.key !== "Enter" || e.isComposing) return;
+  if (ed.classList.contains("pin") && (e.ctrlKey || e.metaKey || ed.parentNode.dataset.parte === "t")) { e.preventDefault(); guardarPaso(ed); pasoEd = detEd = ""; pintar(); return; }
   if (e.ctrlKey || e.metaKey) { e.preventDefault(); if (ed === nota) $("#nueva").requestSubmit(); else cerrarEdicion(); }
   else if (enListaTxt()) return;                                               // sigue la lista; en un punto vacío, sale de ella
   else if (e.shiftKey) { e.preventDefault(); orden("insertParagraph"); cambioCampo(ed.closest(".campo")); }
@@ -1112,8 +1132,12 @@ const ACC = {
     ponerPasos(id, pasos(n).map(y => y.id === p.id ? Object.assign({}, y, { x, d: x ? hoy() : undefined }) : y), x ? "Subtarea lista" : "La subtarea volvió a la lista");
     if (x && !falla && !faltan(I.get(id)) && !tachada(I.get(id))) aviso("Completaste todas las subtareas", false, "Marcar la principal", () => { if (I.has(id) && !tachada(I.get(id))) ACC.tachar(id); });
   },
-  detalle: (id, b) => { detEd = b.dataset.p; pasoEd = ""; abiertos.add(id); pintar(); const t = $(".fdet textarea"); if (t) { t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); t.scrollIntoView({ block: "nearest" }); } },
-  cambiapaso: (id, b) => { pasoEd = b.dataset.p; detEd = ""; abiertos.add(id); pintar(); const i = $(".pin[aria-label='Cambiar la subtarea']"); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); i.scrollIntoView({ block: "nearest" }); } },
+  detalle: (id, b) => { detEd = b.dataset.p; pasoEd = ""; abrirSub(id, "d", detEd); },
+  cambiapaso: (id, b) => { pasoEd = b.dataset.p; detEd = ""; abrirSub(id, "t", pasoEd); },
+  comentarios: id => { if (verCom.has(id)) verCom.delete(id); else verCom.add(id); pintar(); },
+  comentar: id => { verCom.add(id); pintar(); enfocaCom(id); },
+  cambiacom: (id, b) => { comEd = b.dataset.p; verCom.add(id); pintar(); const i = $("[data-com]:not([data-com='']) .pin"); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); } },
+  quitacom: (id, b) => { comEd = ""; ponerCom(id, lista(I.get(id).cm).map(c => c.id === b.dataset.p ? { id: c.id, t: "", ts: c.ts, m: Date.now() } : c), "Comentario quitado"); },
   quitapaso: (id, b) => { pasoEd = ""; ponerPasos(id, pasos(I.get(id)).filter(p => p.id !== b.dataset.p), "Subtarea quitada"); },
   sec: (id, b) => {
     const k = b.dataset.p, si = !abre(k), y = b.getBoundingClientRect().top; if (si && /^c\d$/.test(k)) soloUno(k); ponSec(k, si); pintar();
@@ -1139,8 +1163,25 @@ const ACC = {
   irplan: (id, b) => { irA = b.dataset.v; location.hash = "plan"; },
   plegar: () => { tachadasAb = !tachadasAb; pintar(); },
 };
+function abrirSub(id, k, p) {
+  abiertos.add(id); pintar(); const c = $("#lista .fsub"), n = I.get(id), v = n && pasos(n).find(x => x.id === p); if (!c || !v) return;
+  const ed = edDe(c), d = subTexto(n, k, v); if (d.texto) ed.innerHTML = paraEditar(d); cambioCampo(c); alFinal(ed); c.scrollIntoView({ block: "nearest" }); pintarBarra();
+}
+function ponerCom(id, l, texto, mudo) { const c = clon(I.get(id)); if (l.length) c.cm = l; else delete c.cm; cambiar([[id, c]], texto, mudo); }
+function enfocaCom(id) { const f = [...document.querySelectorAll(".ncom form")].find(x => x.dataset.id === id); if (f) { f.firstChild.focus({ preventScroll: true }); f.scrollIntoView({ block: "nearest" }); } }
+// Guarda el nombre o el texto de una subtarea. Si la ventana solo se ocultó, se guarda y se sigue escribiendo.
+function guardarSub(ed, mudo) {
+  const { id, p, parte } = ed.closest(".campo").dataset, n = I.get(id), v = n && pasos(n).find(x => x.id === p); if (!document.hidden) { ed._ya = true; pasoEd = detEd = ""; } if (!v) return false;
+  const d = canon(ed), viejo = subTexto(n, parte, v); if (parte === "t") { if (!d.texto) return false; if (d.texto.includes("\n")) { d.texto = d.texto.replace(/\s*\n\s*/g, " "); d.h = ""; } }
+  if (d.texto === viejo.texto && d.h === forma(viejo)) return false;
+  const c = clon(n), f = parte + ":" + p; c.pf = Object.assign({}, c.pf); if (d.h) c.pf[f] = { h: d.h, hk: huellaTexto(d.texto) }; else delete c.pf[f]; if (!Object.keys(c.pf).length) delete c.pf;
+  if (parte === "t") c.p = pasos(n).map(x => x.id === p ? Object.assign({}, x, { t: d.texto }) : x);
+  else { c.pd = Object.assign({}, c.pd); if (d.texto) c.pd[p] = d.texto; else delete c.pd[p]; if (!Object.keys(c.pd).length) delete c.pd; }
+  cambiar([[id, c]], parte === "t" ? "Subtarea cambiada" : "Texto guardado", mudo); return true;
+}
 function ponerPasos(id, p, texto, mudo) { const c = clon(I.get(id)); if (p.length) c.p = p; else delete c.p;
   if (c.pd) { const v = new Set(p.map(x => x.id)); Object.keys(c.pd).forEach(k => { if (!v.has(k)) delete c.pd[k]; }); if (!Object.keys(c.pd).length) delete c.pd; }
+  if (c.pf) { const v = new Set(p.map(x => x.id)); Object.keys(c.pf).forEach(k => { if (!v.has(k.slice(2))) delete c.pf[k]; }); if (!Object.keys(c.pf).length) delete c.pf; }
   if (tachada(c) && faltan(c) > faltan(I.get(id))) { c.x = false; delete c.xd; }   // si aparece algo pendiente, la principal también vuelve
   cambiar([[id, c]], texto, mudo); }
 function enfocaPaso(id) { const f = [...document.querySelectorAll(".agrega form")].find(x => x.dataset.id === id); if (f) { f.firstChild.focus({ preventScroll: true }); f.scrollIntoView({ block: "nearest" }); } }
@@ -1148,15 +1189,14 @@ function enfocaPaso(id) { const f = [...document.querySelectorAll(".agrega form"
 function guardarPaso(i = document.activeElement, mudo = true) {
   if (cas) { guardarCas(); return true; }
   if (!i || !i.classList || !i.classList.contains("pin") || !i.isConnected || i._ya) return false;
+  if (i.classList.contains("ed")) return guardarSub(i, mudo);
   const { id, p } = i.form.dataset, n = I.get(id), t = i.value.trim(); if (!n) return false;
-  if (i.form.dataset.det) {   // el texto debajo de una subtarea
-    i._ya = true; detEd = ""; const v = i.value.replace(/\r/g, "").trim(), q = pasos(n).find(x => x.id === p); if (!q || v === detalle(n, q)) return false;
-    const c = clon(n); c.pd = Object.assign({}, c.pd); if (v) c.pd[p] = v; else delete c.pd[p]; if (!Object.keys(c.pd).length) delete c.pd; cambiar([[id, c]], "Detalle guardado", mudo); return true;
+  if (i.form.dataset.com !== undefined) {
+    const x = i.form.dataset.com, l = lista(n.cm); if (!x) { if (!t) return false; i.value = ""; ponerCom(id, l.concat({ id: nid(), t, ts: Date.now() }), "", mudo); return true; }
+    if (!document.hidden) { i._ya = true; comEd = ""; } if (!t || !l.some(c => c.id === x && c.t !== t)) return false; ponerCom(id, l.map(c => c.id === x ? Object.assign({}, c, { t, m: Date.now() }) : c), "Comentario cambiado", mudo); return true;
   }
   if (!p) { if (!t) return false; i.value = ""; ponerPasos(id, pasos(n).concat({ id: nid(), t }), "", mudo); return true; }
-  const v = pasos(n).find(x => x.id === p); i._ya = true; pasoEd = "";
-  if (!v || !t || v.t === t) return false;
-  ponerPasos(id, pasos(n).map(x => x.id === p ? Object.assign({}, x, { t }) : x), "Subtarea cambiada", mudo); return true;
+  return false;
 }
 $("#lista").addEventListener("submit", e => {
   e.preventDefault();
@@ -1170,7 +1210,7 @@ $("#lista").addEventListener("submit", e => {
     borraCita = { t: "", a: "" }; ponerLS("mimapa_borrador_cita", ""); $("#cita").value = $("#citaau").value = "";
     const n = Object.assign(enBlanco(), { k: "cita", texto: t }); if (au) n.au = au; cambiar([[n.id, n]], "Frase guardada"); return;
   }
-  const { id, p } = e.target.dataset; guardarPaso(e.target.firstChild); pintar(); if (!p) enfocaPaso(id);
+  const { id, p } = e.target.dataset; const com = e.target.dataset.com; guardarPaso(e.target.firstChild); pintar(); if (com === "") enfocaCom(id); else if (com === undefined && !p) enfocaPaso(id);
 });
 $("#lista").addEventListener("input", e => {
   if (e.target.id !== "cita" && e.target.id !== "citaau") return;
@@ -1189,12 +1229,12 @@ $("#lista").addEventListener("focusout", e => {   // al salir de la casilla se g
 $("#lista").addEventListener("input", e => { if (e.target.id !== "logro") return; borraLogro = e.target.value; ponerLS("mimapa_borrador_logro", borraLogro); $("#nlogro button").hidden = !borraLogro.trim(); });
 $("#lista").addEventListener("focusout", e => {   // tocar en otro lado también guarda; se dibuja después para no perder ese toque
   if (!e.target.classList.contains("pin") || !e.target.isConnected || !document.hasFocus()) return;
-  const cambia = !!pasoEd || !!detEd; if (guardarPaso(e.target) || cambia) setTimeout(() => { const a = document.activeElement; if (!editando && !(a && a.classList.contains("pin"))) pintar(); }, 350);
+  const cambia = !!pasoEd || !!detEd || !!comEd; if (guardarPaso(e.target) || cambia) setTimeout(() => { const a = document.activeElement; if (!editando && !(a && a.classList.contains("pin"))) pintar(); }, 350);
 });
 $("#lista").addEventListener("click", e => {
   if (e.target.closest("a.web")) return;   // el enlace se abre; no se edita la nota
   const b = e.target.closest("[data-a]"); if (!b) return;
-  const { a, id } = b.dataset; if (a !== "quitapaso" && a !== "vaciar") guardarPaso();
+  const { a, id } = b.dataset; if (a !== "quitapaso" && a !== "quitacom" && a !== "vaciar") guardarPaso();
   if (editando && a !== "borrar" && a !== "listo" && a !== "atras") cerrarEdicion();
   if (id && !deId(id)) { pintar(); return; }
   ACC[a](id, b);
@@ -1207,8 +1247,8 @@ $("#lista").addEventListener("keydown", e => {
   }
   if (e.target.id === "autor" && (e.key === "Enter" || e.key === "Escape")) { e.preventDefault(); cerrarEdicion(); return; }
   if (e.target.id === "edita" && e.key === "Escape") { e.preventDefault(); cerrarEdicion(); }
-  if (e.target.classList.contains("pin") && e.key === "Escape") { e.preventDefault(); e.target._ya = true; e.target.value = ""; pasoEd = detEd = ""; pintar(); }
-  if ((e.target.classList.contains("texto") || e.target.classList.contains("det") || e.target.matches("div.va")) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.target.click(); }
+  if (e.target.classList.contains("pin") && e.key === "Escape") { e.preventDefault(); e.target._ya = true; if ("value" in e.target) e.target.value = ""; pasoEd = detEd = comEd = ""; pintar(); }
+  if ((e.target.classList.contains("texto") || e.target.classList.contains("det") || e.target.classList.contains("ctx") || e.target.matches("div.va")) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.target.click(); }
 });
 
 // ---------- mover una nota en Prioridades: arrastrar con el mouse, o mantener presionado con el dedo ----------
@@ -1282,7 +1322,6 @@ function ruta() {
   const h = location.hash.slice(1); vista = h === "papelera" || h === "plan" || h === "brujula" ? h : "notas"; pendiente = true;
   if (vista !== "notas" && (q || buscando)) { buscando = false; q = cajaQ.value = ""; }
   pintar(); scrollTo(0, 0); preguntar();
-  if (irA === "abajo") { irA = ""; const x = $("#abajo"); if (x) { scrollTo(0, Math.max(0, x.getBoundingClientRect().top + scrollY - $("header").offsetHeight - 12)); x.querySelector("button").focus({ preventScroll: true }); } }
   if (irA) {   // vino de la búsqueda
     const x = vista === "plan" ? [...document.querySelectorAll("#lista details")].find(d => d.textContent.startsWith(irA)) : [...document.querySelectorAll("#lista [data-id]")].find(d => d.dataset.id === irA), nota = x && x.classList.contains("mv"); irA = "";
     if (x) { if (x.tagName === "DETAILS") x.open = true; scrollTo(0, Math.max(0, x.getBoundingClientRect().top - 130)); if (nota) x.classList.add("mira"); (nota ? x.querySelector(".va") : x.firstElementChild && x.tagName === "DETAILS" ? x.firstElementChild : x).focus({ preventScroll: true }); }
@@ -1304,7 +1343,7 @@ const op = (m, t, s, no) => `<button class="op" type="button" data-m="${m}"${no 
 const noche = () => document.documentElement.dataset.modo === "noche";
 function abrirMenu() {
   guardarPaso(); if (editando) cerrarEdicion();
-  ventana("Menú", op("brujula", "Brújula y logros", "Tu porqué, tus principios, tus logros y tus frases") + op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo"), true);
+  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo") + op("tema", noche() ? "Modo día" : "Modo noche", noche() ? "Fondo claro" : "Fondo oscuro, para descansar la vista"), true);
 }
 function vSync(msg, mal) {
   const roto = SY.token && SY.estado === "token"; if (roto && !msg) { msg = SY.motivo; mal = true; }
@@ -1318,9 +1357,8 @@ function vTraer() {
 }
 const MEN = {
   cerrar: () => dlg.close(), eligio, sube: () => subir(-1), baja: () => subir(1), "pega-una": () => { dlg.close(); pegarJunto(); }, "pega-varias": () => { dlg.close(); pegarSeparado(); },
-  brujula: () => { dlg.close(); ponSec("brujula", true); irA = "abajo"; if (location.hash === "#brujula") ruta(); else location.hash = "brujula"; },
   papelera: () => { dlg.close(); location.hash = "papelera"; },
-  sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
+  tema: () => { cambiaTema(); dlg.close(); }, sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
   "sync-ya": () => { sincronizar(); dlg.close(); aviso("Actualizando…"); },
   "sync-salir": () => { Object.assign(SY, { token: "", gist: "", etag: "", huella: "", estado: "off", pend: false, unir: 0, motivo: "" }); guardarSY(); pintarEstado(); dlg.close(); aviso("Este equipo quedó desconectado. Tus notas siguen aquí."); }
 };
@@ -1337,9 +1375,9 @@ dlg.addEventListener("submit", async e => {
   catch (x) { vSync(x && x.status || !/^(No|A|GitHub) /.test(x && x.message) ? motivo(x) : x.message, true); }
 });
 $("#abre-menu").onclick = abrirMenu;
-$("#tema").onclick = () => { const m = noche() ? "dia" : "noche"; let t = {}; try { t = JSON.parse(leerLS("mimapa_tema") || "{}") || {}; } catch (e) {} t.modo = m; ponerLS("mimapa_tema", JSON.stringify(t)); document.documentElement.dataset.modo = m; colorBarra(); };
+function cambiaTema() { const m = noche() ? "dia" : "noche"; let t = {}; try { t = JSON.parse(leerLS("mimapa_tema") || "{}") || {}; } catch (e) {} t.modo = m; ponerLS("mimapa_tema", JSON.stringify(t)); document.documentElement.dataset.modo = m; colorBarra(); }
 $("#archivo").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; dlg.close(); try { await traer(JSON.parse(await f.text())); } catch (x) { aviso("Ese archivo no es una copia de Mi Mapa."); } });
-function colorBarra() { $('meta[name="theme-color"]').content = noche() ? "#12161B" : "#F5F7FA"; const t = $("#tema"); t.title = noche() ? "Modo día" : "Modo noche"; t.setAttribute("aria-label", t.title); }
+function colorBarra() { $('meta[name="theme-color"]').content = noche() ? "#12161B" : "#F5F7FA"; }
 
 // ======================================================================
 //  CELULAR Y PC: sincroniza con un gist secreto del GitHub de la persona.
@@ -1400,8 +1438,24 @@ function fusionar(r) {
   }
   return c;
 }
+// Si una nota cambió en los dos equipos desde la última vez que estuvieron iguales: gana lo último, se juntan los comentarios
+// y, si el otro texto era distinto, queda en la Papelera. Las marcas, estrellas y avances no dejan copia.
+const loEscrito = n => JSON.stringify([n.texto || "", forma(n), lista(n.fotos).map(f => f.id), pasos(n).map(p => [p.t, detalle(n, p), forma(subTexto(n, "t", p)), forma(subTexto(n, "d", p))]), n.au || "", n.cu || "", n.ar || ""]);
+function juntar(r) {
+  const base = leerJSON("mimapa_base"); let guardadas = 0; if (!base) return 0;
+  for (const x of lista(r.I)) {
+    const y = x && x.id && I.get(x.id), b = y && base[x.id]; if (!b || x._m === y._m || !(x._m > b && y._m > b)) continue;
+    const gana = x._m > y._m ? x : y, pierde = gana === x ? y : x, cm = new Map(); if (pierde.del) continue;
+    [...lista(gana.cm), ...lista(pierde.cm)].forEach(c => { if (!c || !c.id) return; const z = cm.get(c.id); if (!z || (c.m || 0) > (z.m || 0)) cm.set(c.id, c); });
+    const l = [...cm.values()].sort((p, q) => (p.ts || 0) - (q.ts || 0)), id = x.id + "-" + (huellaTexto(loEscrito(pierde)) >>> 0).toString(36);
+    if (JSON.stringify(l) !== JSON.stringify(lista(gana.cm))) { const z = clon(gana); z.cm = l; z._m = gana._m + 1; I.set(x.id, z); guardadas |= 1; }
+    if (loEscrito(x) !== loEscrito(y) && (pierde.texto || lista(pierde.fotos).length) && !I.has(id)) { const z = Object.assign(clon(pierde), { id, del: Date.now(), _m: Date.now() }); if (/^br-/.test(x.id)) delete z.k; if (z.c >= 0) z.c = -1; I.set(id, z); guardadas |= 2; }
+  }
+  return guardadas;
+}
+const anotaBase = p => ponerLS("mimapa_base", JSON.stringify(Object.fromEntries(lista(p.I).map(n => [n.id, n._m || 0]))));
 // Lo que la persona ve de una nota. El lugar exacto dentro del cuadro no cuenta como diferencia.
-const seVe = n => JSON.stringify([n.texto || "", n.h || "", lista(n.fotos).map(f => f.id), pasos(n).map(p => [p.t, hecho(n, p), detalle(n, p)]), tachada(n), !!n.f, n.r || "", avance(n), n.fe || "", n.au || "", n.cu || "", n.ar || ""]);
+const seVe = n => JSON.stringify([n.texto || "", n.h || "", lista(n.fotos).map(f => f.id), pasos(n).map(p => [p.t, hecho(n, p), detalle(n, p), forma(subTexto(n, "t", p)), forma(subTexto(n, "d", p))]), comentarios(n).map(c => c.t), tachada(n), !!n.f, n.r || "", avance(n), n.fe || "", n.au || "", n.cu || "", n.ar || ""]);
 const cuadroEn = n => n.c === undefined ? null : n.c < 0 ? -1 : Math.floor(n.c / 100);
 const iguales = (a, b) => seVe(a) === seVe(b) && (cuadroEn(a) === null || cuadroEn(b) === null || cuadroEn(a) === cuadroEn(b));
 const dudas = () => lista(leerJSON("mimapa_dudas"));
@@ -1437,7 +1491,7 @@ function preguntarDuda() {
     if (tachada(v) !== tachada(w)) s.push(tachada(v) ? "Tachada" : "Sin tachar"); if (!!v.f !== !!w.f) s.push(v.f ? "Con estrella" : "Sin estrella");
     if (cuadroEn(v) !== null && cuadroEn(w) !== null && cuadroEn(v) !== cuadroEn(w)) s.push(cuadroEn(v) < 0 ? "Sin ordenar" : "En " + CUA[cuadroEn(v)][0]);
     if (avance(v) !== avance(w) && !tachada(v)) s.push("Avance " + AV[avance(v)]); if ((v.fe || "") !== (w.fe || "")) s.push(v.fe ? paraCuando(v) : "Sin fecha"); if ((v.r || "") !== (w.r || "")) s.push(v.r ? v.r === "dia" ? "Cada día" : "Cada semana" : "No se repite");
-    if (lista(v.fotos).length !== lista(w.fotos).length) s.push(lista(v.fotos).length + " fotos"); const p = x => JSON.stringify(pasos(x).map(q => [q.t, hecho(x, q), detalle(x, q)])); if (p(v) !== p(w)) s.push(`Subtareas: ${pasos(v).map(q => (hecho(v, q) ? "✓ " : "") + q.t + (detalle(v, q) ? ` (${detalle(v, q)})` : "")).join(", ") || "ninguno"}`);
+    if (lista(v.fotos).length !== lista(w.fotos).length) s.push(lista(v.fotos).length + " fotos"); const p = x => JSON.stringify(pasos(x).map(q => [q.t, hecho(x, q), detalle(x, q)])); if (p(v) !== p(w)) s.push(`Subtareas: ${pasos(v).map(q => (hecho(v, q) ? "✓ " : "") + q.t + (detalle(v, q) ? ` (${detalle(v, q)})` : "")).join(", ") || "ninguno"}`); const co = x => comentarios(x).map(c => c.t).join(" / "); if (co(v) !== co(w)) s.push(`Comentarios: ${co(v) || "ninguno"}`);
     if ((v.au || "") !== (w.au || "")) s.push("Autor: " + (v.au || "ninguno")); if ((v.cu || "") !== (w.cu || "")) s.push("Cuándo: " + (v.cu || "sin fecha")); if ((v.ar || "") !== (w.ar || "")) s.push("De: " + (v.ar || "nada"));
     if (!s.length && v.texto === w.texto) s.push(v.h ? "Con negritas, listas o colores" : "Texto simple"); return `<span style="white-space:pre-line">${esc(v.texto || "Foto")}</span>${s.length ? `<br><b>${esc(s.join(" · "))}</b>` : ""}`; };
   ventana(br ? `${br[1]}: hay dos versiones` : "Esta nota tiene dos versiones", `<div class="cuerpo"><p>Guardé las dos. ¿Cuál dejo? La otra queda 30 días en la Papelera.</p>${mas}</div>` + op("duda-aqui", "La de este equipo", que(e, o)) + op("duda-otra", "La otra versión", que(o, e)) + op("duda-las2", "Dejar las dos", "No se borra ninguna"));
@@ -1454,7 +1508,7 @@ async function conectar(token) {
   ponerLS("mimapa_antes_de_unir", JSON.stringify(paquete()));   // foto de este equipo antes de juntarlo con el otro
   while (SY.enCurso) await new Promise(f => setTimeout(f, 50));
   const antes = { token: SY.token, gist: SY.gist, unir: SY.unir, estado: SY.estado, motivo: SY.motivo };
-  Object.assign(SY, { token, gist, etag: "", huella: "", estado: "listo", motivo: "", unir: 1 }); guardarSY();
+  Object.assign(SY, { token, gist, etag: "", huella: "", estado: "listo", motivo: "", unir: 1 }); guardarSY(); ponerLS("mimapa_base", "");
   await sincronizar();
   while (SY.enCurso) await new Promise(f => setTimeout(f, 50));
   if (SY.estado === "token") { const m = SY.motivo; Object.assign(SY, antes, { etag: "", huella: "" }); guardarSY(); pintarEstado(); throw new Error(m); }
@@ -1470,20 +1524,22 @@ async function sincronizar() {
     if (!SY.gist) {
       const p = paquete(), h = huella(p), { j, etag } = await gh("/gists", { method: "POST", body: JSON.stringify({ description: "Mi Mapa · tus datos (no borrar)", public: false, files: { "mimapa.json": { content: JSON.stringify(p) } } }) });
       if (SY.token !== token) return;
-      SY.gist = j.id; SY.etag = etag; SY.huella = h; SY.unir = 0; guardarSY();
+      SY.gist = j.id; SY.etag = etag; SY.huella = h; SY.unir = 0; guardarSY(); anotaBase(p);
     } else {
       const g = await gh(`/gists/${SY.gist}`, { etag: SY.etag });
       if (!g.igual) {
         const r = await contenido(g.j); if (SY.token !== token) return;
         SY.etag = g.etag; SY.huella = r ? huella(r) : "";
-        const nuevas = r && SY.unir ? unir(r) : 0;
+        const nuevas = r ? SY.unir ? unir(r) : juntar(r) : 0;
         if (r && (nuevas | fusionar(r) | traerBrujula())) { guardarLocal(); pintarDeFuera(); }
+        if (r && !SY.unir && nuevas & 2) aviso("Cambiaste la misma nota en los dos equipos. Quedó la última; la otra está en la Papelera", false, "Ver", () => { location.hash = "papelera"; });
+        if (r && huella(paquete()) === SY.huella) anotaBase(paquete());
         if (SY.unir) { SY.unir = 0; guardarSY(); }
       }
       if (huella(paquete()) !== SY.huella) {
         const p = paquete(), h = huella(p), { etag } = await gh(`/gists/${SY.gist}`, { method: "PATCH", body: JSON.stringify({ files: { "mimapa.json": { content: JSON.stringify(p) } } }) });
         if (SY.token !== token) return;
-        SY.huella = h; SY.etag = etag;
+        SY.huella = h; SY.etag = etag; anotaBase(p);
       }
     }
     SY.estado = "ok"; SY.motivo = ""; SY.pend = huella(paquete()) !== SY.huella; moverFotos();
@@ -1523,6 +1579,8 @@ cargar(); limpiarPapelera(); copiaDiaria(); if (traerBrujula()) guardarLocal(); 
 { // lo que quedó a medio escribir
   const b = leerJSON("mimapa_borrador2"), viejo = leerLS("mimapa_borrador");
   if (b && typeof b.h === "string") { const c = canon(inerte(b.h)); nota.innerHTML = c.texto ? paraEditar({ id: "", texto: c.texto, h: c.h, hk: huellaTexto(c.texto) }) : ""; fNueva._fotos = lista(b.fotos); } else if (viejo) nota.innerHTML = enLineas(viejo);
+  const u = new URLSearchParams(location.search), l = []; ["ct", "cx", "cu"].forEach(k => { const x = (u.get(k) || "").replace(/\r/g, "").trim().slice(0, 20000); if (x && !l.some(y => y.includes(x))) l.push(x); });   // lo compartido desde otra app
+  if (l.length && !MINI) { nota.insertAdjacentHTML("beforeend", enLineas(l.join("\n"))); history.replaceState(null, "", location.pathname); setTimeout(() => { alFinal(nota); aviso("Revisa lo que llegó y toca Guardar"); }, 300); }
   ponerLS("mimapa_borrador", ""); minis(fNueva); cambioCampo(fNueva);
   const ed = leerJSON("mimapa_edicion"); ponerLS("mimapa_edicion", ""); if (ed && deId(ed.id)) { const c = canon(inerte(ed.h || "")); aplicarEdicion(ed.id, { texto: c.texto, h: c.h, fotos: lista(ed.fotos), r: ed.r, cu: ed.cu, au: ed.au }); }
 }
