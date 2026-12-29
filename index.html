@@ -95,16 +95,19 @@ section>h2{padding-bottom:6px;border-bottom:1px solid var(--line)}
 .tachada>.marca .caja,.hecho .caja{background:var(--box)}.tachada>.marca .caja .ic,.hecho .caja .ic{display:block}
 .texto{display:block;width:100%;cursor:pointer;border-radius:10px;min-height:44px;padding:10px 4px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
 .tachada .texto{text-decoration:line-through;color:var(--mut)}
+.tx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden}
+.hit{display:block;width:100%;padding:0 4px 10px;text-align:left;font-size:15px;color:var(--mut);overflow-wrap:anywhere}
+@media (hover:none){.nota .estrella[aria-pressed=false]{display:none}}
+@media (hover:hover){.nota:not(:hover):not(:focus-within) .estrella[aria-pressed=false]{opacity:0}}
 .avance,.dividir{min-height:44px;display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ac)}
 .avance{margin-top:-6px;padding:0 4px;font-size:15px}
-.avance .ic{width:16px;height:16px;transition:transform .15s}.avance[aria-expanded=true] .ic{transform:rotate(90deg)}
+.avance{gap:7px;color:var(--mut)}.avance .ic{width:17px;height:17px}
 .dividir{gap:8px;margin-top:4px}
 .dividir .ic,.agrega .ic{width:20px;height:20px}
 .paso{display:flex;align-items:flex-start;min-height:44px;padding-left:4px}
 .paso{flex-wrap:wrap}.debajo{color:var(--mut);opacity:.55}.debajo .ic{width:18px;height:18px}
 .det,.fsub[data-parte=d]{flex:1 1 100%;margin:-4px 0 8px 38px;min-width:0}.det ul,.det ol{margin:0;padding-left:22px}.det ul{list-style:disc}.det ol{list-style:decimal}
-.fsub{position:relative;flex:1;min-width:0;padding:0 10px;border:2px solid var(--ac);border-radius:10px;background:var(--sheet)}.fsub .ed{height:auto;min-height:40px;padding:8px 40px 4px 0;background:none!important;box-shadow:none!important;font-size:16px;text-decoration:none;color:var(--ink)}.fsub[data-parte=d] .ed{min-height:62px}.fsub .mic{position:absolute;top:0;right:0}.fsub .barra button{height:40px}
-.mas2{display:flex;flex-wrap:wrap;gap:4px 22px}.vcom{margin-left:16px}.avance.vcom:first-child{margin-left:0}
+.fsub{position:relative;flex:1;min-width:0;padding:0 10px;border:2px solid var(--ac);border-radius:10px;background:var(--sheet)}.fsub .ed{height:auto;min-height:40px;padding:8px 40px 4px 0;background:none!important;box-shadow:none!important;font-size:16px;text-decoration:none;color:var(--ink)}.fsub[data-parte=d] .ed{min-height:62px}.fsub .mic{position:absolute;top:0;right:0}
 .coms{margin:0 0 8px;padding:0}.com{display:flex;align-items:flex-start;min-height:40px}.com form{flex:1;min-width:0;display:flex}.ctx{display:flex;align-items:baseline;flex:1;min-width:0;padding:6px 8px 6px 4px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}.ctx span{min-width:0}.web{padding:3px 0}.ctx small{flex:none;min-width:52px;margin-right:10px;font-size:14px;color:var(--mut)}.ncom .pin{border-bottom:1px solid var(--line)}.det{padding:2px 8px 4px 10px;border-left:3px solid var(--line);font-size:15px;color:var(--mut);white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
 .cas.conp{flex-wrap:wrap;column-gap:10px;row-gap:0}.pz{flex:1 1 100%;padding:0 0 4px 28px;cursor:default}.pz .avance{min-height:36px;margin:0;padding:0}
 .paso .ptx:has(+.debajo){flex:0 1 auto}.paso:hover .debajo,.debajo:focus-visible{opacity:1}
@@ -157,7 +160,6 @@ header{flex-wrap:wrap}header h1{white-space:nowrap}header::after{content:"";orde
 .bl{margin-top:0}.cas.abierta>.util{flex:1 1 100%;padding-left:24px}
 .util{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.util .enlace{padding:0 8px;font-size:15px}
 .util label{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--mut)}.util input{height:40px;border:0;border-radius:8px;padding:0 8px;background:var(--field);font-size:16px}
-.cas .edita{flex:1;min-width:0;border:0;padding:0}
 .sobran{width:100%;min-height:44px;margin:0 0 6px 6px;padding:6px 10px;text-align:left;font-size:15px;font-weight:600;color:var(--ac);background:var(--field)}
 .libre{min-height:44px;border-top:1px solid var(--line)}.libre .va{padding-left:32px}
 .fila{display:flex;align-items:flex-start;gap:4px}.fila>div{flex:1;min-width:0}
@@ -169,7 +171,6 @@ header{flex-wrap:wrap}header h1{white-space:nowrap}header::after{content:"";orde
 .elige [aria-pressed=true] .caja{background:var(--box)}.elige [aria-pressed=true] .caja .ic{display:block}
 .pie{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--sheet)}
 @media (max-width:699px){.seis .pill{background:none;color:inherit}.seis .op0,.seis .op5{color:#fff}.seis .op1,.seis .op2,.seis .op3,.seis .op4{color:#16202C}.seis .op0{background:#C62828}.seis .op1{background:#F57C00}.seis .op2{background:#FFD54F}.seis .op3{background:#81D4FA}.seis .op4{background:#A5D66F}.seis .op5{background:#1B6B35}}
-.fin .ch,.fin [data-a=listo] .ic{display:none}
 .ncita{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:6px 0 8px;padding:6px 6px 6px 16px;border:2px solid var(--ac);border-radius:14px;background:var(--sheet)}
 .ncita:focus-within{outline:3px solid var(--ac);outline-offset:1px}
 .ncita textarea{flex:1 0 100%;min-width:0;min-height:44px;max-height:40vh;overflow-y:auto;padding:9px 0;border:0;background:none;font-size:18px;field-sizing:content}
@@ -196,7 +197,6 @@ header{flex-wrap:wrap}header h1{white-space:nowrap}header::after{content:"";orde
 .parte h3{font-size:15px;font-weight:700;color:var(--mut)}
 .parte .texto,.logro .texto{padding-left:0}
 .logro .texto{padding-bottom:0}.logro .gris{margin-top:-8px}
-.parte .edita{border:0}
 .frase .texto{font-size:21px;font-weight:600;line-height:1.3}
 .parte .nada{color:var(--mut);font-size:17px;font-weight:400}
 .logro{padding:2px 0 10px;border-bottom:1px solid var(--line)}
@@ -207,11 +207,26 @@ header{flex-wrap:wrap}header h1{white-space:nowrap}header::after{content:"";orde
 .cuando input{min-height:44px;min-width:0;border:0;border-radius:10px;padding:0 8px;background:var(--field);color:var(--ink)}
 .halla{display:block;width:100%;min-height:52px;padding:8px 4px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .halla b{font-weight:400;display:block;white-space:pre-wrap}
-.edita{padding:10px 0;border-bottom:1px solid var(--line)}
-.edita .campo{padding:0 12px;border:2px solid var(--ac);border-radius:10px;background:var(--sheet)}
-.edita .ed{min-height:44px;padding:10px 0 4px}
-.fin{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
-.fin .borrar{padding:0 4px}
+/* la nota abierta: una hoja con todo adentro */
+#hoja{top:0;bottom:auto;height:var(--alto,100%);max-height:none;margin:0;overflow:hidden;border-top:4px solid var(--star);border-radius:0;animation:abre .14s ease-out}
+@keyframes abre{from{transform:translateY(14px);opacity:.5}}
+#hoja:focus{outline:0}
+.edita{display:flex;flex-direction:column;height:100%}
+.hcab{flex:none;display:flex;align-items:center;gap:2px;padding:4px max(6px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.hcab .listo{min-height:44px;display:flex;align-items:center;gap:2px;padding:0 10px 0 2px;font-size:18px;font-weight:700;color:var(--ac)}
+.hcab b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hcab .hueco{flex:1}
+.hcab .estrella,.hcab .ch{color:var(--mut)}.hcab .estrella[aria-pressed=true]{color:var(--star)}.hcab .estrella[aria-pressed=true] .ic{fill:currentColor}
+.hcue{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px max(18px,env(safe-area-inset-right)) 24px max(18px,env(safe-area-inset-left));cursor:text}
+.edita .campo:not(.fsub){min-height:64px}.edita .campo:not(.fsub)>.ed{min-height:44px;padding-top:8px;padding-bottom:8px;font-size:18px}
+.edita>.barra{flex:none;margin:0;padding:4px 6px max(4px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#hoja:not(:has(.ed:focus,.barra :focus)) .barra{visibility:hidden}
+#subs h3{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;font-weight:700;color:var(--mut);cursor:default}
+#subs h3 small{margin-left:8px;font-size:15px;font-weight:400}
+.hmas{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:12px;cursor:default}.hmas .dividir{margin:0;font-size:16px;color:var(--mut)}
+.hmas .repite{gap:4px;font-size:16px;font-weight:600}.hmas .repite .ic{width:18px;height:18px}.hmas .repite select{padding:0 2px;background:none;color:var(--mut);font-size:16px;font-weight:600}
+.edita .util{margin-top:4px;cursor:default}.edita .util .enlace{padding:0 16px 0 0;font-size:16px}
+#hoja #aviso{bottom:max(68px,env(safe-area-inset-bottom))}
+@media (max-width:699px){body:has(#hoja[open]){overflow:hidden}}
 .repite{display:flex;align-items:center;gap:6px;min-width:0;color:var(--mut)}
 .repite select{flex:0 1 auto;min-width:0;min-height:44px;border:0;border-radius:10px;background:var(--field);color:var(--ink);font:inherit;padding:0 8px}
 .repite select:focus-visible{outline:3px solid var(--ac)}
@@ -248,6 +263,18 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 .mal{color:var(--bad);font-weight:600}
 .dif{margin:0 12px;padding:10px 0;border:0;border-top:1px solid var(--line)}.dif legend{float:left;width:100%;padding:0;font-weight:600}
 .dif label{clear:both;display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 0}.dif input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac)}.dif b{display:block;font-size:14px;font-weight:600;color:var(--mut)}.dif label span{min-width:0;overflow-wrap:anywhere}
+.voz .fil{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;width:100%}.voz .azul{min-height:48px;padding:0 22px}.voz .graba{background:var(--bad);color:var(--bg)}
+.voz h3{margin-top:6px;font-size:16px}
+.hor{width:100%;border:2px solid var(--line);border-radius:16px}.hor.si{border-color:var(--ac)}
+.hor .cual{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px}.hor .abre{flex:1;min-width:0;min-height:60px;padding:4px 8px;text-align:left}.hor .abre b{display:flex;align-items:center;gap:8px;font-size:21px;line-height:1.3;color:var(--mut)}.hor.si .abre b{color:var(--ink)}.hor .abre b .ic{flex:none;width:18px;height:18px;color:var(--mut)}.hor .abre>span{font-size:15px;color:var(--mut)}
+.sw{position:relative;flex:none;width:52px;height:48px}.sw::before{content:"";position:absolute;inset:9px 0;border-radius:15px;background:var(--box);transition:background .15s}.sw::after{content:"";position:absolute;top:13px;left:4px;width:22px;height:22px;border-radius:50%;background:var(--sheet);transition:transform .15s}.sw[aria-checked=true]::before{background:var(--ac)}.sw[aria-checked=true]::after{transform:translateX(22px)}
+.ruedas{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:4px 14px 10px;border-top:1px solid var(--line)}.ruedas .fil{grid-column:1/-1;justify-content:space-between}.rd{display:grid;justify-items:stretch;text-align:center}.rd>span{padding:8px 0 4px;font-size:15px;font-weight:600;color:var(--mut)}.rd button{height:44px;color:var(--mut)}.rd button .ic{transform:rotate(90deg)}.rd button:first-of-type .ic{transform:rotate(-90deg)}
+.rueda{position:relative;height:144px;overflow-y:scroll;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none;border-radius:12px;background:var(--field);cursor:pointer}.rueda::-webkit-scrollbar{display:none}.rueda::before,.rueda::after{content:"";display:block;height:48px}
+.rueda div{height:48px;line-height:48px;scroll-snap-align:center;font-size:18px;color:var(--mut);white-space:nowrap}.rueda [aria-selected=true]{border-radius:12px;background:var(--ac);font-size:20px;font-weight:700;color:var(--onac)}
+.voces{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.voces button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:2px solid var(--line);font-weight:600;color:var(--mut)}.voces [aria-pressed=true]{border-color:var(--ac);background:var(--field);color:var(--ink)}.voces button:last-child{grid-column:1/-1}.voces .suena .ic{color:var(--ac)}
+.voz .pan{display:flex;align-items:center;gap:12px;width:100%}.voz .pan div{flex:1}.voz .pan b{font-weight:600}.voz .pan span{display:block;font-size:15px;color:var(--mut)}
+.voz details{width:100%}.voz details ol{margin-bottom:14px}
+#aviso span{white-space:pre-line}
 #aviso{position:fixed;z-index:3;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
 #aviso>div{pointer-events:auto;width:100%;max-width:400px;min-height:52px;display:flex;align-items:center;gap:8px;padding:4px 6px 4px 18px;border-radius:12px;background:var(--bar);color:var(--onbar)}
 #aviso span{flex:1;padding:8px 0}
@@ -298,29 +325,27 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 @media (min-width:1200px){#estado .largo{display:inline}#estado .corto{display:none}}
 @media (min-width:1100px) and (hover:hover){.cuadro.ab .gira{opacity:0}.cuadro h3 button:hover .gira,.cuadro h3 button:focus-visible .gira{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-/* ventana chica en la PC: una fila arriba y las notas en tarjetas */
+/* celular y ventana chica en la PC: las notas en tarjetas, como notas rápidas */
+@media (max-width:699px){
+ .nota{margin-top:10px;padding:6px 8px 6px 14px;border:0;border-top:4px solid var(--star);border-radius:4px;background:var(--sheet)}
+ .nota.tachada{border-top-color:var(--line)}
+ .nota .tx{-webkit-line-clamp:5}
+ section{margin-top:12px}#lista section:not(.otra):not(.abajo)>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+/* ventana chica en la PC: una sola fila arriba */
 @media (max-width:699px) and (hover:hover) and (pointer:fine){
  header::after,header h1,#estado:not(.ojo),.mini-v #estado,.mini-v #abre-menu,.mini-v #flotar{display:none}
  header{padding:8px 6px 6px 12px;border-bottom:1px solid var(--line)}#pest{order:0;margin-right:auto}#pest button{font-size:15px;padding:0 9px}
-@media (max-width:380px){#pest button{padding:0 5px}}
  main,.doble main{padding:12px 12px 72px}
- .nueva .ed{font-size:16px}
- .nota{margin-top:10px;padding:6px 8px 6px 14px;border:0;border-top:4px solid var(--star);border-radius:4px;background:var(--sheet)}
- .nota.tachada{border-top-color:var(--line)}
- .nota .texto{font-size:16px;-webkit-line-clamp:5;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0;margin-bottom:8px;min-height:32px}
- section{margin-top:12px}section>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .nota:not(:hover):not(:focus-within) .estrella[aria-pressed=false]{opacity:0}
- /* la nota abierta ocupa toda la ventana, como una hoja */
- body:has(.edita){overflow:hidden}
- .edita,.cas .edita{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;padding:0 14px 8px;border:0;background:var(--sheet)}
- .edita .fin{order:-1;margin:0 -8px 4px;padding:6px 0;justify-content:flex-start;border-bottom:1px solid var(--line)}
- .edita .fin [data-a=listo]{order:-2;display:flex;align-items:center;gap:2px;padding:0 10px 0 2px;background:none;color:var(--ac)}
- .edita .fin .ch{display:flex;order:-1;margin-right:auto}.edita .fin .ic{display:block}
- .edita .repite>.ic{display:none!important}.edita .repite select{max-width:128px;font-size:15px}.edita .fin .borrar{padding:0 8px}
- .edita .campo{flex:1;min-height:0;display:flex;flex-direction:column;padding:0;border:0;background:none}
- .edita .ed{flex:1;min-height:0;overflow-y:auto;font-size:17px}
- .edita .fotos,.edita .barra{flex:none}.edita .barra{border-top:1px solid var(--line);margin:0;padding-top:4px}
- .nota .pasos .marca{margin-left:-10px}.edita .mas2{flex:none}.edita .dividir{margin:0;font-size:15px}
+ .nueva .ed,.nota .texto{font-size:16px}
+ .nota .texto{padding-bottom:8px;min-height:32px}
+ .edita .campo:not(.fsub)>.ed{font-size:17px}
+}
+@media (max-width:380px) and (hover:hover) and (pointer:fine){#pest button{padding:0 5px}}
+@media (min-width:700px){
+ #hoja{width:620px;height:fit-content;margin:auto;bottom:0;border-radius:14px}
+ .edita{height:auto;min-height:min(420px,80dvh);max-height:calc(86dvh - 4px)}
+ .hcab{padding:6px 12px 6px 10px}.hcue{padding:10px 24px 20px}.edita>.barra{padding:4px 14px}
 }
 </style>
 </head>
@@ -330,6 +355,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <symbol id="s-lupa" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
 <symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="s-voz" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
 <symbol id="s-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 <symbol id="s-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="s-mas" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
@@ -369,6 +395,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  <div id="lista"></div>
 </main>
 <div id="aviso" role="status" aria-live="polite"></div>
+<dialog id="hoja"></dialog>
 <dialog id="dlg"></dialog>
 <input id="archivo" type="file" accept=".json,application/json" hidden>
 <input id="elige-foto" type="file" accept="image/*" multiple hidden>
@@ -376,7 +403,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.13";
+const VERSION = "9.14";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -628,13 +655,17 @@ const pila = [];
 function cambiar(cambios, texto, mudo) {   // cambios: [[id, notaNueva]]
   pila.push(cambios.map(([id]) => [id, I.has(id) ? clon(I.get(id)) : null]));
   if (pila.length > 100) pila.shift();
-  cambios.forEach(([id, n]) => escribir(id, n));
+  cambios.forEach(([id, n]) => escribir(id, n)); ultimo = "cambio";
   guardarLocal(); syncPronto(); if (!mudo) pintar(); if (!falla) { if (texto) aviso(texto, true); else $("#aviso").textContent = ""; }   // si no se guardó, queda a la vista ese aviso
 }
 function deshacer() {
-  guardarPaso(); if (editando) { cerrarEdicion(); if (!pila.length) return; }
+  guardarPaso(); let otra = false;
+  if (editando) {   // con la nota abierta se deshace lo último y sigue abierta; si lo último era lo que estaba escribiendo, vuelve y se cierra
+    const u = pila[pila.length - 1], ve = n => n ? firmaD(Object.assign(clon(n), { h: forma(n), fotos: lista(n.fotos) })) : ""; otra = !!u && u.some(([id, n]) => id === editando && ve(n) !== ve(I.get(id)));
+    if (!u || otra && tocada()) { otra = false; cerrarEdicion(); if (!pila.length) return; }
+  }
   const p = pila.pop(); if (!p) return;
-  p.forEach(([id, n]) => escribir(id, n ? clon(n) : null));
+  p.forEach(([id, n]) => escribir(id, n ? clon(n) : null)); if (editando && !deId(editando)) soltarHoja(); else if (otra) llenar();
   guardarLocal(); syncPronto(); pintar(); if (!falla) aviso("Listo, volvió como estaba");
 }
 const con = (id, c) => [[id, Object.assign(clon(I.get(id)), c)]];
@@ -689,22 +720,31 @@ async function traer(d) {
 // ======================================================================
 //  PANTALLA
 // ======================================================================
-let q = "", tachadasAb = false, editando = null, vista = "notas";
+const HO = $("#hoja"); let q = "", tachadasAb = false, editando = null, vista = "notas";
 const notas = () => [...I.values()].filter(n => !n.del && !n.k).sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
 // Lo que se abre al tocar una nota, una parte de la brújula o un logro
 const mic = () => hayVoz ? `<button class="icono mic" type="button" data-mic aria-label="Dictar con la voz">${ic("mic")}</button>` : "";
-function editor(n) {
-  const id = esc(n.id), si = !n.k, bar = si ? BARRA : BARRA.replace(/<button[^>]*data-b="foto".*?<\/button>/, "");
-  return `<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}"></div>${mic()}<div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${bar}</div></div>${si ? `<div class="mas2">${pasos(n).length ? "" : `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Agregar subtareas</button>`}<button class="dividir" type="button" data-a="comentar" data-id="${id}">${ic("frase")}Comentar</button></div>` : ""}${n.k === "cita" ? `<label class="autor">Autor o cita<input id="autor" value="${esc(n.au)}" autocomplete="off" enterkeyhint="done"></label>` : ""}<div class="fin">${TIT[n.k] ? "<span></span>" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}${si ? `<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>` : n.k === "logro" ? `<label class="cuando"><span class="oculto">Cuándo lo lograste</span><input type="date" id="cuando" value="${esFecha(n.cu) ? n.cu : ""}"></label>` : ""}<button class="icono ch" type="button" data-a="atras" title="Deshacer (Ctrl + Z)" aria-label="Deshacer lo último que escribiste">${ic("des")}</button><button class="azul" type="button" data-a="listo">${ic("atras")}Listo</button></div>`;
+// La nota abierta: arriba Listo, deshacer y borrar; al medio la nota con todo lo suyo; abajo la barrita, solo mientras se escribe
+function vHojaDe(n) {
+  const id = esc(n.id), si = !n.k;
+  return `<div class="edita"><div class="hcab"><button class="listo" type="button" data-a="listo">${ic("atras")}Listo</button>${TIT[n.k] ? `<b>${TIT[n.k]}</b>` : ""}<span class="hueco"></span>${si ? `<button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" title="Importante" aria-label="Importante">${ic("est")}</button>` : ""}<button class="icono ch" type="button" data-a="atras" title="Deshacer (Ctrl + Z)" aria-label="Deshacer">${ic("des")}</button>${TIT[n.k] ? "" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}</div>`
+    + `<div class="hcue">${n.k === "frase" ? `<p class="pista">Escribe una frase por línea. Cada día verás una distinta.</p>` : ""}<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}" data-pista="Escribe aquí…"></div>${mic()}<div class="fotos" hidden></div></div>`
+    + (n.k === "cita" ? `<label class="autor">Autor o cita<input id="autor" value="${esc(n.au)}" autocomplete="off" enterkeyhint="done"></label>` : n.k === "logro" ? `<label class="cuando">Cuándo lo lograste <input type="date" id="cuando" value="${esFecha(n.cu) ? n.cu : ""}"></label>` : "")
+    + `${si ? `<div id="subs">${vSubs(n)}</div>` : ""}</div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${BARRA}</div></div>`;
 }
-const abiertos = new Set(); let pasoEd = "", detEd = "";   // notas con sus pasos a la vista, y el paso que se está cambiando
-const sinFotoBarra = () => BARRA.replace(/<button[^>]*data-b="foto".*?<\/button>/, ""), sinLista = () => sinFotoBarra().replace(/<button[^>]*data-b="(puntos|nums)".*?<\/button>/g, "");
+const abiertos = new Set(); let pasoEd = "", detEd = "";   // la nota abierta que ya muestra dónde agregar, y el paso que se está cambiando
 // Un renglón que se escribe con la barrita: el nombre de la subtarea (t) o el texto de abajo (d)
-const cajaSub = (id, p, k) => `<div class="campo fsub" data-k="sub" data-id="${id}" data-p="${esc(p.id)}" data-parte="${k}"><div class="ed pin" contenteditable="true" role="textbox" aria-multiline="${k === "d"}" aria-label="${k === "t" ? "Cambiar la subtarea" : "Detalle de: " + esc(p.t)}" data-pista="Escribe aquí lo que quieras"></div>${mic()}<div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${k === "t" ? sinLista() : sinFotoBarra()}</div></div>`;
+const cajaSub = (id, p, k) => `<div class="campo fsub" data-k="sub" data-id="${id}" data-p="${esc(p.id)}" data-parte="${k}"><div class="ed pin" contenteditable="true" role="textbox" aria-multiline="${k === "d"}" aria-label="${k === "t" ? "Cambiar la subtarea" : "Detalle de: " + esc(p.t)}" data-pista="Escribe aquí lo que quieras"></div>${mic()}</div>`;
 const verCom = new Set(); let comEd = "";   // notas con sus comentarios a la vista, y el que se está cambiando
-function vPasos(n) {
-  const ps = pasos(n), cs = comentarios(n), id = esc(n.id), b = plano(q.trim()), si = !!b && enPasos(n, b), ab = abiertos.has(n.id) || si && ps.length > 0, cab = verCom.has(n.id) || si && cs.length > 0; if (!ps.length && !ab && !cs.length && !cab) return "";
+// En la lista, lo que tiene adentro se ve en un solo renglón: "1 de 3 · 2 comentarios"
+function resumen(n) {
+  const ps = pasos(n), k = comentarios(n).length, v = ps.filter(p => hecho(n, p)).length, b = plano(q.trim()), h = b && !plano(n.texto).includes(b) && [].concat(...ps.map(p => [p.t, detalle(n, p)]), comentarios(n).map(c => c.t)).find(t => plano(t).includes(b));
+  const l = [ps.length && `${v} de ${ps.length}`, k && `${k} ${k === 1 ? "comentario" : "comentarios"}`].filter(Boolean).join(" · ");
+  return (l ? `<button class="avance" type="button" data-a="editar" data-id="${esc(n.id)}">${ic(ps.length ? "lista" : "frase")}${l}</button>` : "") + (h ? `<button class="hit" type="button" data-a="editar" data-id="${esc(n.id)}">${esc(recorte(h, b))}</button>` : "");
+}
+function vSubs(n) {
+  const ps = pasos(n), cs = comentarios(n), id = esc(n.id), ab = ps.length > 0 || abiertos.has(n.id), cab = cs.length > 0 || verCom.has(n.id);
   const caja = (v, pl, x, com) => `<form data-id="${id}" ${com ? "data-com" : "data-p"}="${x}"><input class="pin" value="${esc(v)}" placeholder="${pl}" aria-label="${pl}" enterkeyhint="${x ? "done" : "next"}" autocomplete="off"></form>`;
   const quita = (a, x, t) => `<button class="icono" type="button" data-a="${a}" data-id="${id}" data-p="${x}" aria-label="${t}">${ic("x")}</button>`;
   const paso = p => {
@@ -714,18 +754,17 @@ function vPasos(n) {
       + (detEd === p.id ? cajaSub(id, p, "d") : d.texto ? (h => `<div class="det" ${toca(h)} data-a="detalle" ${t}>${h}</div>`)(enlaces(forma(d) || esc(d.texto))) : "") + `</li>`;
   };
   const com = c => { const ci = esc(c.id); return `<li class="com">${comEd === c.id ? caja(c.t, "Cambiar el comentario", ci, 1) + quita("quitacom", ci, "Quitar el comentario") : `<div class="ctx" ${toca(enlaces(esc(c.t)))} data-a="cambiacom" data-id="${id}" data-p="${ci}"><small>${c.ts ? corta(iso(new Date(c.ts))) : ""}</small><span>${enlaces(esc(c.t))}</span></div>`}</li>`; };
-  const van = ps.filter(p => hecho(n, p)).length;
-  return (ps.length ? `<button class="avance" type="button" data-a="pasos" data-id="${id}" aria-expanded="${ab}" aria-label="${van} de ${ps.length} subtareas">${van} de ${ps.length}${ic("mas")}</button>` : "")
-    + (cs.length ? `<button class="avance vcom" type="button" data-a="comentarios" data-id="${id}" aria-expanded="${cab}">${cs.length} ${cs.length === 1 ? "comentario" : "comentarios"}${ic("mas")}</button>` : "")
-    + (ab ? `<ul class="pasos">${ps.map(paso).join("")}<li class="paso agrega">${ic("plus")}${caja("", "Agregar una subtarea", "")}</li></ul>` : "")
-    + (cab ? `<ul class="coms">${cs.map(com).join("")}<li class="com ncom">${caja("", "Escribe un comentario", "", 1)}</li></ul>` : "");
+  const van = ps.filter(p => hecho(n, p)).length, i = cuadroDe(n);
+  return (ab ? `<h3>Subtareas${ps.length ? `<small>${van} de ${ps.length}</small>` : ""}</h3><ul class="pasos">${ps.map(paso).join("")}<li class="paso agrega">${ic("plus")}${caja("", "Agregar una subtarea", "")}</li></ul>` : "")
+    + (cab ? `<h3>Comentarios</h3><ul class="coms">${cs.map(com).join("")}<li class="com ncom">${caja("", "Escribe un comentario", "", 1)}</li></ul>` : "")
+    + `<div class="hmas">${ab ? "" : `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Subtareas</button>`}${cab ? "" : `<button class="dividir" type="button" data-a="comentar" data-id="${id}">${ic("plus")}Comentario</button>`}<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label></div>`
+    + (i >= 0 ? util(n, i, true) : "");
 }
 const CADA = { dia: "Cada día", semana: "Cada semana" };
 function fila(n) {
   const t = esc(n.texto), id = esc(n.id), x = tachada(n), h = enlaces(forma(n) || t);
-  if (editando === n.id) return `<li class="edita">${editor(n)}</li>`;
   const fs = lista(n.fotos).map(f => `<button class="foto" type="button" data-a="foto" data-id="${id}" data-f="${esc(f.id)}" aria-label="Ver la foto"><img data-foto="${esc(f.id)}" alt="" width="${+f.w || 120}" height="${+f.h || 120}"></button>`).join("");
-  return `<li class="nota${x ? " tachada" : ""}"><button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button><div class="junto"><div class="texto" ${toca(h)} data-a="editar" data-id="${id}" title="Toca para cambiarla">${h}${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${vPasos(n)}</div><button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button></li>`;
+  return `<li class="nota${x ? " tachada" : ""}"><button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button><div class="junto"><div class="texto" ${toca(h)} data-a="editar" data-id="${id}" title="Toca para abrirla"><div class="tx">${h}</div>${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${resumen(n)}</div><button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button></li>`;
 }
 // Cada nota sale en un solo sitio: la que ocupa una casilla de Prioridades no se repite en Notas. El buscador las encuentra todas.
 const enCasilla = () => new Set(CUA.flatMap((q, i) => casillas(i).s).filter(Boolean).map(n => n.id));
@@ -761,14 +800,14 @@ let borraLogro = leerLS("mimapa_borrador_logro") || "", irA = "";
 function vBrujula() {
   const lap = (n, h) => `<div class="fila"><div>${h}</div><button class="icono lapiz" type="button" data-a="editar" data-id="${esc(n.id)}" aria-label="Cambiar: ${esc(TIT[n.k] || recorte(n.texto, ""))}">${ic("lapiz")}</button></div>`;
   const tx = n => `<div class="texto${n.texto ? "" : " nada"}" data-a="editar" data-id="${esc(n.id)}">${n.texto ? enlaces(forma(n) || esc(n.texto)) : n.k === "filosofia" ? "Toca aquí para escribir ideas o reglas que te sirven, como la del 80/20" : n.k === "frase" ? "Toca aquí para escribir una o varias frases" : n.k === "nosuma" ? "Toca aquí para escribir hábitos o cosas que decidiste dejar" : "Toca aquí para escribir"}</div>`;
-  const vParte = (k, t) => { const n = parte(k), fr = k === "frase" ? frases(n) : []; return `<div class="parte ${k}">${t ? `<h3>${fr.length > 1 ? "Mi frase de hoy" : t}</h3>` : ""}${editando === n.id ? `<div class="edita">${k === "frase" ? `<p class="pista">Escribe una frase por línea. Cada día verás una distinta.</p>` : ""}${editor(n)}</div>` : fr.length > 1 ? lap(n, `<div class="texto" data-a="editar" data-id="br-frase">${enlaces(esc(fr[Math.round(Date.parse(hoy()) / 864e5) % fr.length]))}</div><p class="cuantas">Tienes ${fr.length} frases. Toca para verlas todas.</p>`) : lap(n, tx(n))}</div>`; };
+  const vParte = (k, t) => { const n = parte(k), fr = k === "frase" ? frases(n) : []; return `<div class="parte ${k}">${t ? `<h3>${fr.length > 1 ? "Mi frase de hoy" : t}</h3>` : ""}${fr.length > 1 ? lap(n, `<div class="texto" data-a="editar" data-id="br-frase">${enlaces(esc(fr[Math.round(Date.parse(hoy()) / 864e5) % fr.length]))}</div><p class="cuantas">Tienes ${fr.length} frases. Toca para verlas todas.</p>`) : lap(n, tx(n))}</div>`; };
   const br = BRU.filter(([k]) => k !== "nosuma").map(([k, t]) => vParte(k, t)).join("");
-  const lo = logros().map(n => editando === n.id ? `<li class="edita">${editor(n)}</li>` : `<li class="logro">${lap(n, tx(n) + (n.cu || n.ar ? `<div class="gris">${esc([n.cu && LARGA(n.cu), n.ar].filter(Boolean).join(" · "))}</div>` : ""))}</li>`).join("");
+  const lo = logros().map(n => `<li class="logro">${lap(n, tx(n) + (n.cu || n.ar ? `<div class="gris">${esc([n.cu && LARGA(n.cu), n.ar].filter(Boolean).join(" · "))}</div>` : ""))}</li>`).join("");
   const sec = (k, i, t, n, x) => `<div class="sec">${titulo("h2", k, ic(i), t, n)}${abre(k) ? `<div class="dent">${x()}</div>` : ""}</div>`, su = sueltas();
   return `<section class="bl" aria-label="Prioridades">` + vMatriz(su.length ? `<div class="sec sueltas">${titulo("h2", "sueltas", ic("lista"), "Sin ordenar", su.length)}${abre("sueltas") ? vSueltas(su) : ""}</div>` : "")
     + `</section><section class="abajo" id="abajo">` + sec("brujula", "brujula", "Mi brújula", "", () => br) + `<div class="trio">`
     + sec("logros", "trofeo", "Logros", logros().length || "", () => `<form class="nlogro" id="nlogro"><input id="logro" placeholder="Escribe un logro…" aria-label="Escribe un logro" enterkeyhint="done" autocomplete="off" value="${esc(borraLogro)}"><button class="azul" type="submit"${borraLogro.trim() ? "" : " hidden"}>Guardar</button></form>${lo ? `<ul>${lo}</ul>` : `<p class="vacio">Todavía no hay logros. Escribe el primero arriba.</p>`}`)
-    + sec("frases", "frase", "Frases", citas().length || "", () => `<form class="ncita" id="ncita"><textarea id="cita" rows="1" placeholder="Escribe o pega una frase…" aria-label="Escribe una frase">${esc(borraCita.t)}</textarea><input id="citaau" placeholder="Autor o cita bíblica" aria-label="Autor o cita bíblica" enterkeyhint="done" autocomplete="off" value="${esc(borraCita.a)}"${borraCita.t.trim() ? "" : " hidden"}><button class="azul" type="submit"${borraCita.t.trim() ? "" : " hidden"}>Guardar</button></form>${citas().length ? `<ul>${citas().map(n => editando === n.id ? `<li class="edita">${editor(n)}</li>` : `<li class="cita">${lap(n, tx(n) + (n.au ? `<div class="gris">${esc(n.au)}</div>` : ""))}</li>`).join("")}</ul>` : `<p class="vacio">Todavía no hay frases. Escribe la primera arriba.</p>`}`)
+    + sec("frases", "frase", "Frases", citas().length || "", () => `<form class="ncita" id="ncita"><textarea id="cita" rows="1" placeholder="Escribe o pega una frase…" aria-label="Escribe una frase">${esc(borraCita.t)}</textarea><input id="citaau" placeholder="Autor o cita bíblica" aria-label="Autor o cita bíblica" enterkeyhint="done" autocomplete="off" value="${esc(borraCita.a)}"${borraCita.t.trim() ? "" : " hidden"}><button class="azul" type="submit"${borraCita.t.trim() ? "" : " hidden"}>Guardar</button></form>${citas().length ? `<ul>${citas().map(n => `<li class="cita">${lap(n, tx(n) + (n.au ? `<div class="gris">${esc(n.au)}</div>` : ""))}</li>`).join("")}</ul>` : `<p class="vacio">Todavía no hay frases. Escribe la primera arriba.</p>`}`)
     + sec("nosuma", "no", TIT.nosuma, "", () => vParte("nosuma", "")) + `</div></section>`;   // .trio y .abajo
 }
 // ---------- prioridades (Eisenhower): las mismas notas, en cuatro cuadros de 10 casillas fijas como el PDA ----------
@@ -798,14 +837,13 @@ function casillas(i) {
 const sueltas = () => notas().filter(n => !tachada(n) && cuadroDe(n) < 0).sort((a, b) => !!b.f - !!a.f);
 const rica = n => !!forma(n) || n.texto.includes("\n") || !!lista(n.fotos).length;   // con forma, varias líneas o fotos: se cambia con la barrita, para no perder nada
 function vaBoton(n, p) { const f = tachada(n) ? "" : paraCuando(n), h = enlaces(esc(n.texto)), w = h.includes("<a "); return `<${w ? `div class="va" tabindex="0"` : `button class="va" type="button"`} data-a="${p ? "escribir" : "ubicar"}" data-id="${esc(n.id)}"${p ? ` data-p="${p}"` : ""}><span>${h}</span>${f ? `<small${n.fe <= hoy() ? ` class="ya"` : ""}>${f}</small>` : ""}</${w ? "div" : "button"}>`; }
-const util = (n, i) => n ? `<div class="util"><button class="enlace" type="button" data-a="vaciar" data-id="${esc(n.id)}">Vaciar</button><button class="enlace" type="button" data-a="ubicar" data-id="${esc(n.id)}">Mover</button>${pasos(n).length ? "" : `<button class="enlace" type="button" data-a="dividir" data-id="${esc(n.id)}">Subtareas</button>`}<button class="enlace" type="button" data-a="comentar" data-id="${esc(n.id)}">Comentar</button>${i === 1 ? `<label>Para el <input type="date" data-fe="${esc(n.id)}" value="${esFecha(n.fe) ? n.fe : ""}"></label>` : ""}</div>` : "";
+const util = (n, i, en) => n ? `<div class="util"><button class="enlace" type="button" data-a="vaciar" data-id="${esc(n.id)}">${en ? "Sacar de la casilla" : "Vaciar"}</button><button class="enlace" type="button" data-a="ubicar" data-id="${esc(n.id)}">Mover</button>${en ? "" : `<button class="enlace" type="button" data-a="editar" data-id="${esc(n.id)}">Abrir</button>`}${i === 1 ? `<label>Para el <input type="date" data-fe="${esc(n.id)}" value="${esFecha(n.fe) ? n.fe : ""}"></label>` : ""}</div>` : "";
 function vCasilla(n, i, k, libres) {
   const p = `${i}-${k}`, c = `<i aria-hidden="true">${k + 1}</i>`, ab = cas && cas.i === i && cas.k === k;
   if (ab) return `<li class="cas abierta" data-s="${k}">${c}<textarea id="cas" rows="1" enterkeyhint="done" placeholder="Escribe aquí" aria-label="Casilla ${k + 1} de ${CUA[i][0]}">${esc(cas.v)}</textarea>${mic()}${util(n, i)}</li>`;
   if (!n) return `<li class="cas" data-s="${k}">${c}<button class="vac" type="button" data-a="escribir" data-p="${p}" aria-label="Casilla ${k + 1} de ${CUA[i][0]}, vacía. Toca para escribir">${libres > 1 ? libres === 10 ? "Toca para escribir" : `${libres} libres` : ""}</button></li>`;
-  if (editando === n.id) return `<li class="cas abierta" data-s="${k}">${c}<div class="edita">${editor(n)}${util(n, i)}</div></li>`;
   const v = avance(n);
-  const ps = vPasos(n); return `<li class="cas mv${v === 5 ? " hecha" : ""}${ps ? " conp" : ""}" data-s="${k}" data-id="${esc(n.id)}">${c}${vaBoton(n, p)}<button class="av" type="button" data-a="avance" data-id="${esc(n.id)}" aria-haspopup="dialog" aria-label="Avance: ${AV[v]}. Toca para cambiarlo"><span class="pill e${v}">${AV[v]}</span></button>${ps ? `<div class="pz">${ps}</div>` : ""}</li>`;
+  const ps = resumen(n); return `<li class="cas mv${v === 5 ? " hecha" : ""}${ps ? " conp" : ""}" data-s="${k}" data-id="${esc(n.id)}">${c}${vaBoton(n, p)}<button class="av" type="button" data-a="avance" data-id="${esc(n.id)}" aria-haspopup="dialog" aria-label="Avance: ${AV[v]}. Toca para cambiarlo"><span class="pill e${v}">${AV[v]}</span></button>${ps ? `<div class="pz">${ps}</div>` : ""}</li>`;
 }
 // Las vacías que van seguidas se juntan en un solo renglón, para que se vea lo que hay y no lo que falta. Los números no cambian.
 function vCasillas(s, i) {
@@ -849,7 +887,7 @@ function soltar(id, i, k) {
 function subir(d) { const n = I.get(ubica); dlg.close(); if (!n) return; const i = cuadroDe(n), k = i < 0 ? -1 : casillas(i).s.findIndex(m => m && m.id === n.id); if (k >= 0 && k + d >= 0 && k + d < 10) soltar(n.id, i, k + d); }
 const alto = t => { if (t && !CSS.supports("field-sizing", "content")) { t.style.height = "auto"; t.style.height = t.scrollHeight + 4 + "px"; } };
 function abrirCas(i, k) {
-  const n = casillas(i).s[k]; if (n && rica(n)) { ACC.editar(n.id); return; }
+  const n = casillas(i).s[k]; if (n && (rica(n) || pasos(n).length || comentarios(n).length)) { ACC.editar(n.id); return; }
   cas = { i, k, id: n ? n.id : "", v: n ? n.texto : "" }; pintar(); const t = $("#cas"); if (!t) { cas = null; return; }
   alto(t); t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); t.closest("li").scrollIntoView({ block: "nearest" });
 }
@@ -927,10 +965,21 @@ function vPlan() {
   return `<section class="otra"><h2>Plan anterior</h2><p>${P.length ? "Aquí queda todo lo que ya tenías. Es solo para leer." : "En este equipo no hay un plan anterior."}</p>${P.map(([t, h]) => `<details><summary>${ic("mas")}${esc(t)}</summary><div class="lee">${h}</div></details>`).join("")}</section>`;
 }
 
+// Al volver a dibujar una parte, el foco sigue en el mismo botón
+function foco(c) {
+  const x = document.activeElement; if (!x || !c.contains(x) || !x.dataset.a) return () => {};
+  const { a, id, p } = x.dataset, todos = () => [...c.querySelectorAll(`[data-a=${a}]`)], i = todos().indexOf(x);
+  return () => { const l = todos(), f = l.find(b => b.dataset.id === id && b.dataset.p === p) || l[Math.min(i, l.length - 1)]; if (f) f.focus({ preventScroll: true }); };
+}
+// De la nota abierta se vuelve a dibujar todo menos el texto, para no cortar a quien escribe
+function pintarSubs() {
+  const n = deId(editando), c = $("#subs"), e = HO.querySelector("[data-a=estrella]"); if (!n) return; if (e) e.setAttribute("aria-pressed", !!n.f);
+  if (!c) return; if (oyendo && c.contains(oyendo._b)) oyendo.abort(); const vuelve = foco(c); c.innerHTML = vSubs(n); vuelve();
+}
 let pendiente = false;
 function pintar() {
-  acomodar();
-  const act = document.activeElement, enLogro = act && /^(logro|cita|citaau)$/.test(act.id) && act.selectionStart, cual = act && act.id, enLista = act && $("#lista").contains(act) && act.dataset.a ? { a: act.dataset.a, id: act.dataset.id, p: act.dataset.p, i: [...document.querySelectorAll(`#lista [data-a=${act.dataset.a}]`)].indexOf(act) } : null;
+  acomodar(); if (editando) pintarSubs();
+  const act = document.activeElement, enLogro = act && /^(logro|cita|citaau)$/.test(act.id) && act.selectionStart, cual = act && act.id, vuelve = foco($("#lista"));
   document.body.classList.toggle("buscando", buscando); document.body.classList.toggle("doble", vista === "brujula"); document.body.classList.toggle("fuera", vista !== "notas"); $("#volver").hidden = !($("#pest").hidden = vista === "papelera" || vista === "plan"); $("#pest").querySelectorAll("button").forEach(b => { if (b.dataset.v === (vista === "notas" ? "" : vista)) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); }); pintarEstado(); recordar();
   $("#nueva").hidden = vista !== "notas" || buscando || !!q.trim();
   $("#cierra-busca").hidden = !buscando && !q;
@@ -940,12 +989,9 @@ function pintar() {
   $("#lista").innerHTML = vista === "papelera" ? vPapelera() : vista === "plan" ? vPlan() : vista === "brujula" ? vBrujula() : vNotas();
   verFotos($("#lista"));
   if (typeof enLogro === "number" && $("#" + cual)) { $("#" + cual).focus({ preventScroll: true }); $("#" + cual).setSelectionRange(enLogro, enLogro); }
-  if (enLista) {
-    const l = [...document.querySelectorAll(`#lista [data-a=${enLista.a}]`)];
-    const f = l.find(b => b.dataset.id === enLista.id && b.dataset.p === enLista.p) || l[Math.min(enLista.i, l.length - 1)]; if (f) f.focus({ preventScroll: true });
-  }
+  vuelve();
 }
-function pintarDeFuera() { const a = document.activeElement; if (editando || cas || dr && dr.on || a && a.classList.contains("pin")) return; pintar(); }   // llegó algo del otro equipo: no molestar a quien está escribiendo
+function pintarDeFuera() { const a = document.activeElement; if (cas || dr && dr.on || a && a.classList.contains("pin")) return; pintar(); }   // llegó algo del otro equipo: no molestar a quien está escribiendo
 
 let timAviso;
 function aviso(texto, conDeshacer, boton, fn) {
@@ -969,15 +1015,18 @@ function alFinal(ed) { ed.focus({ preventScroll: true }); const g = getSelection
 function enfocar(ed) { const g = getSelection(); if (document.activeElement !== ed || !ed.contains(g.anchorNode)) alFinal(ed); }
 function pintarBarra() {
   const ed = document.activeElement; if (!ed || !ed.classList.contains("ed")) return;
-  ed.closest(".campo").querySelectorAll(".barra [aria-pressed]").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === "resaltar" ? resaltado() : hay(ORDEN[b.dataset.b])));
+  const enHoja = HO.contains(ed), bar = enHoja ? HO.querySelector(".barra") : ed.closest(".campo").querySelector(".barra"), { k, parte } = ed.closest(".campo").dataset;
+  if (enHoja) { ultEd = ed; bar.querySelectorAll("[data-b]").forEach(b => { const x = b.dataset.b; b.hidden = x === "foto" ? !!k : parte === "t" && (x === "puntos" || x === "nums"); }); }
+  bar.querySelectorAll("[aria-pressed]").forEach(b => b.setAttribute("aria-pressed", b.dataset.b === "resaltar" ? resaltado() : hay(ORDEN[b.dataset.b])));
   if (ed === nota) ed.setAttribute("enterkeyhint", enListaTxt() ? "enter" : "done");
 }
-document.addEventListener("selectionchange", pintarBarra);
+let ultEd = null;
+document.addEventListener("selectionchange", pintarBarra); document.addEventListener("focusin", pintarBarra);
 document.addEventListener("mousedown", e => { if (e.target.closest(".barra,[data-a=atras]")) e.preventDefault(); });   // no perder lo seleccionado ni cerrar el teclado
 let campoFoto = null;
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-b],[data-q]"); if (!b) return;
-  const campo = b.closest(".campo"), ed = edDe(campo), f = b.dataset.b;
+  const campo = b.closest(".campo") || (ultEd && ultEd.isConnected ? ultEd : $("#edita")).closest(".campo"), ed = edDe(campo), f = b.dataset.b;
   if (b.dataset.q) { campo._fotos = campo._fotos.filter(x => x.id !== b.dataset.q); minis(campo); cambioCampo(campo); enfocar(ed); return; }
   if (f === "foto") { campoFoto = campo; $("#elige-foto").click(); return; }
   enfocar(ed); orden("styleWithCSS", f === "resaltar");
@@ -1033,7 +1082,7 @@ function pegarSeparado() {
   cambiar(l.map((x, i) => { const n = Object.assign(enBlanco(ya - i), { texto: x }); return [n.id, n]; }), `Se agregaron ${l.length} notas`);
 }
 function cambioCampo(campo) { const ed = edDe(campo); ed.classList.toggle("vacia", !ed.textContent && !ed.querySelector("li")); if (ed === nota) alEscribir(); }
-document.addEventListener("input", e => { if (!e.target.classList || !e.target.classList.contains("ed")) return; if (/^insert(Text|CompositionText)$/.test(e.inputType || "")) listaSola(e.target); cambioCampo(e.target.closest(".campo")); });
+document.addEventListener("input", e => { if (HO.contains(e.target)) ultimo = "texto"; if (!e.target.classList || !e.target.classList.contains("ed")) return; if (/^insert(Text|CompositionText)$/.test(e.inputType || "")) listaSola(e.target); cambioCampo(e.target.closest(".campo")); });
 const traido = (e, dt) => { const campo = e.target.closest && e.target.closest(".campo"); if (!campo || !dt) return; e.preventDefault(); const t = dt.getData("text/plain"), f = [...dt.files].filter(x => x.type.startsWith("image/")); if (t) { enfocar(edDe(campo)); pegar(campo, t); } else if (f.length) agregarFotos(f, campo); };
 document.addEventListener("paste", e => traido(e, e.clipboardData));
 document.addEventListener("drop", e => traido(e, e.dataTransfer));
@@ -1104,40 +1153,60 @@ function aplicarEdicion(id, d) {   // true si cambió algo; si quedó vacía, la
   const c = poner(n, d), ve = x => JSON.stringify([x.texto, forma(x), lista(x.fotos).map(f => f.id), x.r || "", x.cu || "", x.au || ""]);
   if (ve(c) === ve(n)) return false; cambiar([[id, c]], TIT[n.k] ? "Brújula guardada" : dice(n, 0)); return true;
 }
-function cerrarEdicion() {
-  const id = editando, d = leerEdicion(); editando = null; ponerLS("mimapa_edicion", ""); if (id && !aplicarEdicion(id, d)) pintar();
+// La hoja abierta. edBase = cómo estaba al abrirla: si no se tocó nada, al cerrar no se escribe nada (y no pisa lo que llegó del otro equipo).
+let edBase = "", ultimo = "", pila0 = 0, teclas = false;
+const firmaD = d => JSON.stringify([d.texto, d.h || "", d.fotos.map(f => f.id), d.cu || "", d.au || ""]), tocada = () => !!editando && firmaD(leerEdicion()) !== edBase;
+function llenar() {
+  const n = deId(editando), ed = $("#edita"), campo = ed.closest(".campo"); ed.innerHTML = paraEditar(n); campo._fotos = clon(lista(n.fotos)); minis(campo); cambioCampo(campo); edBase = firmaD(leerEdicion()); return ed;
 }
-// Con subtareas pendientes la principal no se marca: se abren, para que se vea qué falta
-function espera(id, boton, fn) { const k = faltan(I.get(id)); if (!k) return false; abiertos.add(id); pintar(); aviso(diceFaltan(k) + (boton ? "" : " para marcar la principal"), false, boton, fn); return true; }
-const alPapelero = id => { editando = null; ponerLS("mimapa_edicion", ""); cambiar(con(id, { del: Date.now() }), dice(I.get(id), 1)); };
+function guardarEdicion() { if (!tocada()) return; const d = leerEdicion(); aplicarEdicion(editando, d); edBase = firmaD(d); }   // guarda y sigue abierta
+function soltarHoja() {
+  editando = null; ponerLS("mimapa_edicion", ""); abiertos.clear(); verCom.clear(); pasoEd = detEd = comEd = ""; ultEd = null;
+  if (oyendo && HO.contains(oyendo._b)) oyendo.abort(); if (HO.open) HO.close(); document.body.insertBefore($("#aviso"), HO); HO.textContent = "";
+}
+function cerrarEdicion() {
+  const id = editando, d = id && tocada() ? leerEdicion() : null; soltarHoja(); if (!d || !aplicarEdicion(id, d)) pintar();
+  if (teclas && document.activeElement === document.body) { const f = [...document.querySelectorAll("#lista [data-a=editar],#lista .va")].find(x => x.dataset.id === id); if (f) f.focus({ preventScroll: true }); }
+}
+const cerrarHoja = () => { guardarPaso(); if (editando) cerrarEdicion(); };
+addEventListener("keydown", () => { teclas = true; }, true); addEventListener("pointerdown", e => { teclas = false; HO._p = e.target; }, true);
+HO.addEventListener("cancel", e => { if (e.target === HO) { e.preventDefault(); cerrarHoja(); } });   // Escape, o el gesto de volver en el celular
+HO.addEventListener("close", () => { if (editando && !HO.open) cerrarHoja(); });
+HO.addEventListener("click", e => { if (e.target === HO && HO._p === HO) cerrarHoja(); else if (e.target.classList.contains("hcue") && !String(getSelection())) alFinal($("#edita")); });   // tocar afuera la cierra; tocar lo vacío, sigue escribiendo
+// Con subtareas pendientes la principal no se marca: se avisa, con un botón para abrirla y ver qué falta
+function espera(id, boton, fn) { const k = faltan(I.get(id)); if (!k) return false; aviso(diceFaltan(k) + (boton ? "" : " para marcar la principal"), false, boton || (editando === id ? "" : "Abrir"), fn || (() => { $("#aviso").textContent = ""; if (I.has(id)) ACC.editar(id); })); return true; }
+const alPapelero = id => { if (editando) { if (editando === id) guardarEdicion(); soltarHoja(); } cambiar(con(id, { del: Date.now() }), dice(I.get(id), 1)); };
 const ACC = {
   tachar: id => { const x = !tachada(I.get(id)); if (x && espera(id)) return; cambiar(con(id, { x, xd: x ? hoy() : undefined }), x ? "Nota tachada" : "La nota volvió a la lista"); },
   estrella: id => { const f = !I.get(id).f; cambiar(con(id, { f }), f ? "Marcada como importante" : "Ya no es importante"); },
   editar: id => {
-    editando = id; pintar(); const ed = $("#edita"), campo = ed.closest(".campo"); ed.innerHTML = paraEditar(deId(id)); campo._fotos = clon(lista(deId(id).fotos)); minis(campo); cambioCampo(campo);
-    alFinal(ed); ed.closest(".edita").scrollIntoView({ block: "nearest" }); pintarBarra();
+    if (editando) cerrarHoja(); const n = deId(id); if (!n) return; if (cas) guardarCas(); if (!falla && $("#aviso [data-d]")) $("#aviso").textContent = "";
+    editando = id; ultimo = ""; pila0 = pila.length; HO.innerHTML = vHojaDe(n); HO.setAttribute("aria-label", TIT[n.k] || (n.k === "cita" ? "Frase" : n.k === "logro" ? "Logro" : "Nota")); HO.append($("#aviso")); const ed = llenar(); HO.showModal();
+    if (matchMedia("(hover:none)").matches && (pasos(n).length || comentarios(n).length)) HO.focus(); else alFinal(ed);   // en el celular, si hay cosas que marcar, el teclado no las tapa
+    pintarBarra();
   },
   foto: (id, b) => { ventana("Foto", `<img class="grande" data-foto="${esc(b.dataset.f)}" alt="Foto de la nota">`); verFotos(dlg); },
-  borrar: id => { if (faltan(I.get(id)) && !tachada(I.get(id))) { if (editando) cerrarEdicion(); espera(id, "Borrar igual", () => { if (I.has(id)) alPapelero(id); }); return; } alPapelero(id); },
+  borrar: id => { if (faltan(I.get(id)) && !tachada(I.get(id))) { espera(id, "Borrar igual", () => { if (I.has(id)) alPapelero(id); }); return; } alPapelero(id); },
   recuperar: id => { const n = clon(I.get(id)); delete n.del; cambiar([[id, n]], dice(n, 2)); },
   listo: () => cerrarEdicion(),
-  atras: () => { const e = $("#edita"); if (document.activeElement !== e) e.focus(); orden("undo"); },
-  pasos: id => { if (abiertos.has(id)) abiertos.delete(id); else abiertos.add(id); pintar(); },
+  atras: () => {   // lo último que se hizo: marcar o agregar algo, o escribir
+    if (ultimo === "cambio" && pila.length > pila0) { deshacer(); return; }
+    const x = document.activeElement, e = x && HO.contains(x) && (x.isContentEditable || x.classList.contains("pin")) ? x : $("#edita"); if (x !== e) e.focus(); orden("undo");
+  },
   dividir: id => {   // si la nota ya tenía una lista, sus puntos pasan a ser los pasos
-    const n = I.get(id); abiertos.add(id);
+    if (editando !== id) ACC.editar(id); guardarEdicion(); const n = I.get(id); abiertos.add(id);
     if (n) { const c = inerte(forma(n)), li = [...c.querySelectorAll("li")].map(x => canon(x).texto.replace(/\s*\n\s*/g, " ")).filter(Boolean); c.querySelectorAll("ul,ol").forEach(x => x.remove()); const d = canon(c);
-      if (li.length && d.texto) cambiar([[id, Object.assign(poner(n, Object.assign(d, { fotos: lista(n.fotos) })), { p: li.map(t => ({ id: nid(), t })) })]], `La lista se dividió en ${li.length} ${li.length === 1 ? "subtarea" : "subtareas"}`); else pintar(); }
+      if (li.length && d.texto) cambiar([[id, Object.assign(poner(n, Object.assign(d, { fotos: lista(n.fotos) })), { p: li.map(t => ({ id: nid(), t })) })]], `La lista se dividió en ${li.length} ${li.length === 1 ? "subtarea" : "subtareas"}`), llenar(); else pintar(); }
     enfocaPaso(id);
   },
   paso: (id, b) => {
     const n = I.get(id), p = pasos(n).find(x => x.id === b.dataset.p); if (!p) return; const x = !hecho(n, p);
     ponerPasos(id, pasos(n).map(y => y.id === p.id ? Object.assign({}, y, { x, d: x ? hoy() : undefined }) : y), x ? "Subtarea lista" : "La subtarea volvió a la lista");
-    if (x && !falla && !faltan(I.get(id)) && !tachada(I.get(id))) aviso("Completaste todas las subtareas", false, "Marcar la principal", () => { if (I.has(id) && !tachada(I.get(id))) ACC.tachar(id); });
+    if (x && !falla && !faltan(I.get(id)) && !tachada(I.get(id))) aviso("Completaste todas las subtareas", false, "Marcar la principal", () => { if (editando) cerrarHoja(); if (I.has(id) && !tachada(I.get(id))) ACC.tachar(id); });
   },
   detalle: (id, b) => { detEd = b.dataset.p; pasoEd = ""; abrirSub(id, "d", detEd); },
   cambiapaso: (id, b) => { pasoEd = b.dataset.p; detEd = ""; abrirSub(id, "t", pasoEd); },
-  comentarios: id => { if (verCom.has(id)) verCom.delete(id); else verCom.add(id); pintar(); },
-  comentar: id => { verCom.add(id); pintar(); enfocaCom(id); },
+  comentar: id => { if (editando !== id) ACC.editar(id); verCom.add(id); pintar(); enfocaCom(id); },
   cambiacom: (id, b) => { comEd = b.dataset.p; verCom.add(id); pintar(); const i = $("[data-com]:not([data-com='']) .pin"); if (i) { i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); } },
   quitacom: (id, b) => { comEd = ""; ponerCom(id, lista(I.get(id).cm).map(c => c.id === b.dataset.p ? { id: c.id, t: "", ts: c.ts, m: Date.now() } : c), "Comentario quitado"); },
   quitapaso: (id, b) => { pasoEd = ""; ponerPasos(id, pasos(I.get(id)).filter(p => p.id !== b.dataset.p), "Subtarea quitada"); },
@@ -1166,7 +1235,7 @@ const ACC = {
   plegar: () => { tachadasAb = !tachadasAb; pintar(); },
 };
 function abrirSub(id, k, p) {
-  abiertos.add(id); pintar(); const c = $("#lista .fsub"), n = I.get(id), v = n && pasos(n).find(x => x.id === p); if (!c || !v) return;
+  abiertos.add(id); pintar(); const c = $("#hoja .fsub"), n = I.get(id), v = n && pasos(n).find(x => x.id === p); if (!c || !v) return;
   const ed = edDe(c), d = subTexto(n, k, v); if (d.texto) ed.innerHTML = paraEditar(d); cambioCampo(c); alFinal(ed); c.scrollIntoView({ block: "nearest" }); pintarBarra();
 }
 function ponerCom(id, l, texto, mudo) { const c = clon(I.get(id)); if (l.length) c.cm = l; else delete c.cm; cambiar([[id, c]], texto, mudo); }
@@ -1200,7 +1269,8 @@ function guardarPaso(i = document.activeElement, mudo = true) {
   if (!p) { if (!t) return false; i.value = ""; ponerPasos(id, pasos(n).concat({ id: nid(), t }), "", mudo); return true; }
   return false;
 }
-$("#lista").addEventListener("submit", e => {
+const enNotas = (t, f) => [$("#lista"), HO].forEach(x => x.addEventListener(t, f));
+enNotas("submit", e => {
   e.preventDefault();
   if (e.target.id === "nlogro") {
     const t = $("#logro").value.trim(); if (!t) return;
@@ -1220,7 +1290,8 @@ $("#lista").addEventListener("input", e => {
   $("#citaau").hidden = $("#ncita button").hidden = !t.value.trim(); if (!CSS.supports("field-sizing", "content")) { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
 });
 $("#lista").addEventListener("input", e => { if (e.target.id === "cas" && cas) { cas.v = e.target.value; alto(e.target); } });
-$("#lista").addEventListener("change", e => {
+enNotas("change", e => {
+  if (e.target.id === "repite" && editando) { const d = leerEdicion(); if (aplicarEdicion(editando, d)) edBase = firmaD(d); return; }
   const id = e.target.dataset && e.target.dataset.fe, d = e.target.value, n = id && I.get(id); if (!n || d && !(esFecha(d) && d > "2000")) return;
   cambiar(con(id, { fe: d || undefined }), d ? d === hoy() ? "Para hoy" : "Para el " + corta(d) : "Sin fecha", true);
 });
@@ -1229,19 +1300,20 @@ $("#lista").addEventListener("focusout", e => {   // al salir de la casilla se g
   setTimeout(() => { if (cas === c && document.hasFocus() && !li.contains(document.activeElement)) guardarCas(); }, 250);
 });
 $("#lista").addEventListener("input", e => { if (e.target.id !== "logro") return; borraLogro = e.target.value; ponerLS("mimapa_borrador_logro", borraLogro); $("#nlogro button").hidden = !borraLogro.trim(); });
-$("#lista").addEventListener("focusout", e => {   // tocar en otro lado también guarda; se dibuja después para no perder ese toque
+enNotas("focusout", e => {   // tocar en otro lado también guarda; se dibuja después para no perder ese toque
   if (!e.target.classList.contains("pin") || !e.target.isConnected || !document.hasFocus()) return;
-  const cambia = !!pasoEd || !!detEd || !!comEd; if (guardarPaso(e.target) || cambia) setTimeout(() => { const a = document.activeElement; if (!editando && !(a && a.classList.contains("pin"))) pintar(); }, 350);
+  const cambia = !!pasoEd || !!detEd || !!comEd; if (guardarPaso(e.target) || cambia) setTimeout(() => { const a = document.activeElement; if (!cas && !(a && a.classList.contains("pin"))) pintar(); }, 350);
 });
-$("#lista").addEventListener("click", e => {
+const DENTRO = /^(listo|atras|borrar|estrella|dividir|comentar|paso|detalle|cambiapaso|quitapaso|cambiacom|quitacom)$/;   // lo que se hace sin cerrar la nota
+enNotas("click", e => {
   if (e.target.closest("a.web")) return;   // el enlace se abre; no se edita la nota
   const b = e.target.closest("[data-a]"); if (!b) return;
-  const { a, id } = b.dataset; if (a !== "quitapaso" && a !== "quitacom" && a !== "vaciar") guardarPaso();
-  if (editando && a !== "borrar" && a !== "listo" && a !== "atras") cerrarEdicion();
+  const { a, id } = b.dataset; if (a !== "quitapaso" && a !== "quitacom" && a !== "vaciar" && a !== "atras") guardarPaso();
+  if (editando && !(HO.contains(b) && DENTRO.test(a))) cerrarEdicion();
   if (id && !deId(id)) { pintar(); return; }
   ACC[a](id, b);
 });
-$("#lista").addEventListener("keydown", e => {
+enNotas("keydown", e => {
   if (e.target.id === "cas" && !e.isComposing && (e.key === "Enter" || e.key === "Escape")) {
     e.preventDefault(); const { i, k, id, v } = cas; if (e.key === "Escape") { cas = null; pintar(); } else guardarCas();
     if (e.key === "Enter" && !id && v.trim() && k < 9 && !casillas(i).s[k + 1]) abrirCas(i, k + 1); else { const b = document.querySelector(`#lista [data-p="${i}-${k}"]`); if (b) b.focus({ preventScroll: true }); }
@@ -1316,7 +1388,8 @@ $("#deshacer").onclick = deshacer;
 addEventListener("keydown", e => {
   if (!(e.ctrlKey || e.metaKey) || e.altKey || $("#dlg").open) return;
   const k = e.key.toLowerCase(), c = document.activeElement;
-  if (k === "z" && !e.shiftKey && !(c && (c.value || c.isContentEditable && (c === $("#edita") || hayNota())))) { e.preventDefault(); deshacer(); }
+  if (k === "z" && !e.shiftKey && !(c && (c.value || c.isContentEditable && (c !== nota || hayNota())))) { e.preventDefault(); if (editando) ACC.atras(); else deshacer(); }
+  if (editando) return;
   if (k === "k" || k === "f" && vista !== "plan" && vista !== "papelera") { e.preventDefault(); abrirBusca(); }
 });
 function ruta() {
@@ -1333,6 +1406,139 @@ addEventListener("hashchange", ruta);
 $("#lista").addEventListener("pointerover", e => { const v = e.pointerType === "mouse" && e.target.closest(".va"), x = v && v.querySelector("span"); if (x) { if (x.scrollHeight > x.clientHeight + 2) v.title = x.textContent; else v.removeAttribute("title"); } });
 
 // ======================================================================
+//  VOZ DE ÁNIMO: a las horas marcadas, mientras Mi Mapa está abierto. Lo elegido y la voz grabada quedan solo en este equipo.
+//  Las voces vienen ya grabadas (voz/1.bin a 4.bin): dos mensajes por hora, uno cada día. Las de mujer dicen lo suyo, más tranquilo.
+// ======================================================================
+const DICHO = [["Son las doce de la noche. Si todavía estás trabajando, dale con todo y cierra bien. Y si ya terminaste, a descansar.", "Medianoche. Hoy diste pelea. Descansa, que mañana te levantas temprano."], ["Es la una de la madrugada. Si sigues aquí, termina lo tuyo y a dormir. Mañana hay que avanzar.", "Es la una de la madrugada. Un último esfuerzo, y a descansar."], ["Son las dos de la madrugada. Tranquilo, con calma. Termina una sola cosa y descansa.", "Son las dos de la madrugada. Tú puedes, pero tu cuerpo también necesita dormir."], ["Son las tres de la madrugada. Si ya estás despierto, aprovecha. El que madruga, avanza.", "Son las tres de la madrugada. Fuerza. Una sola tarea, y la terminas."], ["Son las cuatro de la mañana. Arriba. Mientras otros duermen, tú ya estás avanzando.", "Buenos días. Son las cuatro de la mañana. Levántate, que hoy vas a lograr lo que te propongas."], ["Buenos días. Son las cinco de la mañana. Arriba, levántate, que el día es tuyo.", "Son las cinco de la mañana. De pie, sin pensarlo. Hoy vas a avanzar."], ["Buenos días. Son las seis de la mañana. Arriba, levántate, que hoy vas a avanzar.", "Son las seis de la mañana. Vamos, de pie. Tiende tu cama y empieza con fuerza."], ["Son las siete de la mañana. Vamos, que el día recién empieza y tú lo puedes lograr.", "Buenos días. Son las siete de la mañana. Arriba ese ánimo. Hoy se trabaja y se avanza."], ["Son las ocho de la mañana. Empieza por lo más importante. Trabaja y avanza, que tú lo puedes lograr.", "Son las ocho de la mañana. A trabajar. Elige una tarea y termínala."], ["Son las nueve de la mañana. Vamos. Trabaja y avanza, que tú lo puedes lograr.", "Son las nueve de la mañana. Vas bien. Concéntrate y sigue avanzando."], ["Son las diez de la mañana. Vas bien. Sigue trabajando, que cada paso cuenta.", "Son las diez de la mañana. Deja el celular un rato, y termina lo que empezaste."], ["Son las once de la mañana. No aflojes ahora. Trabaja y avanza.", "Son las once de la mañana. Un empujón más antes del almuerzo. Tú puedes."], ["Son las doce del día. Ya vas por la mitad. Sigue así, que vas muy bien.", "Mediodía. Mira todo lo que ya avanzaste. Come algo y vuelve con fuerza."], ["Es la una de la tarde. Recarga energía, y a seguir trabajando.", "Es la una de la tarde. Vamos, que la tarde también es tuya. Trabaja y avanza."], ["Son las dos de la tarde. Vamos de nuevo, con fuerza. Tú lo puedes lograr.", "Son las dos de la tarde. Una cosa a la vez. Termina esa tarea y pasa a la siguiente."], ["Son las tres de la tarde. No te detengas. Trabaja y avanza.", "Son las tres de la tarde. Toma agua, respira, y sigue. Vas bien."], ["Son las cuatro de la tarde. Falta poco. Dale con todo.", "Son las cuatro de la tarde. Acuérdate por qué empezaste. Sigue, que tú puedes."], ["Son las cinco de la tarde. Un esfuerzo más. Trabaja y avanza, que tú lo puedes lograr.", "Son las cinco de la tarde. Revisa tu lista, y termina una más."], ["Son las seis de la tarde. Buen trabajo. Cierra bien lo que tienes pendiente.", "Son las seis de la tarde. Sigue firme. Lo que haces hoy, mañana se nota."], ["Son las siete de la noche. Una tarea más y terminas el día orgulloso.", "Son las siete de la noche. Vas muy bien. Trabaja y avanza."], ["Son las ocho de la noche. Hoy avanzaste. Anota qué harás mañana.", "Son las ocho de la noche. Dale, un último empujón, que tú lo puedes lograr."], ["Son las nueve de la noche. Buen trabajo. Deja todo listo para mañana.", "Son las nueve de la noche. Si te falta algo, termínalo ahora. Tú puedes."], ["Son las diez de la noche. Ya hiciste lo tuyo. Descansa, que mañana te levantas temprano.", "Son las diez de la noche. Un último repaso a tu lista, y a descansar."], ["Son las once de la noche. A dormir, que mañana te levantas temprano y con fuerza.", "Son las once de la noche. Si sigues trabajando, dale con todo. Si ya terminaste, descansa."]], DICHO_M = [["Son las doce de la noche. Ya hiciste bastante por hoy. Ahora toca descansar.", "Medianoche. Suelta lo que quedó pendiente. Mañana seguimos, con calma."], ["Es la una de la madrugada. Respira hondo. Termina lo tuyo sin apuro, y ve a descansar.", "Es la una de la madrugada. Cuídate mucho. Dormir también es avanzar."], ["Son las dos de la madrugada. Todo está bien. Ya es hora de descansar.", "Son las dos de la madrugada. Haz una sola cosa, sin apuro, y luego a dormir."], ["Son las tres de la madrugada. Todo está en calma. Respira, y sigue a tu ritmo.", "Son las tres de la madrugada. Si no puedes dormir, no pasa nada. Respira despacio, y descansa la mente."], ["Buenos días. Son las cuatro de la mañana. Despierta con calma, hoy va a ser un buen día.", "Son las cuatro de la mañana. Qué bonito es empezar temprano. Vamos, paso a paso."], ["Buenos días. Son las cinco de la mañana. Respira hondo, y levántate con calma.", "Son las cinco de la mañana. Un nuevo día empieza, y es para ti. Vamos, arriba."], ["Buenos días. Son las seis de la mañana. Levántate con calma, hoy va a ser un buen día.", "Son las seis de la mañana. Toma un vaso de agua, respira, y empieza poco a poco."], ["Buenos días. Son las siete de la mañana. Qué bueno que ya estás aquí. Vamos poco a poco.", "Son las siete de la mañana. Hoy no tiene que ser perfecto. Solo empieza, que tú puedes."], ["Son las ocho de la mañana. Elige una sola cosa, la más importante, y empieza con calma.", "Son las ocho de la mañana. Todo lo que necesitas ya está en ti. Empecemos."], ["Son las nueve de la mañana. Respira hondo, vas bien. Sigue a tu ritmo, que tú puedes.", "Son las nueve de la mañana. Paso a paso se llega lejos. Sigue así."], ["Son las diez de la mañana. Vas muy bien. Una cosa a la vez, sin apuro.", "Son las diez de la mañana. Suelta los hombros, respira, y sigue avanzando."], ["Son las once de la mañana. Mira cuánto llevas ya. Sigue con calma, que lo estás logrando.", "Son las once de la mañana. Si algo está difícil, empieza por lo más pequeño. Tú puedes."], ["Son las doce del día. Haz una pausa, come rico, y descansa un momento. Te lo mereces.", "Mediodía. Ya hiciste mucho. Respira, come algo, y seguimos con calma."], ["Es la una de la tarde. Vuelve poco a poco. La tarde también es tuya.", "Es la una de la tarde. Respira hondo, y retoma donde te quedaste. Vas bien."], ["Son las dos de la tarde. Una tarea pequeña, y después la siguiente. Así de sencillo.", "Son las dos de la tarde. Confía en ti. Todo lo que haces hoy, suma."], ["Son las tres de la tarde. Toma un poco de agua, respira, y sigue a tu ritmo.", "Son las tres de la tarde. Estás haciendo un buen trabajo. Sigue así."], ["Son las cuatro de la tarde. Ya falta menos. Sigue con calma, que vas bien.", "Son las cuatro de la tarde. Si te cansaste, descansa un minuto. Luego continúas, tú puedes."], ["Son las cinco de la tarde. Mira todo lo que avanzaste. Una cosa más, y listo.", "Son las cinco de la tarde. Respira. Todavía hay tiempo para terminar algo bueno."], ["Son las seis de la tarde. Buen trabajo. Cierra con calma lo que tengas abierto.", "Son las seis de la tarde. Reconoce tu esfuerzo de hoy. Lo hiciste bien."], ["Son las siete de la noche. Baja el ritmo. Si queda algo, hazlo sin apuro.", "Son las siete de la noche. Hoy avanzaste, aunque no lo parezca. Sigue con calma."], ["Son las ocho de la noche. Ya puedes ir cerrando el día con calma. Todo está bien.", "Son las ocho de la noche. Gracias por tu esfuerzo de hoy. Vas por buen camino."], ["Son las nueve de la noche. Es momento de bajar las luces, y descansar la mente.", "Son las nueve de la noche. Hiciste lo que pudiste, y eso está muy bien."], ["Son las diez de la noche. Deja el celular a un lado, y descansa. Mañana será un buen día.", "Son las diez de la noche. Respira lento. Ya puedes descansar, te lo ganaste."], ["Son las once de la noche. Que descanses. Mañana seguimos, paso a paso.", "Son las once de la noche. Cierra los ojos, y suelta el día. Todo va a estar bien."]], VOCES = ["Mi voz", "Hombre 1", "Hombre 2", "Mujer 1", "Mujer 2"];
+const HS = Array.from({ length: 24 }, (_, h) => h), VO = (g => { const h = x => Number.isInteger(x) && x >= 0 && x < 24, l = (Array.isArray(g.rs) ? g.rs : []).filter(x => x && h(x.a) && h(x.b)).slice(0, 4).map(x => ({ a: x.a, b: x.b, si: !!x.si })); return { rs: l.length ? l : [{ a: 6, b: 20, si: false }], voz: VOCES[g.voz] ? g.voz : 1, pantalla: !!g.pantalla }; })(leerJSON("mimapa_voz") || {}), guardarVO = () => ponerLS("mimapa_voz", JSON.stringify(VO));
+const LAHORA = h => `${h % 12 === 1 ? "la 1" : `las ${h % 12 || 12}`} ${h === 0 ? "de la noche" : h < 4 ? "de la madrugada" : h < 12 ? "de la mañana" : h === 12 ? "del día" : h < 19 ? "de la tarde" : "de la noche"}`;
+// Un horario va de "a" hasta "b", las dos incluidas, y puede pasar la medianoche
+const horasDe = r => HS.slice(0, (r.b - r.a + 24) % 24 + 1).map(i => (r.a + i) % 24), suena = h => VO.rs.some(r => r.si && horasDe(r).includes(h)), hayHora = () => VO.rs.some(r => r.si), HORA = h => h === 0 ? "Medianoche" : h === 12 ? "Mediodía" : `${h % 12} ${h < 12 ? "a" : "p"}. m.`;
+const diceRango = r => { const n = horasDe(r).length; return n === 24 ? "Las 24 horas" : n === 1 ? HORA(r.a) : `${HORA(r.a)} a ${HORA(r.b).toLowerCase()}`; }, diceVeces = r => { const n = horasDe(r).length; return n === 1 ? "Una vez al día" : `Cada hora, ${n} veces al día`; };
+const tactil = matchMedia("(hover:none)").matches, espero = ms => new Promise(ok => setTimeout(ok, ms)), turnoDia = () => Math.round(Date.parse(hoy()) / 864e5) % 2;
+const proxima = () => { const n = new Date().getHours(); return HS.map(i => (n + 1 + i) % 24).find(suena); }, diceProxima = () => { const h = proxima(); return h === undefined ? "Apagada" : `La próxima, a ${LAHORA(h)}`; };
+let sonando = null, probando = false, grab = null, AC = null, fuente = null; const packs = new Map();
+async function audio() { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state !== "running") await Promise.race([AC.resume().catch(() => {}), espero(500)]); if (AC.state !== "running") throw new Error("mudo"); return AC; }
+// El paquete de una voz: "MMV1", largo del índice, índice [[desde, largo]…] y los 48 audios. Se baja una vez y queda guardado.
+function paqueteVoz(v) {
+  if (!packs.has(v)) packs.set(v, (async () => {
+    const u = new URL(`voz/${v}.bin`, location.href).href, ok = b => b.byteLength > 1e5 && new TextDecoder().decode(b.slice(0, 4)) === "MMV1", c = window.caches && await caches.open("mimapa-voz-1").catch(() => null);
+    const g = c && await c.match(u).catch(() => null); let b = g && await g.arrayBuffer(); if (!b || !ok(b)) { b = await (await fetch(u)).arrayBuffer(); if (!ok(b)) throw new Error("voz"); if (c) c.put(u, new Response(b.slice(0))).catch(() => {}); }
+    const l = new DataView(b).getUint32(4), i = JSON.parse(new TextDecoder().decode(b.slice(8, 8 + l))); return n => b.slice(8 + l + i[n][0], 8 + l + i[n][0] + i[n][1]);
+  })().catch(e => { packs.delete(v); throw e; }));
+  return packs.get(v);
+}
+async function tono(c, suave) {   // dos notas cortas, para que la voz no llegue de golpe
+  [[523, 0], [784, .17]].forEach(([f, t]) => { const o = c.createOscillator(), g = c.createGain(), i = c.currentTime + t; o.frequency.value = f; g.gain.setValueAtTime(.0001, i); g.gain.exponentialRampToValueAtTime(suave ? .16 : .35, i + (suave ? .06 : .02)); g.gain.exponentialRampToValueAtTime(.0001, i + .42); o.connect(g).connect(c.destination); o.start(i); o.stop(i + .45); });
+  await espero(620);
+}
+async function tocar(c, datos, mia, sigue) {   // lo grabado por la persona se sube hasta que suene tan fuerte como lo demás
+  const b = await c.decodeAudioData(datos), s = c.createBufferSource(), g = c.createGain(), k = c.createDynamicsCompressor(); let alto = .05; if (mia) { const d = b.getChannelData(0); for (let i = 0; i < d.length; i += 4) alto = Math.max(alto, Math.abs(d[i])); g.gain.value = Math.min(6, .9 / alto); }
+  if (!sigue()) return; s.buffer = b; if (mia) s.connect(g).connect(k).connect(c.destination); else s.connect(c.destination); fuente = s;
+  await new Promise(ok => { s.onended = ok; s.start(); setTimeout(ok, b.duration * 1000 + 1500); }); if (fuente === s) fuente = null;
+}
+function callar() { sonando = null; probando = false; if (fuente) try { fuente.stop(); } catch (e) {} fuente = null; }
+const miVoz = () => { const m = /^data:[^,]*;base64,(.+)$/.exec(leerLS("mimapa_voz_mia") || ""); return m && Uint8Array.from(atob(m[1]), x => x.charCodeAt(0)).buffer; };
+// Suena el mensaje de esa hora. Vuelve "" si sonó, o por qué no.
+async function hablar(h) {
+  callar(); const yo = sonando = {}, sigue = () => sonando === yo;
+  try { const mia = !VO.voz && miVoz(), datos = mia || (await paqueteVoz(VO.voz || 1))(h * 2 + turnoDia()), c = await audio(); if (sigue()) { await tono(c, !mia && VO.voz > 2); if (sigue()) await tocar(c, datos, !!mia, sigue); } return ""; }
+  catch (e) { return e && e.message === "mudo" ? "El navegador no dejó sonar. Toca la pantalla y prueba otra vez." : "No pude bajar la voz. Revisa tu internet y prueba otra vez."; }
+  finally { if (sigue()) { sonando = null; probando = false; if (AC) AC.suspend().catch(() => {}); } }
+}
+// Lo que sigue: las dos primeras de "Hazlo ya"; si está vacío, las que tienen estrella
+function queSigue() {
+  const s = casillas(0).s.filter(n => n && !tachada(n)), l = (s.length ? s : notas().filter(n => n.f && !tachada(n))).map(n => recorte(n.texto.split("\n").map(x => x.replace(MARCA, "").trim()).find(Boolean) || "", "").slice(0, 60)).filter(Boolean).slice(0, 2);
+  return l.length ? "Sigue: " + l.join(" · ") : "";
+}
+async function avisoPC(t, conSonido) {   // el aviso de Windows: se queda hasta que lo tocas
+  if (tactil || !("Notification" in window) || Notification.permission !== "granted") return;
+  const o = { body: t, icon: "striker-192.png", tag: "animo", renotify: true, requireInteraction: true, silent: !conSonido }, r = navigator.serviceWorker && await Promise.race([navigator.serviceWorker.ready, espero(800)]).catch(() => null);
+  try { if (r && r.showNotification) await r.showNotification("Mi Mapa", o); else { const n = new Notification("Mi Mapa", o); n.onclick = () => { window.focus(); n.close(); }; } } catch (e) {}
+}
+async function animar(h, prueba) {
+  if (prueba) { const p = hablar(h), yo = sonando; probando = true; marcaSuena(true); const m = await p, e = $("#v-msg"); if (!sonando || sonando === yo) marcaSuena(false); if (m && e) { e.className = "mal"; e.textContent = m; e.hidden = false; } return; }
+  const t = [(VO.voz > 2 ? DICHO_M : DICHO)[h][turnoDia()], queSigue()].filter(Boolean).join("\n"); aviso(t, false, "Ya voy", () => { $("#aviso").textContent = ""; callar(); }); clearTimeout(timAviso); const mio = $("#aviso").firstChild; setTimeout(() => { if (mio.isConnected) mio.remove(); }, 6e5);
+  const lejos = document.hidden || !document.hasFocus(); if (lejos) avisoPC(t); if (await hablar(h) && lejos) avisoPC(t, true);
+}
+const turno = (d = new Date()) => { const h = d.getHours(); return { h, id: iso(d) + " " + h, toca: suena(h) && d.getMinutes() < 5, dentro: suena(h) || suena((h + 1) % 24) }; };   // vale los primeros 5 minutos, por si el equipo estaba ocupado
+let WL = null;
+async function dejarPantalla(t) {   // en el celular, si lo pidió: la pantalla no se apaga en esas horas
+  const q = VO.pantalla && t.dentro && !document.hidden && "wakeLock" in navigator;
+  if (q && !WL) { try { WL = await navigator.wakeLock.request("screen"); WL.addEventListener("release", () => { WL = null; }); } catch (e) {} } else if (!q && WL) WL.release().catch(() => {});
+}
+function revisarVoz() {
+  const t = turno(); dejarPantalla(t); if (!t.toca || sonando || grab || oyendo || leerLS("mimapa_voz_ult") === t.id) return;
+  const va = () => { if (leerLS("mimapa_voz_ult") === t.id) return; ponerLS("mimapa_voz_ult", t.id); animar(t.h); };   // con dos ventanas abiertas habla una sola
+  if (navigator.locks) navigator.locks.request("mimapa_voz", { ifAvailable: true }, l => { if (l) va(); }).catch(() => {}); else va();
+}
+let cual = -1, pedi = false;   // qué horario está abierto para cambiarlo; el permiso de avisos se pide una vez
+const foca = s => { const e = dlg.querySelector(s); if (e) e.focus({ preventScroll: true }); };
+const marcaSuena = si => dlg.querySelectorAll(".voces button").forEach(b => b.classList.toggle("suena", si && b.dataset.m === "vq-" + VO.voz));
+function cambioHoras(todo) {   // guarda; la hora en que se cambia no cuenta, para que no hable de golpe
+  guardarVO(); ponerLS("mimapa_voz_ult", turno().id); dejarPantalla(turno()); if (todo) vVoz(); else pintaVoz();
+  if (hayHora()) { paqueteVoz(VO.voz || 1).catch(() => {}); if (!pedi && !tactil && "Notification" in window && Notification.permission === "default") { pedi = true; Notification.requestPermission().then(() => { if (dlg.open && dlg.querySelector(".voz")) pintaVoz(); }).catch(() => {}); } }
+}
+function mandoVoz(q, i, m) {
+  const x = VO.rs[i];
+  if (q === "q") { VO.voz = i; guardarVO(); callar(); vVoz(); foca(`[data-m=${m}]`); if (VO.voz || leerLS("mimapa_voz_mia")) animar(new Date().getHours(), true); return; }
+  if (q === "s") { x.si = !x.si; callar(); cambioHoras(); if (x.si) animar(new Date().getHours(), true); return; }
+  if (q === "e") { cual = cual === i ? -1 : i; vVoz(); foca(cual === i ? ".rueda" : `[data-m=${m}]`); return; }
+  if (q === "t") { x.a = 0; x.b = 23; x.si = true; cual = -1; cambioHoras(true); foca(`[data-m=ve-${i}]`); return; }
+  VO.rs.splice(i, 1); cual = -1; cambioHoras(true); foca("[data-m=ve-0]");
+}
+// Las ruedas: con el dedo se deslizan; en la PC, con las flechas, el teclado, la rueda del mouse o un clic
+const AR = 48, ruedaA = (e, h, suave) => { h = Math.max(0, Math.min(23, h)); e.scrollTo({ top: h * AR, behavior: suave && !matchMedia("(prefers-reduced-motion:reduce)").matches ? "smooth" : "instant" }); e.dataset.va = "1"; ponHora(e, h); };
+const marcaRueda = (e, h) => [...e.children].forEach((d, i) => d.setAttribute("aria-selected", i === h)), enRueda = e => Math.max(0, Math.min(23, Math.round(e.scrollTop / AR)));
+function ponHora(e, h) {
+  const x = VO.rs[cual], k = e.dataset.k; e.dataset.h = h; marcaRueda(e, h); e.setAttribute("aria-activedescendant", `r${k}-${h}`);
+  if (x && x[k] !== h) { x[k] = h; x.si = true; cambioHoras(); }
+}
+function ruedasListas() {
+  dlg.querySelectorAll(".rueda").forEach(e => {
+    let tim = 0, junta = 0; ruedaA(e, +e.dataset.h);
+    e.onscroll = () => { if (!e.dataset.va) marcaRueda(e, enRueda(e)); clearTimeout(tim); tim = setTimeout(() => { e.dataset.va = ""; if (e.isConnected) ponHora(e, enRueda(e)); }, 110); };
+    e.onclick = v => { const d = v.target.closest("[role=option]"); if (d) ruedaA(e, [...e.children].indexOf(d), true); };
+    e.onkeydown = v => { const n = { ArrowUp: -1, ArrowDown: 1, PageUp: -3, PageDown: 3, Home: -24, End: 24 }[v.key]; if (n) { v.preventDefault(); ruedaA(e, +e.dataset.h + n, true); } };
+    e.addEventListener("wheel", v => { if (v.ctrlKey) return; v.preventDefault(); junta += v.deltaY * (v.deltaMode ? 40 : 1); if (Math.abs(junta) >= 40) { ruedaA(e, +e.dataset.h + Math.sign(junta), true); junta = 0; } }, { passive: false });
+    e.parentElement.querySelectorAll("button").forEach((b, i) => { b.onclick = () => ruedaA(e, +e.dataset.h + (i ? 1 : -1), true); });
+  });
+}
+const notaVoz = () => !VO.voz && !leerLS("mimapa_voz_mia") ? "Graba tu frase, hasta 20 segundos. Mientras no la grabes, habla Hombre 1." : tactil ? "" : hayHora() && "Notification" in window && Notification.permission === "denied" ? "Suena aunque Mi Mapa esté minimizado. Para ver también el aviso encima de otras ventanas, permite las notificaciones de Mi Mapa." : "Suena mientras Mi Mapa esté abierto, aunque lo tengas minimizado.";
+function pintaVoz() {   // al mover una rueda solo cambian los textos, para que la ventana no salte
+  dlg.querySelectorAll(".hor").forEach((e, i) => { const x = VO.rs[i]; if (!x) return; e.classList.toggle("si", x.si); e.querySelector(".abre b span").textContent = diceRango(x); e.querySelector(".abre>span").textContent = diceVeces(x); e.querySelector(".sw").setAttribute("aria-checked", x.si); });
+  $("#v-est").textContent = hayHora() ? diceProxima() + "." : "Está apagada. Enciéndela con el botón de la derecha."; const m = $("#v-msg"); m.className = "gris"; m.textContent = notaVoz(); m.hidden = !m.textContent;
+}
+function vVoz(msg, mal) {
+  const abierto = dlg.open && !!dlg.querySelector(".voz details[open]"), tengo = !!leerLS("mimapa_voz_mia"), y = dlg.querySelector(".voz") ? dlg.scrollTop : 0;
+  const rueda = (k, t, h) => `<div class="rd"><span id="t-${k}">${t}</span>${tactil ? "" : `<button type="button" aria-label="${t}: una hora antes">${ic("mas")}</button>`}<div class="rueda" role="listbox" tabindex="0" aria-labelledby="t-${k}" data-k="${k}" data-h="${h}">${HS.map(i => `<div role="option" id="r${k}-${i}" aria-selected="${i === h}">${HORA(i)}</div>`).join("")}</div>${tactil ? "" : `<button type="button" aria-label="${t}: una hora después">${ic("mas")}</button>`}</div>`;
+  ventana("Voz de ánimo", `<div class="cuerpo voz"><p id="v-est" role="status"></p>`
+    + VO.rs.map((x, i) => `<div class="hor"><div class="cual"><button class="abre" type="button" data-m="ve-${i}" aria-expanded="${cual === i}"><b><span></span>${ic("lapiz")}</b><span></span></button><button class="sw" type="button" role="switch" data-m="vs-${i}" aria-checked="${x.si}" aria-label="Encender este horario"></button></div>${cual === i ? `<div class="ruedas">${rueda("a", "Desde", x.a)}${rueda("b", "Hasta", x.b)}<div class="fil"><button class="enlace" type="button" data-m="voz-fin">Listo</button><button class="enlace" type="button" data-m="vt-${i}">Las 24 horas</button>${VO.rs.length > 1 ? `<button class="enlace" type="button" data-m="vx-${i}">Quitar</button>` : ""}</div></div>` : ""}</div>`).join("")
+    + (VO.rs.length < 4 && !VO.rs.some(x => horasDe(x).length === 24) ? `<button class="enlace" type="button" data-m="voz-mas">+ Agregar otro horario</button>` : "")
+    + `<h3 id="t-voces">Toca una voz para escucharla</h3><div class="voces" role="group" aria-labelledby="t-voces">${[1, 2, 3, 4, 0].map(v => `<button type="button" data-m="vq-${v}" aria-pressed="${VO.voz === v}">${ic(v ? "voz" : "mic")}${VOCES[v]}</button>`).join("")}</div>`
+    + (VO.voz ? "" : `<div class="fil">${grab ? `<button class="azul graba" type="button" data-m="voz-graba">Terminar</button><span>Grabando. Habla fuerte.</span>` : `<button class="azul" type="button" data-m="voz-graba">${tengo ? "Grabar otra vez" : "Grabar mi voz"}</button>${tengo ? `<button class="enlace" type="button" data-m="voz-borra">Borrar la grabación</button>` : ""}`}</div>`)
+    + `<p id="v-msg" role="status"></p>`
+    + (tactil ? `<div class="pan"><div><b id="t-pan">${"wakeLock" in navigator ? "No apagar la pantalla en esas horas" : "Déjalo abierto"}</b><span>En el celular suena con Mi Mapa a la vista.${"wakeLock" in navigator ? " Gasta más batería." : ""}</span></div>${"wakeLock" in navigator ? `<button class="sw" type="button" role="switch" data-m="voz-pan" aria-checked="${VO.pantalla}" aria-labelledby="t-pan"></button>` : ""}</div>` : "")
+    + `<details${abierto ? " open" : ""}><summary>${ic("mas")}Para levantarte temprano</summary><ol><li><a href="voz/alarma-${VO.voz || 1}.mp3" download="Mi Mapa, a despertar.mp3">Baja este audio</a> en tu celular.</li><li>Abre Reloj y toca tu alarma.</li><li>Entra a Sonido de alarma, toca + y elige el audio.</li></ol><p class="gris">Así te despierta esta voz aunque el celular esté bloqueado y Mi Mapa cerrado.</p></details></div>`);
+  pintaVoz(); ruedasListas(); if (msg) { const m = $("#v-msg"); m.className = mal ? "mal" : "gris"; m.textContent = msg; m.hidden = false; } dlg.scrollTop = y;
+}
+async function grabarVoz() {
+  if (grab) { grab.stop(); return; }
+  if (!navigator.mediaDevices || !window.MediaRecorder) { vVoz("Este navegador no puede grabar. Prueba con Chrome.", true); return; }
+  callar(); if (oyendo) oyendo.abort(); let st; try { st = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { vVoz("El navegador no dejó usar el micrófono. Dale permiso y prueba otra vez.", true); return; }
+  if (!dlg.open || !dlg.querySelector(".voz") || grab) { st.getTracks().forEach(x => x.stop()); return; }
+  const m = grab = new MediaRecorder(st, { audioBitsPerSecond: 64000 }), tr = [], tope = setTimeout(() => { if (m.state !== "inactive") m.stop(); }, 20000);
+  m.ondataavailable = e => { if (e.data.size) tr.push(e.data); };
+  m.onstop = async () => {
+    clearTimeout(tope); st.getTracks().forEach(x => x.stop()); grab = null; if (!dlg.open || !dlg.querySelector(".voz")) return;   // si cerró la ventana, se descarta
+    const t = tr.length ? await aTexto(new Blob(tr, { type: m.mimeType })).catch(() => "") : "", ok = !!t && ponerLS("mimapa_voz_mia", t.replace(/^data:[^,]*,/, "data:audio;base64,"));
+    vVoz(ok ? "Listo, así vas a sonar." : t ? "No queda espacio en este equipo para la grabación." : "No se grabó nada. Prueba otra vez.", !ok); if (ok) animar(new Date().getHours(), true);
+  };
+  m.start(); vVoz();
+}
+if (!MINI) { setInterval(revisarVoz, 15000); document.addEventListener("visibilitychange", revisarVoz); setTimeout(() => { revisarVoz(); if (hayHora()) paqueteVoz(VO.voz || 1).catch(() => {}); }, 4000); }
+
+// ======================================================================
 //  MENÚ Y VENTANAS
 // ======================================================================
 const dlg = $("#dlg");
@@ -1345,7 +1551,7 @@ const op = (m, t, s, no) => `<button class="op" type="button" data-m="${m}"${no 
 const noche = () => document.documentElement.dataset.modo === "noche";
 function abrirMenu() {
   guardarPaso(); if (editando) cerrarEdicion();
-  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("hoja", "Mi hoja PDA", HJ.url ? estadoHoja() : "Los cuatro cuadros iguales en tu hoja") + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo") + op("tema", noche() ? "Modo día" : "Modo noche", noche() ? "Fondo claro" : "Fondo oscuro, para descansar la vista"), true);
+  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("hoja", "Mi hoja PDA", HJ.url ? estadoHoja() : "Los cuatro cuadros iguales en tu hoja") + (MINI ? "" : op("voz", "Voz de ánimo", hayHora() ? diceProxima() : "Te anima a trabajar, cada hora")) + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo") + op("tema", noche() ? "Modo día" : "Modo noche", noche() ? "Fondo claro" : "Fondo oscuro, para descansar la vista"), true);
 }
 function vSync(msg, mal) {
   const roto = SY.token && SY.estado === "token"; if (roto && !msg) { msg = SY.motivo; mal = true; }
@@ -1361,6 +1567,7 @@ const MEN = {
   cerrar: () => dlg.close(), eligio, sube: () => subir(-1), baja: () => subir(1), "pega-una": () => { dlg.close(); pegarJunto(); }, "pega-varias": () => { dlg.close(); pegarSeparado(); },
   papelera: () => { dlg.close(); location.hash = "papelera"; },
   tema: () => { cambiaTema(); dlg.close(); }, sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
+  voz: () => { cual = -1; vVoz(); }, "voz-mas": () => { const u = VO.rs[VO.rs.length - 1], a = (u.b + 1) % 24; VO.rs.push({ a, b: (a + 2) % 24, si: true }); cual = VO.rs.length - 1; cambioHoras(true); foca(".rueda"); }, "voz-fin": () => { const i = cual; cual = -1; vVoz(); foca(`[data-m=ve-${i}]`); }, "voz-pan": () => { VO.pantalla = !VO.pantalla; guardarVO(); dejarPantalla(turno()); vVoz(); foca("[data-m=voz-pan]"); }, "voz-graba": grabarVoz, "voz-borra": () => { ponerLS("mimapa_voz_mia", ""); vVoz(); },
   hoja: () => vHoja(), "hoja-ya": () => { dlg.close(); aviso("Actualizando…"); sincronizarHoja(); }, "hoja-si": () => empezarHoja(),
   "hoja-copia": () => navigator.clipboard.writeText(HJ.url + "#" + HJ.clave).then(() => aviso("Copiado. Pégalo en el otro equipo, en Enlace de tu hoja."), () => aviso("No se pudo copiar.")),
   "hoja-salir": () => { Object.assign(HJ, { url: "", clave: "", nueva: 0, estado: "", motivo: "", r: null }); guardarHJ(); dlg.close(); aviso("La hoja quedó desconectada. Tus notas y la hoja siguen como están."); },
@@ -1370,6 +1577,7 @@ const MEN = {
 dlg.addEventListener("click", e => {
   if (e.target === dlg) { dlg.close(); return; }
   const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m;
+  if (/^v[eqstx]-/.test(m)) { mandoVoz(m[1], +m.slice(3), m); return; }
   if (m.startsWith("dia-")) { const c = copias()[+m.slice(4)]; dlg.close(); if (c) traer(c).catch(() => aviso("No pude traer esa copia.")); } else if (m.startsWith("duda-")) respondeDuda(m.slice(5)); else if (m.startsWith("av-")) ponerAvance(+m.slice(3)); else if (m.startsWith("el-")) marcaElige(+m.slice(3), b); else if (m.startsWith("cua-")) { dlg.close(); const n = I.get(ubica); if (n && cuadroDe(n) !== +m.slice(4)) soltar(ubica, +m.slice(4)); } else MEN[m]();
 });
 dlg.addEventListener("submit", async e => {
@@ -1379,6 +1587,7 @@ dlg.addEventListener("submit", async e => {
   try { const ya = await conectar(c); dlg.close(); aviso(ya ? "Listo, este equipo quedó conectado" : SY.motivo); preguntarDuda(); }
   catch (x) { vSync(x && x.status || !/^(No|A|GitHub) /.test(x && x.message) ? motivo(x) : x.message, true); }
 });
+dlg.addEventListener("close", () => { if (grab) grab.stop(); if (probando) callar(); });
 $("#abre-menu").onclick = abrirMenu;
 function cambiaTema() { const m = noche() ? "dia" : "noche"; let t = {}; try { t = JSON.parse(leerLS("mimapa_tema") || "{}") || {}; } catch (e) {} t.modo = m; ponerLS("mimapa_tema", JSON.stringify(t)); document.documentElement.dataset.modo = m; colorBarra(); }
 $("#archivo").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; dlg.close(); try { await traer(JSON.parse(await f.text())); } catch (x) { aviso("Ese archivo no es una copia de Mi Mapa."); } });
@@ -1736,7 +1945,7 @@ cargar(); limpiarPapelera(); copiaDiaria(); if (traerBrujula()) guardarLocal(); 
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);   // al abrir siempre salen las notas
 ruta();
 if (matchMedia("(hover: hover) and (pointer: fine)").matches && vista === "notas") enfocarNota();
-if (window.visualViewport) visualViewport.addEventListener("resize", () => { const c = $("#edita"); if (c && document.activeElement === c) c.closest(".edita").scrollIntoView({ block: "nearest" }); });   // que el teclado no tape la barrita
+if (window.visualViewport) ["resize", "scroll"].forEach(t => visualViewport.addEventListener(t, () => { const v = visualViewport, tapa = innerHeight - v.height > 80 && v.scale < 1.05; HO.style.setProperty("--alto", tapa ? v.height + "px" : "100%"); HO.style.top = tapa ? v.offsetTop + "px" : ""; }));   // que el teclado no tape la barrita (iPhone; en Android la página ya se achica sola)
 let dia = hoy(); const nuevoDia = () => { if (dia !== hoy()) { dia = hoy(); pintarDeFuera(); } }; setInterval(nuevoDia, 30000);
 setTimeout(() => { if (MINI) return; barrerFotos().catch(() => {}); if (I.size && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }, 5000);
 // otra ventana de Mi Mapa abierta en este mismo equipo
@@ -1766,7 +1975,7 @@ if (MINI) {
   };
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) { guardarPaso();   // no se cierra lo que está escribiendo (puede haber ido a sacar una foto), pero queda a salvo
-    if (editando) { const c = $("#edita"); ponerLS("mimapa_edicion", JSON.stringify(Object.assign({ id: editando, h: c.innerHTML, fotos: c.closest(".campo")._fotos || [] }, extra()))); } if (!flota) clearTimeout(timSync);
+    if (tocada()) { const c = $("#edita"); ponerLS("mimapa_edicion", JSON.stringify(Object.assign({ id: editando, h: c.innerHTML, fotos: c.closest(".campo")._fotos || [] }, extra()))); } if (!flota) clearTimeout(timSync);
   } else { ponerLS("mimapa_edicion", ""); nuevoDia(); copiaDiaria(); } sincronizar(); });
 addEventListener("focus", sincronizar); addEventListener("focus", sincronizarHoja); addEventListener("online", sincronizarHoja); setInterval(sincronizarHoja, 15000); setTimeout(sincronizarHoja, 3000); addEventListener("online", sincronizar);
 preguntarDuda(); sincronizar(); setInterval(() => { if ((!document.hidden || flota) && SY.estado !== "token") sincronizar(); }, 8000);
