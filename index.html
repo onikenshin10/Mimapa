@@ -391,6 +391,14 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  .libre body:not(.fuera):not(.buscando)>#aviso{bottom:max(98px,env(safe-area-inset-bottom))}
 }
 @media (max-width:350px) and (hover:none){.libre #pest button{padding:0 6px;font-size:15px}.libre header{padding-left:10px;padding-right:2px;gap:0}}
+/* luna y sol */
+[data-modo=noche] .luna,html:not([data-modo=noche]) .sol,.mini-v #tema{display:none}
+@media (max-width:699px) and (hover:none){.libre #estado:not(.ojo){display:none}}
+@media (max-width:430px) and (hover:hover){header>.icono{width:39px}}
+@media (max-width:380px) and (hover:hover){header>.icono{width:36px}#flotar{display:none!important}}
+@media (max-width:430px){header #pest button{padding:0 7px}}
+@media (max-width:380px){header #pest button{font-size:15px}header{gap:0}}
+@media (max-width:350px){header>.icono{width:38px}header #pest button{padding:0 4px}}
 </style>
 </head>
 <body>
@@ -401,6 +409,8 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="s-voz" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
 <symbol id="s-tres" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></symbol>
+<symbol id="s-luna" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/></symbol>
+<symbol id="s-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></symbol>
 <symbol id="s-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 <symbol id="s-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="s-mas" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
@@ -432,6 +442,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  <button class="icono" id="deshacer" type="button" title="Ctrl + Z" aria-label="Deshacer" disabled><svg class="ic" aria-hidden="true"><use href="#s-des"/></svg><span class="palabra">Deshacer</span></button>
  <button class="icono lupa" id="abre-busca" type="button" aria-label="Buscar"><svg class="ic" aria-hidden="true"><use href="#s-lupa"/></svg></button>
  <button class="icono" id="flotar" type="button" title="Ventanita siempre a la vista" aria-label="Ventanita siempre a la vista" hidden><svg class="ic" aria-hidden="true"><use href="#s-flota"/></svg></button>
+ <button class="icono" id="tema" type="button"><svg class="ic luna" aria-hidden="true"><use href="#s-luna"/></svg><svg class="ic sol" aria-hidden="true"><use href="#s-sol"/></svg></button>
  <button class="icono" id="abre-menu" type="button" aria-label="Menú" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#s-menu"/></svg><span class="palabra">Menú</span></button>
 </header>
 <main>
@@ -449,7 +460,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.16";
+const VERSION = "9.17";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -1614,7 +1625,7 @@ const op = (m, t, s, no) => `<button class="op" type="button" data-m="${m}"${no 
 const noche = () => document.documentElement.dataset.modo === "noche";
 function abrirMenu() {
   guardarPaso(); if (editando) cerrarEdicion();
-  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("hoja", "Mi hoja PDA", HJ.url ? estadoHoja() : "Los cuatro cuadros iguales en tu hoja") + (MINI ? "" : op("voz", "Voz de ánimo", hayHora() ? diceProxima() : "Te anima a trabajar, cada hora")) + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo") + op("casillas", LIBRE ? "Ver con casillas" : "Ver como hojas", LIBRE ? "Para tachar cada nota desde la lista" : "Notas con título, sin casillas") + op("tema", noche() ? "Modo día" : "Modo noche", noche() ? "Fondo claro" : "Fondo oscuro, para descansar la vista"), true);
+  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("hoja", "Mi hoja PDA", HJ.url ? estadoHoja() : "Los cuatro cuadros iguales en tu hoja") + (MINI ? "" : op("voz", "Voz de ánimo", hayHora() ? diceProxima() : "Te anima a trabajar, cada hora")) + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo") + op("casillas", LIBRE ? "Ver con casillas" : "Ver como hojas", LIBRE ? "Para tachar cada nota desde la lista" : "Notas con título, sin casillas"), true);
 }
 function vSync(msg, mal) {
   const roto = SY.token && SY.estado === "token"; if (roto && !msg) { msg = SY.motivo; mal = true; }
@@ -1629,7 +1640,7 @@ function vTraer() {
 const MEN = {
   cerrar: () => dlg.close(), eligio, sube: () => subir(-1), baja: () => subir(1), "pega-una": () => { dlg.close(); pegarJunto(); }, "pega-varias": () => { dlg.close(); pegarSeparado(); },
   papelera: () => { dlg.close(); location.hash = "papelera"; },
-  tema: () => { cambiaTema(); dlg.close(); }, sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
+  sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
   voz: () => { cual = -1; vVoz(); }, "voz-mas": () => { const u = VO.rs[VO.rs.length - 1], a = (u.b + 1) % 24; VO.rs.push({ a, b: (a + 2) % 24, si: true }); cual = VO.rs.length - 1; cambioHoras(true); foca(".rueda"); }, "voz-fin": () => { const i = cual; cual = -1; vVoz(); foca(`[data-m=ve-${i}]`); }, "voz-pan": () => { VO.pantalla = !VO.pantalla; guardarVO(); dejarPantalla(turno()); vVoz(); foca("[data-m=voz-pan]"); }, "voz-graba": grabarVoz, "voz-borra": () => { ponerLS("mimapa_voz_mia", ""); vVoz(); },
   casillas: () => { ponerLS("mimapa_casillas", LIBRE ? "1" : ""); location.reload(); },
   hoja: () => vHoja(), "hoja-ya": () => { dlg.close(); aviso("Actualizando…"); sincronizarHoja(); }, "hoja-si": () => empezarHoja(),
@@ -1655,7 +1666,8 @@ dlg.addEventListener("close", () => { if (grab) grab.stop(); if (probando) calla
 $("#abre-menu").onclick = abrirMenu;
 function cambiaTema() { const m = noche() ? "dia" : "noche"; let t = {}; try { t = JSON.parse(leerLS("mimapa_tema") || "{}") || {}; } catch (e) {} t.modo = m; ponerLS("mimapa_tema", JSON.stringify(t)); document.documentElement.dataset.modo = m; colorBarra(); }
 $("#archivo").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; dlg.close(); try { await traer(JSON.parse(await f.text())); } catch (x) { aviso("Ese archivo no es una copia de Mi Mapa."); } });
-function colorBarra() { $('meta[name="theme-color"]').content = noche() ? "#12161B" : "#F5F7FA"; }
+function colorBarra() { $('meta[name="theme-color"]').content = noche() ? "#12161B" : "#F5F7FA"; const t = noche() ? "Modo día" : "Modo noche"; $("#tema").title = t; $("#tema").setAttribute("aria-label", t); }
+$("#tema").onclick = cambiaTema;
 
 // ======================================================================
 //  CELULAR Y PC: sincroniza con un gist secreto del GitHub de la persona.
