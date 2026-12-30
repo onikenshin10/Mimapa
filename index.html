@@ -391,6 +391,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  .libre body:not(.fuera):not(.buscando)>#aviso{bottom:max(98px,env(safe-area-inset-bottom))}
 }
 @media (max-width:350px) and (hover:none){.libre #pest button{padding:0 6px;font-size:15px}.libre header{padding-left:10px;padding-right:2px;gap:0}}
+html.libre:hover{background:none}
 /* luna y sol */
 [data-modo=noche] .luna,html:not([data-modo=noche]) .sol,.mini-v #tema{display:none}
 @media (max-width:699px) and (hover:none){.libre #estado:not(.ojo){display:none}}
@@ -460,7 +461,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.17";
+const VERSION = "9.17.1";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
