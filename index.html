@@ -455,6 +455,7 @@ html.libre:hover{background:none}
  <button class="icono" id="deshacer" type="button" title="Ctrl + Z" aria-label="Deshacer" disabled><svg class="ic" aria-hidden="true"><use href="#s-des"/></svg><span class="palabra">Deshacer</span></button>
  <button class="icono lupa" id="abre-busca" type="button" aria-label="Buscar"><svg class="ic" aria-hidden="true"><use href="#s-lupa"/></svg></button>
  <button class="icono" id="flotar" type="button" title="Ventanita siempre a la vista" aria-label="Ventanita siempre a la vista" hidden><svg class="ic" aria-hidden="true"><use href="#s-flota"/></svg></button>
+ <button class="icono" id="hablar" type="button" title="Hablar (Ctrl + Alt + J)" aria-label="Hablar con Mi Mapa" hidden><svg class="ic" aria-hidden="true"><use href="#s-mic"/></svg></button>
  <button class="icono" id="tema" type="button"><svg class="ic luna" aria-hidden="true"><use href="#s-luna"/></svg><svg class="ic sol" aria-hidden="true"><use href="#s-sol"/></svg></button>
  <button class="icono" id="abre-menu" type="button" aria-label="Menú" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#s-menu"/></svg><span class="palabra">Menú</span></button>
 </header>
@@ -473,7 +474,7 @@ html.libre:hover{background:none}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.19";
+const VERSION = "9.20";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -2116,7 +2117,51 @@ if (!MINI && "serviceWorker" in navigator && location.protocol.startsWith("http"
   reg.addEventListener("updatefound", () => { const w = reg.installing; if (w && habia) w.addEventListener("statechange", () => { if (w.state === "activated") aviso("Hay una versión nueva de Mi Mapa", false, "Actualizar", () => location.reload()); }); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); });
 }).catch(() => {});
-window.__mimapa = { HJ, sincronizarHoja, casillas, traerBrujula, hecho, VERSION, I, T, TB, get E() { return E; }, get B() { return B; }, SY, paquete, traer, fusionar, sincronizar, tachada, FO };
+// ---------- órdenes por voz ----------
+// Devuelve { di: lo que contesta, hizo: si cambió algo y se puede deshacer, no: si no entendió }. Ante la duda no cambia nada.
+const llano = t => plano(t).replace(/[^a-z0-9ñ ]+/g, " ").replace(/\s+/g, " ").trim();
+const enVoz = t => t.replace(/[A-ZÁÉÍÓÚÑ]{4,}/g, x => x.toLowerCase()).slice(0, 160);
+function parecida(dicho, l, de) {   // la que comparte más palabras; si hay empate o casi nada en común, ninguna
+  const w = llano(dicho).split(" ").filter(x => x.length > 2), p = l.map(x => { const y = llano(de(x)).split(" "); return w.filter(a => y.some(b => a === b || a.length > 4 && b.length > 4 && (a.startsWith(b.slice(0, 5)) && Math.abs(a.length - b.length) < 3))).length / (w.length || 1); }), m = Math.max(0, ...p);
+  return m >= .5 && p.filter(x => x === m).length === 1 ? l[p.indexOf(m)] : null;
+}
+function hojaDicha(resto) {   // "en pendientes importantes enviar el CV" -> esa hoja y lo que sigue
+  const w = resto.replace(/^[\s,.:;]+/, "").split(/\s+/), n = w.map(llano); let i = /^(en|a)$/.test(n[0]) ? 1 : 0; if (!i) return null; if (n[i] === "la") i++; if (n[i] === "hoja") { i++; if (n[i] === "de") i++; }
+  const ya = enCasilla(); let mejor = null, k = 0, empate = false;
+  notas().filter(x => !tachada(x) && !ya.has(x.id) && x.texto.includes("\n")).forEach(x => { const t = llano(x.texto.split("\n").find(y => y.trim()) || "").split(" "); let j = 0; while (j < t.length && n[i + j] === t[j]) j++; if (j && t.slice(0, j).some(y => y.length > 3)) { if (j > k) { mejor = x; k = j; empate = false; } else if (j === k) empate = true; } });
+  return mejor && !empate && w.length > i + k ? { n: mejor, t: w.slice(i + k).join(" ") } : null;
+}
+function anotar(resto) {
+  const lim = t => { t = t.replace(/^[\s,.:;]+|[\s.]+$/g, "").replace(/^que\s+/i, ""); return t.charAt(0).toUpperCase() + t.slice(1); }, h = hojaDicha(resto);
+  if (!h) { const t = lim(resto); if (!t) return { di: "¿Qué anoto? Di: anota, y lo que quieras guardar.", no: true }; nueva({ texto: t, h: "", fotos: [] }); return { di: "Anotado: " + enVoz(t), hizo: true }; }
+  const t = lim(h.t), n = h.n, f = forma(n), z = clon(n); z.texto = n.texto.replace(/\s+$/, "") + "\n" + t; if (f) { z.h = f + `<div>${esc(t)}</div>`; z.hk = huellaTexto(z.texto); }
+  cambiar([[n.id, z]], "Anotado"); return { di: `Anotado en ${enVoz(enUna(n.texto.split("\n").find(y => y.trim())))}: ${enVoz(t)}`, hizo: true };
+}
+function ordenVoz(dicho) {
+  const crudo = enUna(dicho).slice(0, 1500), o = llano(crudo).replace(/^(hola |oye |ok |jarvis |mi mapa |por favor )+/, ""), l = enProcesos(), p = elPrimero(l), m = crudo.match(/^[\s¿¡]*(?:(?:oye|ok|jarvis|por favor)[\s,]+)*(?:a\s?nota(?:r|me|lo)?|anote|anotan|apunta(?:r|me)?|apunte|agrega|escribe)(?=[\s,.:]|$)([\s\S]*)$/i);
+  if (editando && !/^(que hora|dime la hora)/.test(o)) cerrarHoja();
+  const fin = x => falla && x.hizo ? { di: "No pude guardarlo. Mira el aviso en Mi Mapa.", no: true } : x;
+  if (m) return fin(anotar(m[1]));
+  let g = o.match(/^(?:elige|elije|escoge|pon|cambia a) (.+?) (?:como |para |de )?lo primero/);
+  if (g) { const x = parecida(g[1], l, y => y.t); if (!x) return { di: "No encontré esa tarea entre las que tienes en proceso.", no: true }; ponerPrimero(x); return fin({ di: "Lo primero de hoy es: " + enVoz(x.t), hizo: true }); }
+  if (/^(ya )?(la |lo )?(termine|acabe|hice|complete)( la| lo| esa| esta)?( primera?| tarea| primero de hoy)*$|^(marca|marcala|marcalo)( como)?( hech[ao]| terminad[ao]| lo primero como hech[ao])$|^(tarea )?(hecha|terminada|lista)$/.test(o)) {
+    if (!p) return { di: "Todavía no elegiste lo primero de hoy.", no: true }; const antes = pila.length; hechoPrimero(); if (pila.length === antes) return { di: "No pude marcarla sola. Revísala en Mi Mapa.", no: true };
+    const k = enProcesos().length; return fin({ di: `¡Bien! Terminaste: ${enVoz(p.t)}. ${k ? k === 1 ? "Te queda una en proceso." : `Te quedan ${k} en proceso.` : "No te queda nada en proceso."}`, hizo: true }); }
+  if (/^(deshaz|deshacer|deshace|dehaz|borra eso|quita eso)\b/.test(o)) { if (!pila.length) return { di: "No hay nada que deshacer." }; deshacer(); return { di: "Listo, volvió como estaba." }; }
+  if (/lo primero|que hago (hoy|ahora)|por donde empiezo/.test(o)) return { di: p ? "Lo primero de hoy es: " + enVoz(p.t) : l.length ? "Aún no eliges lo primero de hoy. Di: elige, el nombre de la tarea, como lo primero." : "No tienes nada en proceso." };
+  if (/pendiente|en proceso|que me falta|que falta/.test(o) && !/^(busca|abre)/.test(o)) return { di: l.length ? `Tienes ${l.length} en proceso. ${l.length > 4 ? "Las primeras son: " : ""}${l.slice(0, 4).map(x => enVoz(x.t)).join(". ")}.` : "No tienes nada en proceso." };
+  if (/modo (de )?(noche|oscuro|dia|claro)/.test(o)) { const q = /noche|oscuro/.test(o); if (noche() !== q) cambiaTema(); return { di: q ? "Modo noche." : "Modo día." }; }
+  if (/^(que hora es|dime la hora|la hora)/.test(o)) return { di: "Son las " + new Date().toLocaleTimeString("es-PE", { hour: "numeric", minute: "2-digit" }) };
+  if ((g = o.match(/^(?:busca|buscar|encuentra) (.+)/))) { const b = g[1].trim(); if (vista !== "notas") { location.hash = ""; vista = "notas"; } q = cajaQ.value = b; if (matchMedia("(max-width:699px)").matches) buscando = true; pintar(); const k = notas().filter(n => plano(n.texto).includes(b)).length; return { di: k ? `Encontré ${k} ${k === 1 ? "nota" : "notas"} con ${b}.` : `No encontré nada con ${b}.`, ver: true }; }
+  if ((g = o.match(/^(?:abre|abrir|abra|muestra|muestrame) (?:la hoja (?:de )?|las? |los? |mis? )*(.+)/))) {
+    if (/^prioridad/.test(g[1])) { location.hash = "brujula"; return { di: "Aquí están tus prioridades.", ver: true }; } if (/^(notas|hojas)$/.test(g[1])) { cerrarBusca(); location.hash = ""; return { di: "Aquí están tus notas.", ver: true }; }
+    const x = parecida(g[1], notas().filter(n => !tachada(n)), n => n.texto.split("\n").find(y => y.trim()) || ""); if (x) { ACC.editar(x.id); return { di: "Abrí " + enVoz(enUna(x.texto.split("\n").find(y => y.trim()))), ver: true }; } return { di: "No encontré esa hoja.", no: true }; }
+  if (/ayuda|que puedes hacer|que te digo/.test(o)) return { di: "Puedes decir: anota comprar pan. ¿Qué es lo primero de hoy? Ya terminé la tarea. ¿Qué tengo pendiente? O busca, y una palabra." };
+  return { di: "No te entendí bien. No cambié nada.", no: true };
+}
+if (window.miVoz && window.miVoz.hablar) { $("#hablar").hidden = false; $("#hablar").onclick = () => window.miVoz.hablar(); }
+
+window.__mimapa = { orden: ordenVoz, HJ, sincronizarHoja, casillas, traerBrujula, hecho, VERSION, I, T, TB, get E() { return E; }, get B() { return B; }, SY, paquete, traer, fusionar, sincronizar, tachada, FO };
 })();
 </script>
 </body>
