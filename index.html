@@ -347,6 +347,32 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  .edita{height:auto;min-height:min(420px,80dvh);max-height:calc(86dvh - 4px)}
  .hcab{padding:6px 12px 6px 10px}.hcue{padding:10px 24px 20px}.edita>.barra{padding:4px 14px}
 }
+/* notas como hojas */
+#mashoja{display:none}.libre #mashoja{display:flex;color:var(--ac)}
+.libre{--nota:#EBC01A}
+.libre #lista ul:has(>.nota){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;padding-top:12px}
+.libre .nota,.libre .nota:last-child{position:relative;margin:0;padding:6px 14px 8px;border:1px solid var(--line);border-top:6px solid var(--nota);border-radius:6px;background:var(--sheet)}
+.libre .nota.tachada{border-top-color:var(--line)}
+.libre .nota .texto{min-height:56px;padding:8px 0;font-size:16px}.libre .nota .tx{-webkit-line-clamp:9}
+.libre .nota .tx>div:first-child{font-size:18px;font-weight:700;line-height:1.3;margin-bottom:3px}
+.libre .nota .tx ul,.libre .nota .tx ol{margin:0;padding-left:20px}
+.libre .nota .estrella{position:absolute;top:2px;right:10px}.libre .nota:has(.estrella) .texto{padding-right:32px}
+.ep{display:inline-block;padding:0 7px;border-radius:6px;background:var(--nota);color:#16202C;font-size:13px;font-weight:700;line-height:20px;text-decoration:none}
+.libre #hoja:has(.hnota){border-top:0}
+.hnota.hcab{border:0;background:var(--nota);padding-top:max(2px,env(safe-area-inset-top));padding-bottom:2px}
+.hnota.hcab button,.hnota.hcab .estrella,.hnota.hcab .estrella[aria-pressed=true]{color:#16202C}.hnota .listo{width:44px;padding:0;justify-content:center}
+.libre #hoja:has(.hnota) .barra{visibility:visible}
+.libre .campo:not([data-k])>#edita>div:first-child,.libre .campo:not([data-k])>#edita.vacia::before{font-size:23px;line-height:1.3;-webkit-text-stroke:.5px currentColor}
+.libre .campo:not([data-k])>#edita>div:first-child{margin-bottom:4px}
+.barra [data-b=ep]{flex-basis:50px;font-size:14px;font-weight:700}
+.libre .hmas{display:none}
+.libre #hoja.mas .hmas{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:50px;right:8px;z-index:3;min-width:220px;margin:0;padding:6px 14px;border:1px solid var(--line);border-radius:12px;background:var(--sheet);box-shadow:0 12px 32px rgba(10,20,35,.22)}
+.hmas .borrar{padding:0;text-align:left;font-size:16px}
+/* el aviso no estorba: se puede tocar lo que tiene detrás */
+#aviso>div{pointer-events:none}#aviso button{pointer-events:auto}
+/* se abre de golpe, sin animación ni fondo oscuro */
+.libre #hoja{animation:none}.libre #hoja::backdrop{background:transparent}
+@media (min-width:700px){.libre #hoja{border:1px solid var(--line);box-shadow:0 14px 44px rgba(10,20,35,.32)}.libre main{max-width:920px}.libre.doble main{max-width:1480px}}
 </style>
 </head>
 <body>
@@ -356,6 +382,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
 <symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 <symbol id="s-voz" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></symbol>
+<symbol id="s-tres" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></symbol>
 <symbol id="s-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
 <symbol id="s-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="s-mas" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
@@ -391,7 +418,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 </header>
 <main>
  <div id="recuerda" hidden><span>Hace 30 días que no guardas una copia de tus notas.</span><button class="enlace" id="rec-si" type="button">Guardar copia</button><button class="icono" id="rec-no" type="button" aria-label="Cerrar"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></div>
- <form class="nueva campo" id="nueva"><div class="ed vacia" id="nota" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escribe una nota" data-pista="Escribe una nota…" enterkeyhint="done"></div><button class="icono" id="dictar" data-mic type="button" aria-label="Dictar con la voz" hidden><svg class="ic" aria-hidden="true"><use href="#s-mic"/></svg></button><button class="azul" id="guardar" type="submit" hidden>Guardar</button><div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto" hidden></div></form>
+ <form class="nueva campo" id="nueva"><div class="ed vacia" id="nota" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escribe una nota" data-pista="Escribe una nota…" enterkeyhint="done"></div><button class="icono" id="mashoja" type="button" title="Nueva hoja, con título" aria-label="Nueva hoja, con título"><svg class="ic" aria-hidden="true"><use href="#s-plus"/></svg></button><button class="icono" id="dictar" data-mic type="button" aria-label="Dictar con la voz" hidden><svg class="ic" aria-hidden="true"><use href="#s-mic"/></svg></button><button class="azul" id="guardar" type="submit" hidden>Guardar</button><div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto" hidden></div></form>
  <div id="lista"></div>
 </main>
 <div id="aviso" role="status" aria-live="polite"></div>
@@ -403,7 +430,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.14";
+const VERSION = "9.15";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -438,7 +465,8 @@ const CLAVE = "mimapa_web";
 let E = {}, B = {};
 const I = new Map(), T = new Map(), TB = new Map();
 const vacioE = e => !e || !Object.keys(e).some(k => k !== "_m");
-const paquete = () => ({ v: 1, E, T: [...T.values()], I: [...I.values()], TB: [...TB.values()], B });
+const enBlancoAun = n => !n.k && !n.texto && !(n.fotos || []).length && !(n.p || []).length && !(n.cm || []).length;   // una hoja recién abierta: no se guarda ni se muestra hasta escribir
+const paquete = () => ({ v: 1, E, T: [...T.values()], I: [...I.values()].filter(n => !enBlancoAun(n)), TB: [...TB.values()], B });
 
 // La ventanita comparte las notas, pero lo que está a medio escribir es de cada ventana, y conectarse con otros equipos lo hace solo la grande
 const MINI = document.documentElement.className === "mini-v", deMini = k => MINI && /^mimapa_(borrador|edicion)/.test(k) ? k + "_mini" : k, ajena = k => MINI && /^mimapa_(sync|hoja)$/.test(k);
@@ -653,7 +681,7 @@ async function barrerFotos() {   // una foto que ya no está en ninguna nota esp
 // ---------- cambios con deshacer ----------
 const pila = [];
 function cambiar(cambios, texto, mudo) {   // cambios: [[id, notaNueva]]
-  pila.push(cambios.map(([id]) => [id, I.has(id) ? clon(I.get(id)) : null]));
+  pila.push(cambios.map(([id]) => [id, I.has(id) && !enBlancoAun(I.get(id)) ? clon(I.get(id)) : null]));
   if (pila.length > 100) pila.shift();
   cambios.forEach(([id, n]) => escribir(id, n)); ultimo = "cambio";
   guardarLocal(); syncPronto(); if (!mudo) pintar(); if (!falla) { if (texto) aviso(texto, true); else $("#aviso").textContent = ""; }   // si no se guardó, queda a la vista ese aviso
@@ -720,18 +748,20 @@ async function traer(d) {
 // ======================================================================
 //  PANTALLA
 // ======================================================================
+const LIBRE = leerLS("mimapa_casillas") !== "1"; document.documentElement.classList.toggle("libre", LIBRE);   // notas como hojas; con casillas, si lo pide en el Menú
 const HO = $("#hoja"); let q = "", tachadasAb = false, editando = null, vista = "notas";
-const notas = () => [...I.values()].filter(n => !n.del && !n.k).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+const notas = () => [...I.values()].filter(n => !n.del && !n.k && !enBlancoAun(n)).sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
 // Lo que se abre al tocar una nota, una parte de la brújula o un logro
 const mic = () => hayVoz ? `<button class="icono mic" type="button" data-mic aria-label="Dictar con la voz">${ic("mic")}</button>` : "";
 // La nota abierta: arriba Listo, deshacer y borrar; al medio la nota con todo lo suyo; abajo la barrita, solo mientras se escribe
 function vHojaDe(n) {
-  const id = esc(n.id), si = !n.k;
-  return `<div class="edita"><div class="hcab"><button class="listo" type="button" data-a="listo">${ic("atras")}Listo</button>${TIT[n.k] ? `<b>${TIT[n.k]}</b>` : ""}<span class="hueco"></span>${si ? `<button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" title="Importante" aria-label="Importante">${ic("est")}</button>` : ""}<button class="icono ch" type="button" data-a="atras" title="Deshacer (Ctrl + Z)" aria-label="Deshacer">${ic("des")}</button>${TIT[n.k] ? "" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}</div>`
-    + `<div class="hcue">${n.k === "frase" ? `<p class="pista">Escribe una frase por línea. Cada día verás una distinta.</p>` : ""}<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}" data-pista="Escribe aquí…"></div>${mic()}<div class="fotos" hidden></div></div>`
+  const id = esc(n.id), si = !n.k, bi = (a, t, i, c = "") => `<button class="icono ${c}" type="button" data-a="${a}"${/^(estrella|mas)$/.test(a) ? ` data-id="${id}"` : ""}${a === "estrella" ? ` aria-pressed="${!!n.f}"` : a === "mas" ? ' aria-expanded="false"' : ""} title="${t}" aria-label="${t}">${ic(i)}</button>`;
+  const cab = LIBRE && si ? `<div class="hcab hnota">${bi("otra", "Nueva hoja", "plus")}<span class="hueco"></span>${bi("estrella", "Importante", "est", "estrella")}${bi("atras", "Deshacer (Ctrl + Z)", "des", "ch")}${bi("mas", "Más opciones", "tres")}${bi("listo", "Guardar y cerrar", "x", "listo")}</div>` : "";
+  return `<div class="edita">${cab || `<div class="hcab"><button class="listo" type="button" data-a="listo">${ic("atras")}Listo</button>${TIT[n.k] ? `<b>${TIT[n.k]}</b>` : ""}<span class="hueco"></span>${si ? `<button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" title="Importante" aria-label="Importante">${ic("est")}</button>` : ""}<button class="icono ch" type="button" data-a="atras" title="Deshacer (Ctrl + Z)" aria-label="Deshacer">${ic("des")}</button>${TIT[n.k] ? "" : `<button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>`}</div>`}`
+    + `<div class="hcue">${n.k === "frase" ? `<p class="pista">Escribe una frase por línea. Cada día verás una distinta.</p>` : ""}<div class="campo"${si ? "" : ` data-k="${esc(n.k)}"`}><div class="ed" id="edita" contenteditable="true" role="textbox" aria-multiline="true" aria-label="${si ? "Cambiar la nota" : esc(TIT[n.k] || (n.k === "cita" ? "Cambiar la frase" : "Cambiar el logro"))}" data-pista="${cab ? "Título" : "Escribe aquí…"}"></div>${mic()}<div class="fotos" hidden></div></div>`
     + (n.k === "cita" ? `<label class="autor">Autor o cita<input id="autor" value="${esc(n.au)}" autocomplete="off" enterkeyhint="done"></label>` : n.k === "logro" ? `<label class="cuando">Cuándo lo lograste <input type="date" id="cuando" value="${esFecha(n.cu) ? n.cu : ""}"></label>` : "")
-    + `${si ? `<div id="subs">${vSubs(n)}</div>` : ""}</div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${BARRA}</div></div>`;
+    + `${si ? `<div id="subs">${vSubs(n)}</div>` : ""}</div><div class="barra" role="toolbar" aria-label="Dar forma al texto">${BARRA}${cab ? `<button type="button" data-b="ep" title="En proceso: marca este renglón" aria-label="En proceso: marca este renglón">E/P</button>` : ""}</div></div>`;
 }
 const abiertos = new Set(); let pasoEd = "", detEd = "";   // la nota abierta que ya muestra dónde agregar, y el paso que se está cambiando
 // Un renglón que se escribe con la barrita: el nombre de la subtarea (t) o el texto de abajo (d)
@@ -757,14 +787,14 @@ function vSubs(n) {
   const van = ps.filter(p => hecho(n, p)).length, i = cuadroDe(n);
   return (ab ? `<h3>Subtareas${ps.length ? `<small>${van} de ${ps.length}</small>` : ""}</h3><ul class="pasos">${ps.map(paso).join("")}<li class="paso agrega">${ic("plus")}${caja("", "Agregar una subtarea", "")}</li></ul>` : "")
     + (cab ? `<h3>Comentarios</h3><ul class="coms">${cs.map(com).join("")}<li class="com ncom">${caja("", "Escribe un comentario", "", 1)}</li></ul>` : "")
-    + `<div class="hmas">${ab ? "" : `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Subtareas</button>`}${cab ? "" : `<button class="dividir" type="button" data-a="comentar" data-id="${id}">${ic("plus")}Comentario</button>`}<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label></div>`
+    + `<div class="hmas">${ab ? "" : `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Subtareas</button>`}${cab ? "" : `<button class="dividir" type="button" data-a="comentar" data-id="${id}">${ic("plus")}Comentario</button>`}<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>${LIBRE ? `<button class="dividir" type="button" data-a="tachar" data-id="${id}">${ic("ok")}${tachada(n) ? "Volver a mis notas" : "Marcar terminada"}</button><button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>` : ""}</div>`
     + (i >= 0 ? util(n, i, true) : "");
 }
 const CADA = { dia: "Cada día", semana: "Cada semana" };
 function fila(n) {
-  const t = esc(n.texto), id = esc(n.id), x = tachada(n), h = enlaces(forma(n) || t);
+  const t = esc(n.texto), id = esc(n.id), x = tachada(n), h = LIBRE ? enlaces(forma(n) || enLineas(n.texto)).replace(/(^|[\s>])E\/P(?=$|[\s<.,;])/g, '$1<span class="ep" title="En proceso">E/P</span>') : enlaces(forma(n) || t);
   const fs = lista(n.fotos).map(f => `<button class="foto" type="button" data-a="foto" data-id="${id}" data-f="${esc(f.id)}" aria-label="Ver la foto"><img data-foto="${esc(f.id)}" alt="" width="${+f.w || 120}" height="${+f.h || 120}"></button>`).join("");
-  return `<li class="nota${x ? " tachada" : ""}"><button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button><div class="junto"><div class="texto" ${toca(h)} data-a="editar" data-id="${id}" title="Toca para abrirla"><div class="tx">${h}</div>${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${resumen(n)}</div><button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button></li>`;
+  return `<li class="nota${x ? " tachada" : ""}">${LIBRE ? "" : `<button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button>`}<div class="junto"><div class="texto" ${toca(h)} data-a="editar" data-id="${id}" title="Toca para abrirla"><div class="tx">${h}</div>${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${resumen(n)}</div>${LIBRE && !n.f ? "" : `<button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button>`}</li>`;
 }
 // Cada nota sale en un solo sitio: la que ocupa una casilla de Prioridades no se repite en Notas. El buscador las encuentra todas.
 const enCasilla = () => new Set(CUA.flatMap((q, i) => casillas(i).s).filter(Boolean).map(n => n.id));
@@ -773,7 +803,7 @@ function vNotas() {
   const imp = ver.filter(n => n.f && !tachada(n)), res = ver.filter(n => !n.f && !tachada(n)), tac = ver.filter(tachada), ab = tachadasAb || !!b;
   if (!ver.length && !mas) return `<p class="vacio">${b ? "No hay nada con esa palabra." : ya.size ? "Aquí no hay notas. Las que ordenaste están en Prioridades." : "Todavía no hay notas. Escribe la primera arriba."}</p>`;
   const sec = (t, l) => l.length ? `<section><h2>${t}</h2><ul>${l.map(fila).join("")}</ul></section>` : "";
-  return sec("Importante", imp) + sec("Notas", res) + (tac.length ? `<section><button class="pliega" type="button" data-a="plegar" aria-expanded="${ab}">Tachadas (${tac.length})${ic("mas")}</button>${ab ? `<ul>${tac.map(fila).join("")}</ul>` : ""}</section>` : "") + mas;
+  return sec("Importante", imp) + sec("Notas", res) + (tac.length ? `<section><button class="pliega" type="button" data-a="plegar" aria-expanded="${ab}">${LIBRE ? "Terminadas" : "Tachadas"} (${tac.length})${ic("mas")}</button>${ab ? `<ul>${tac.map(fila).join("")}</ul>` : ""}</section>` : "") + mas;
 }
 // Lo que la búsqueda encuentra fuera de las notas
 let planTxt = null;
@@ -1028,11 +1058,18 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-b],[data-q]"); if (!b) return;
   const campo = b.closest(".campo") || (ultEd && ultEd.isConnected ? ultEd : $("#edita")).closest(".campo"), ed = edDe(campo), f = b.dataset.b;
   if (b.dataset.q) { campo._fotos = campo._fotos.filter(x => x.id !== b.dataset.q); minis(campo); cambioCampo(campo); enfocar(ed); return; }
+  if (f === "ep") { enProceso(ed); cambioCampo(campo); ultimo = "texto"; return; }
   if (f === "foto") { campoFoto = campo; $("#elige-foto").click(); return; }
   enfocar(ed); orden("styleWithCSS", f === "resaltar");
   if (f === "resaltar") { orden("hiliteColor", resaltado() ? "transparent" : AMARILLO); orden("styleWithCSS", false); } else orden(ORDEN[f]);
   cambioCampo(campo); pintarBarra();
 });
+// "E/P" al final del renglón donde está el cursor; si ya estaba, lo quita
+function enProceso(ed) {
+  enfocar(ed); const g = getSelection(); let x = g.anchorNode; while (x && x !== ed && !/^(DIV|P|LI)$/.test(x.nodeName)) x = x.parentNode; if (!x) return;
+  const w = document.createTreeWalker(x, 4), l = []; while (w.nextNode()) l.push(w.currentNode); const u = l[l.length - 1], m = u && /[ \u00a0]*E\/P[ \u00a0]*$/.exec(u.data);
+  if (m) { g.setBaseAndExtent(u, m.index, u, u.data.length); orden("delete"); } else { if (u) g.collapse(u, u.data.length); orden("insertText", (u && u.data.trim() ? " " : "") + "E/P"); }
+}
 function minis(campo) {
   const c = campo.querySelector(".fotos"), l = campo._fotos || []; c.hidden = !l.length;
   c.innerHTML = l.map(f => `<div class="mini"><img data-foto="${esc(f.id)}" alt="Foto de la nota"><button type="button" data-q="${esc(f.id)}" aria-label="Quitar la foto">${ic("x")}</button></div>`).join(""); verFotos(c);
@@ -1066,7 +1103,7 @@ function pegar(campo, texto) {
   const t = texto.replace(/\r\n?/g, "\n").replace(/^\s*\n|\s+$/g, ""), l = t.split("\n").filter(x => x.trim());
   if (!l.length) return;
   if (l.length === 1) { orden("insertText", l[0]); return; }
-  if (campo.dataset.k) { const g = getSelection(); pega = { campo, t, l, r: g.rangeCount ? g.getRangeAt(0).cloneRange() : null }; pegarJunto(); return; }   // la brújula y los logros no se separan
+  if (campo.dataset.k || LIBRE && HO.contains(campo)) { const g = getSelection(); pega = { campo, t, l, r: g.rangeCount ? g.getRangeAt(0).cloneRange() : null }; pegarJunto(); return; }   // la brújula y los logros no se separan
   const g = getSelection(); pega = { campo, t, l, r: g.rangeCount ? g.getRangeAt(0).cloneRange() : null };
   ventana(`Pegaste ${l.length} líneas`, op("pega-una", "Una sola nota", "Todo junto, en esta nota") + op("pega-varias", "Una nota por línea", `Se crean ${l.length} notas`));
 }
@@ -1081,7 +1118,7 @@ function pegarSeparado() {
   const l = pega.l.map(x => x.replace(MARCA, "").trim()).filter(Boolean), ya = Date.now(); pega = null; if (editando) cerrarEdicion();
   cambiar(l.map((x, i) => { const n = Object.assign(enBlanco(ya - i), { texto: x }); return [n.id, n]; }), `Se agregaron ${l.length} notas`);
 }
-function cambioCampo(campo) { const ed = edDe(campo); ed.classList.toggle("vacia", !ed.textContent && !ed.querySelector("li")); if (ed === nota) alEscribir(); }
+function cambioCampo(campo) { const ed = edDe(campo); if (LIBRE && ed.id === "edita" && document.activeElement === ed && [...ed.childNodes].some(x => x.nodeType === 3 && x.data.trim())) orden("formatBlock", "div"); ed.classList.toggle("vacia", !ed.textContent && !ed.querySelector("li")); if (ed === nota) alEscribir(); }
 document.addEventListener("input", e => { if (HO.contains(e.target)) ultimo = "texto"; if (!e.target.classList || !e.target.classList.contains("ed")) return; if (/^insert(Text|CompositionText)$/.test(e.inputType || "")) listaSola(e.target); cambioCampo(e.target.closest(".campo")); });
 const traido = (e, dt) => { const campo = e.target.closest && e.target.closest(".campo"); if (!campo || !dt) return; e.preventDefault(); const t = dt.getData("text/plain"), f = [...dt.files].filter(x => x.type.startsWith("image/")); if (t) { enfocar(edDe(campo)); pegar(campo, t); } else if (f.length) agregarFotos(f, campo); };
 document.addEventListener("paste", e => traido(e, e.clipboardData));
@@ -1157,37 +1194,44 @@ function aplicarEdicion(id, d) {   // true si cambió algo; si quedó vacía, la
 let edBase = "", ultimo = "", pila0 = 0, teclas = false;
 const firmaD = d => JSON.stringify([d.texto, d.h || "", d.fotos.map(f => f.id), d.cu || "", d.au || ""]), tocada = () => !!editando && firmaD(leerEdicion()) !== edBase;
 function llenar() {
-  const n = deId(editando), ed = $("#edita"), campo = ed.closest(".campo"); ed.innerHTML = paraEditar(n); campo._fotos = clon(lista(n.fotos)); minis(campo); cambioCampo(campo); edBase = firmaD(leerEdicion()); return ed;
+  const n = deId(editando), ed = $("#edita"), campo = ed.closest(".campo"); ed.innerHTML = paraEditar(n) || "<div><br></div>"; campo._fotos = clon(lista(n.fotos)); minis(campo); cambioCampo(campo); edBase = firmaD(leerEdicion()); return ed;
 }
 function guardarEdicion() { if (!tocada()) return; const d = leerEdicion(); aplicarEdicion(editando, d); edBase = firmaD(d); }   // guarda y sigue abierta
 function soltarHoja() {
-  editando = null; ponerLS("mimapa_edicion", ""); abiertos.clear(); verCom.clear(); pasoEd = detEd = comEd = ""; ultEd = null;
+  editando = null; HO.classList.remove("mas"); ponerLS("mimapa_edicion", ""); abiertos.clear(); verCom.clear(); pasoEd = detEd = comEd = ""; ultEd = null;
   if (oyendo && HO.contains(oyendo._b)) oyendo.abort(); if (HO.open) HO.close(); document.body.insertBefore($("#aviso"), HO); HO.textContent = "";
 }
+function sinBlanco(id) { const n = I.get(id); if (!n || n.k || n.texto) return; if (enBlancoAun(n)) I.delete(id); else cambiar(con(id, { texto: "Sin título" })); }   // una hoja que quedó vacía no deja nada
 function cerrarEdicion() {
-  const id = editando, d = id && tocada() ? leerEdicion() : null; soltarHoja(); if (!d || !aplicarEdicion(id, d)) pintar();
+  const id = editando, d = id && tocada() ? leerEdicion() : null; soltarHoja(); if (!d || !aplicarEdicion(id, d)) { sinBlanco(id); pintar(); }
   if (teclas && document.activeElement === document.body) { const f = [...document.querySelectorAll("#lista [data-a=editar],#lista .va")].find(x => x.dataset.id === id); if (f) f.focus({ preventScroll: true }); }
 }
 const cerrarHoja = () => { guardarPaso(); if (editando) cerrarEdicion(); };
 addEventListener("keydown", () => { teclas = true; }, true); addEventListener("pointerdown", e => { teclas = false; HO._p = e.target; }, true);
 HO.addEventListener("cancel", e => { if (e.target === HO) { e.preventDefault(); cerrarHoja(); } });   // Escape, o el gesto de volver en el celular
 HO.addEventListener("close", () => { if (editando && !HO.open) cerrarHoja(); });
+const verMas = si => { HO.classList.toggle("mas", si); const b = HO.querySelector("[data-a=mas]"); if (b) b.setAttribute("aria-expanded", si); };
+HO.addEventListener("click", e => { if (!e.target.closest("[data-a=mas]") && (!e.target.closest(".hmas") || e.target.closest(".hmas button"))) verMas(false); });
+HO.addEventListener("change", e => { if (e.target.id === "repite") verMas(false); });
+$("#mashoja").onclick = () => ACC.otra();
 HO.addEventListener("click", e => { if (e.target === HO && HO._p === HO) cerrarHoja(); else if (e.target.classList.contains("hcue") && !String(getSelection())) alFinal($("#edita")); });   // tocar afuera la cierra; tocar lo vacío, sigue escribiendo
 // Con subtareas pendientes la principal no se marca: se avisa, con un botón para abrirla y ver qué falta
 function espera(id, boton, fn) { const k = faltan(I.get(id)); if (!k) return false; aviso(diceFaltan(k) + (boton ? "" : " para marcar la principal"), false, boton || (editando === id ? "" : "Abrir"), fn || (() => { $("#aviso").textContent = ""; if (I.has(id)) ACC.editar(id); })); return true; }
-const alPapelero = id => { if (editando) { if (editando === id) guardarEdicion(); soltarHoja(); } cambiar(con(id, { del: Date.now() }), dice(I.get(id), 1)); };
+const alPapelero = id => { if (editando) { if (editando === id) guardarEdicion(); soltarHoja(); } if (enBlancoAun(I.get(id))) { I.delete(id); pintar(); return; } cambiar(con(id, { del: Date.now() }), dice(I.get(id), 1)); };
 const ACC = {
-  tachar: id => { const x = !tachada(I.get(id)); if (x && espera(id)) return; cambiar(con(id, { x, xd: x ? hoy() : undefined }), x ? "Nota tachada" : "La nota volvió a la lista"); },
+  tachar: id => { const x = !tachada(I.get(id)); if (x && espera(id)) return; cambiar(con(id, { x, xd: x ? hoy() : undefined }), x ? LIBRE ? "Nota terminada" : "Nota tachada" : "La nota volvió a la lista"); },
   estrella: id => { const f = !I.get(id).f; cambiar(con(id, { f }), f ? "Marcada como importante" : "Ya no es importante"); },
   editar: id => {
     if (editando) cerrarHoja(); const n = deId(id); if (!n) return; if (cas) guardarCas(); if (!falla && $("#aviso [data-d]")) $("#aviso").textContent = "";
-    editando = id; ultimo = ""; pila0 = pila.length; HO.innerHTML = vHojaDe(n); HO.setAttribute("aria-label", TIT[n.k] || (n.k === "cita" ? "Frase" : n.k === "logro" ? "Logro" : "Nota")); HO.append($("#aviso")); const ed = llenar(); HO.showModal();
+    editando = id; if (LIBRE && !n.k) ponerLS("mimapa_ultima", id); ultimo = ""; pila0 = pila.length; HO.innerHTML = vHojaDe(n); HO.setAttribute("aria-label", TIT[n.k] || (n.k === "cita" ? "Frase" : n.k === "logro" ? "Logro" : "Nota")); HO.append($("#aviso")); const ed = llenar(); HO.showModal();
     if (matchMedia("(hover:none)").matches && (pasos(n).length || comentarios(n).length)) HO.focus(); else alFinal(ed);   // en el celular, si hay cosas que marcar, el teclado no las tapa
     pintarBarra();
   },
   foto: (id, b) => { ventana("Foto", `<img class="grande" data-foto="${esc(b.dataset.f)}" alt="Foto de la nota">`); verFotos(dlg); },
   borrar: id => { if (faltan(I.get(id)) && !tachada(I.get(id))) { espera(id, "Borrar igual", () => { if (I.has(id)) alPapelero(id); }); return; } alPapelero(id); },
   recuperar: id => { const n = clon(I.get(id)); delete n.del; cambiar([[id, n]], dice(n, 2)); },
+  otra: () => { const n = enBlanco(); I.set(n.id, n); ACC.editar(n.id); },
+  mas: () => verMas(!HO.classList.contains("mas")),
   listo: () => cerrarEdicion(),
   atras: () => {   // lo último que se hizo: marcar o agregar algo, o escribir
     if (ultimo === "cambio" && pila.length > pila0) { deshacer(); return; }
@@ -1304,7 +1348,7 @@ enNotas("focusout", e => {   // tocar en otro lado también guarda; se dibuja de
   if (!e.target.classList.contains("pin") || !e.target.isConnected || !document.hasFocus()) return;
   const cambia = !!pasoEd || !!detEd || !!comEd; if (guardarPaso(e.target) || cambia) setTimeout(() => { const a = document.activeElement; if (!cas && !(a && a.classList.contains("pin"))) pintar(); }, 350);
 });
-const DENTRO = /^(listo|atras|borrar|estrella|dividir|comentar|paso|detalle|cambiapaso|quitapaso|cambiacom|quitacom)$/;   // lo que se hace sin cerrar la nota
+const DENTRO = /^(listo|mas|atras|borrar|estrella|dividir|comentar|paso|detalle|cambiapaso|quitapaso|cambiacom|quitacom)$/;   // lo que se hace sin cerrar la nota
 enNotas("click", e => {
   if (e.target.closest("a.web")) return;   // el enlace se abre; no se edita la nota
   const b = e.target.closest("[data-a]"); if (!b) return;
@@ -1551,7 +1595,7 @@ const op = (m, t, s, no) => `<button class="op" type="button" data-m="${m}"${no 
 const noche = () => document.documentElement.dataset.modo === "noche";
 function abrirMenu() {
   guardarPaso(); if (editando) cerrarEdicion();
-  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("hoja", "Mi hoja PDA", HJ.url ? estadoHoja() : "Los cuatro cuadros iguales en tu hoja") + (MINI ? "" : op("voz", "Voz de ánimo", hayHora() ? diceProxima() : "Te anima a trabajar, cada hora")) + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo") + op("tema", noche() ? "Modo día" : "Modo noche", noche() ? "Fondo claro" : "Fondo oscuro, para descansar la vista"), true);
+  ventana("Menú", op("papelera", "Papelera", "Lo que borraste en los últimos 30 días") + op("sync", "Celular y PC", SY.token ? estadoSync() : "Ver las mismas notas en los dos") + op("hoja", "Mi hoja PDA", HJ.url ? estadoHoja() : "Los cuatro cuadros iguales en tu hoja") + (MINI ? "" : op("voz", "Voz de ánimo", hayHora() ? diceProxima() : "Te anima a trabajar, cada hora")) + op("guardar", "Guardar una copia", "Descarga tus notas en un archivo") + op("traer", "Traer una copia", "Recupera tus notas de un archivo") + op("casillas", LIBRE ? "Ver con casillas" : "Ver como hojas", LIBRE ? "Para tachar cada nota desde la lista" : "Notas con título, sin casillas") + op("tema", noche() ? "Modo día" : "Modo noche", noche() ? "Fondo claro" : "Fondo oscuro, para descansar la vista"), true);
 }
 function vSync(msg, mal) {
   const roto = SY.token && SY.estado === "token"; if (roto && !msg) { msg = SY.motivo; mal = true; }
@@ -1568,6 +1612,7 @@ const MEN = {
   papelera: () => { dlg.close(); location.hash = "papelera"; },
   tema: () => { cambiaTema(); dlg.close(); }, sync: () => vSync(), guardar: () => { dlg.close(); bajarCopia().catch(() => aviso("No pude hacer la copia.")); }, traer: vTraer, archivo: () => $("#archivo").click(),
   voz: () => { cual = -1; vVoz(); }, "voz-mas": () => { const u = VO.rs[VO.rs.length - 1], a = (u.b + 1) % 24; VO.rs.push({ a, b: (a + 2) % 24, si: true }); cual = VO.rs.length - 1; cambioHoras(true); foca(".rueda"); }, "voz-fin": () => { const i = cual; cual = -1; vVoz(); foca(`[data-m=ve-${i}]`); }, "voz-pan": () => { VO.pantalla = !VO.pantalla; guardarVO(); dejarPantalla(turno()); vVoz(); foca("[data-m=voz-pan]"); }, "voz-graba": grabarVoz, "voz-borra": () => { ponerLS("mimapa_voz_mia", ""); vVoz(); },
+  casillas: () => { ponerLS("mimapa_casillas", LIBRE ? "1" : ""); location.reload(); },
   hoja: () => vHoja(), "hoja-ya": () => { dlg.close(); aviso("Actualizando…"); sincronizarHoja(); }, "hoja-si": () => empezarHoja(),
   "hoja-copia": () => navigator.clipboard.writeText(HJ.url + "#" + HJ.clave).then(() => aviso("Copiado. Pégalo en el otro equipo, en Enlace de tu hoja."), () => aviso("No se pudo copiar.")),
   "hoja-salir": () => { Object.assign(HJ, { url: "", clave: "", nueva: 0, estado: "", motivo: "", r: null }); guardarHJ(); dlg.close(); aviso("La hoja quedó desconectada. Tus notas y la hoja siguen como están."); },
@@ -1940,11 +1985,11 @@ cargar(); limpiarPapelera(); copiaDiaria(); if (traerBrujula()) guardarLocal(); 
   const u = new URLSearchParams(location.search), l = []; ["ct", "cx", "cu"].forEach(k => { const x = (u.get(k) || "").replace(/\r/g, "").trim().slice(0, 20000); if (x && !l.some(y => y.includes(x))) l.push(x); });   // lo compartido desde otra app
   if (l.length && !MINI) { nota.insertAdjacentHTML("beforeend", enLineas(l.join("\n"))); history.replaceState(null, "", location.pathname); setTimeout(() => { alFinal(nota); aviso("Revisa lo que llegó y toca Guardar"); }, 300); }
   ponerLS("mimapa_borrador", ""); minis(fNueva); cambioCampo(fNueva);
-  const ed = leerJSON("mimapa_edicion"); ponerLS("mimapa_edicion", ""); if (ed && deId(ed.id)) { const c = canon(inerte(ed.h || "")); aplicarEdicion(ed.id, { texto: c.texto, h: c.h, fotos: lista(ed.fotos), r: ed.r, cu: ed.cu, au: ed.au }); }
+  const ed = leerJSON("mimapa_edicion"); ponerLS("mimapa_edicion", ""); if (ed && ed.nu && !I.has(ed.id)) I.set(ed.id, Object.assign(enBlanco(), { id: ed.id })); if (ed && deId(ed.id)) { const c = canon(inerte(ed.h || "")); aplicarEdicion(ed.id, { texto: c.texto, h: c.h, fotos: lista(ed.fotos), r: ed.r, cu: ed.cu, au: ed.au }); sinBlanco(ed.id); }
 }
 if (location.hash) history.replaceState(null, "", location.pathname + location.search);   // al abrir siempre salen las notas
 ruta();
-if (matchMedia("(hover: hover) and (pointer: fine)").matches && vista === "notas") enfocarNota();
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && vista === "notas") { enfocarNota(); const u = leerLS("mimapa_ultima"), n = u && I.get(u); if (LIBRE && innerWidth < 700 && !MINI && !hayNota() && n && !n.del && !tachada(n)) ACC.editar(u); }   // ventanita de la PC: directo a la última hoja
 if (window.visualViewport) ["resize", "scroll"].forEach(t => visualViewport.addEventListener(t, () => { const v = visualViewport, tapa = innerHeight - v.height > 80 && v.scale < 1.05; HO.style.setProperty("--alto", tapa ? v.height + "px" : "100%"); HO.style.top = tapa ? v.offsetTop + "px" : ""; }));   // que el teclado no tape la barrita (iPhone; en Android la página ya se achica sola)
 let dia = hoy(); const nuevoDia = () => { if (dia !== hoy()) { dia = hoy(); pintarDeFuera(); } }; setInterval(nuevoDia, 30000);
 setTimeout(() => { if (MINI) return; barrerFotos().catch(() => {}); if (I.size && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }, 5000);
@@ -1975,7 +2020,7 @@ if (MINI) {
   };
 }
 document.addEventListener("visibilitychange", () => { if (document.hidden) { guardarPaso();   // no se cierra lo que está escribiendo (puede haber ido a sacar una foto), pero queda a salvo
-    if (tocada()) { const c = $("#edita"); ponerLS("mimapa_edicion", JSON.stringify(Object.assign({ id: editando, h: c.innerHTML, fotos: c.closest(".campo")._fotos || [] }, extra()))); } if (!flota) clearTimeout(timSync);
+    if (tocada()) { const c = $("#edita"); ponerLS("mimapa_edicion", JSON.stringify(Object.assign({ id: editando, nu: !!I.get(editando) && enBlancoAun(I.get(editando)), h: c.innerHTML, fotos: c.closest(".campo")._fotos || [] }, extra()))); } if (!flota) clearTimeout(timSync);
   } else { ponerLS("mimapa_edicion", ""); nuevoDia(); copiaDiaria(); } sincronizar(); });
 addEventListener("focus", sincronizar); addEventListener("focus", sincronizarHoja); addEventListener("online", sincronizarHoja); setInterval(sincronizarHoja, 15000); setTimeout(sincronizarHoja, 3000); addEventListener("online", sincronizar);
 preguntarDuda(); sincronizar(); setInterval(() => { if ((!document.hidden || flota) && SY.estado !== "token") sincronizar(); }, 8000);
