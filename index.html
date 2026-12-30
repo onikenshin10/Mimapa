@@ -392,6 +392,18 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 }
 @media (max-width:350px) and (hover:none){.libre #pest button{padding:0 6px;font-size:15px}.libre header{padding-left:10px;padding-right:2px;gap:0}}
 html.libre:hover{background:none}
+/* lo primero de hoy */
+#lista .primero{display:flex;align-items:center;gap:6px 14px;margin-top:18px;padding:12px 10px 12px 16px;border:1px solid var(--line);border-left:6px solid var(--nota);border-radius:8px;background:var(--sheet)}
+.primero>div{flex:1;min-width:0}.primero small{display:block;font-size:14px;font-weight:600;color:var(--mut)}
+.primero .cual{display:block;width:100%;min-height:32px;padding:2px 0;text-align:left;font-size:19px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.primero p{font-size:16px;line-height:1.35}.primero .enlace,.primero .azul{flex:none;padding:0 12px}
+#lista .primero.solo{padding:0;border-left-width:6px}.primero.solo button{flex:1;min-height:48px;padding:0 14px;text-align:left;font-size:17px;font-weight:600}
+.ver{display:flex;align-items:center;gap:7px;min-height:44px;margin:6px 0 -8px;padding:0 4px;font-size:16px;font-weight:600;color:var(--mut)}.ver b{color:var(--ink)}
+.gru{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}.pt{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mut)}
+.pt.g0{background:#2E8B4A}.pt.g1{background:#2F74C8}.pt.g2{background:#C4652A}.pt.g3{background:#8461C2}.pt.g4{background:#7A8594}.pt.g5{background:#C9487B}.op .pt{margin-right:8px}
+.ep.si{background:#1E6B35;color:#fff}
+.lgr{padding:10px 12px 2px;font-size:14px;font-weight:700;color:var(--mut)}
+@media (max-width:699px){#lista .primero{margin-top:4px;padding:8px 8px 8px 12px}.primero .cual{font-size:18px}}
 /* luna y sol */
 [data-modo=noche] .luna,html:not([data-modo=noche]) .sol,.mini-v #tema{display:none}
 @media (max-width:699px) and (hover:none){.libre #estado:not(.ojo){display:none}}
@@ -461,7 +473,7 @@ html.libre:hover{background:none}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.17.1";
+const VERSION = "9.19";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -729,7 +741,7 @@ function deshacer() {
 }
 const con = (id, c) => [[id, Object.assign(clon(I.get(id)), c)]];
 const enBlanco = (ts = Date.now()) => { const d = new Date(); return { id: nid(), texto: "", fecha: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`, ts }; };
-function nueva(d) { const n = poner(enBlanco(), d); cambiar([[n.id, n]], "Nota guardada"); }
+function nueva(d) { const n = poner(enBlanco(), d); if (LIBRE && gver >= 0 && vista === "notas") n.g = GRU[gver]; cambiar([[n.id, n]], "Nota guardada"); }
 function limpiarPapelera() {
   const viejas = [...I.values()].filter(n => n.del && Date.now() - n.del > MES);
   viejas.forEach(n => escribir(n.id, null));
@@ -818,23 +830,64 @@ function vSubs(n) {
   const van = ps.filter(p => hecho(n, p)).length, i = cuadroDe(n);
   return (ab ? `<h3>Subtareas${ps.length ? `<small>${van} de ${ps.length}</small>` : ""}</h3><ul class="pasos">${ps.map(paso).join("")}<li class="paso agrega">${ic("plus")}${caja("", "Agregar una subtarea", "")}</li></ul>` : "")
     + (cab ? `<h3>Comentarios</h3><ul class="coms">${cs.map(com).join("")}<li class="com ncom">${caja("", "Escribe un comentario", "", 1)}</li></ul>` : "")
-    + `<div class="hmas">${ab ? "" : `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Subtareas</button>`}${cab ? "" : `<button class="dividir" type="button" data-a="comentar" data-id="${id}">${ic("plus")}Comentario</button>`}<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>${LIBRE ? `<button class="dividir" type="button" data-a="tachar" data-id="${id}">${ic("ok")}${tachada(n) ? "Volver a mis notas" : "Marcar terminada"}</button><button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>` : ""}</div>`
+    + `<div class="hmas">${ab ? "" : `<button class="dividir" type="button" data-a="dividir" data-id="${id}">${ic("plus")}Subtareas</button>`}${cab ? "" : `<button class="dividir" type="button" data-a="comentar" data-id="${id}">${ic("plus")}Comentario</button>`}<label class="repite">${ic("rep")}<span class="oculto">Se repite</span><select id="repite"><option value="">No se repite</option>${Object.entries(CADA).map(([k, v]) => `<option value="${k}"${n.r === k ? " selected" : ""}>${v}</option>`).join("")}</select></label>${LIBRE ? `<label class="repite">${ic("lista")}<span class="oculto">Grupo</span><select id="grupo"><option value="">Sin grupo</option>${GRU.map((t, k) => `<option${grupo(n) === k ? " selected" : ""}>${t}</option>`).join("")}</select></label><button class="dividir" type="button" data-a="tachar" data-id="${id}">${ic("ok")}${tachada(n) ? "Volver a mis notas" : "Marcar terminada"}</button><button class="borrar" type="button" data-a="borrar" data-id="${id}">Borrar</button>` : ""}</div>`
     + (i >= 0 ? util(n, i, true) : "");
 }
 const CADA = { dia: "Cada día", semana: "Cada semana" };
 function fila(n) {
-  const t = esc(n.texto), id = esc(n.id), x = tachada(n), h = LIBRE ? enlaces(forma(n) || enLineas(n.texto)).replace(/(^|[\s>])E\/P(?=$|[\s<.,;])/g, '$1<span class="ep" title="En proceso">E/P</span>') : enlaces(forma(n) || t);
+  const t = esc(n.texto), id = esc(n.id), x = tachada(n), h = LIBRE ? enlaces(forma(n) || enLineas(n.texto)).replace(/(^|[\s>])E\/P(?=$|[\s<.,;])/g, '$1<span class="ep" title="En proceso">E/P</span>').replace(/(\s|&nbsp;)Hecho(?=\s*(<\/|<br|$))/g, '$1<span class="ep si">Hecho</span>') : enlaces(forma(n) || t);
   const fs = lista(n.fotos).map(f => `<button class="foto" type="button" data-a="foto" data-id="${id}" data-f="${esc(f.id)}" aria-label="Ver la foto"><img data-foto="${esc(f.id)}" alt="" width="${+f.w || 120}" height="${+f.h || 120}"></button>`).join("");
-  return `<li class="nota${x ? " tachada" : ""}">${LIBRE ? "" : `<button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button>`}<div class="junto"><div class="texto" ${toca(h)} data-a="editar" data-id="${id}" title="Toca para abrirla"><div class="tx">${h}</div>${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${resumen(n)}</div>${LIBRE && !n.f ? "" : `<button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button>`}</li>`;
+  return `<li class="nota${x ? " tachada" : ""}">${LIBRE ? "" : `<button class="icono marca" type="button" data-a="tachar" data-id="${id}" aria-pressed="${x}" aria-label="Tachar: ${t}"><span class="caja">${ic("ok")}</span></button>`}<div class="junto"><div class="texto" ${toca(h)} data-a="editar" data-id="${id}" title="Toca para abrirla"><div class="tx">${h}</div>${n.fe && !x && paraCuando(n) ? `<div><span class="rep">${paraCuando(n)}</span></div>` : ""}${CADA[n.r] ? `<div><span class="rep">${ic("rep")}${CADA[n.r]}</span></div>` : ""}${LIBRE && grupo(n) >= 0 ? `<div><span class="gru">${pt(grupo(n))}${GRU[grupo(n)]}</span></div>` : ""}</div>${fs ? `<div class="fotitos">${fs}</div>` : ""}${resumen(n)}</div>${LIBRE && !n.f ? "" : `<button class="icono estrella" type="button" data-a="estrella" data-id="${id}" aria-pressed="${!!n.f}" aria-label="Importante: ${t}">${ic("est")}</button>`}</li>`;
 }
 // Cada nota sale en un solo sitio: la que ocupa una casilla de Prioridades no se repite en Notas. El buscador las encuentra todas.
+// Lo primero de hoy: los renglones E/P de las hojas y lo pendiente de "Hazlo ya", en un solo sitio
+const ENP = /(^|\s)E\/P(?=$|[\s.,;])/, sinEP = t => enUna(t.replace(ENP, " ")).replace(/^[-•]\s*/, "").trim();
+function enProcesos() {
+  const ya = enCasilla(), l = [];
+  notas().filter(n => !tachada(n) && !ya.has(n.id)).forEach(n => n.texto.split("\n").forEach((x, i, t) => { const z = ENP.test(x) && sinEP(x); if (z) l.push({ n, ho: z, t: z, de: i || t.length > 1 ? enUna(sinEP(t.find(y => y.trim()) || "")) : "" }); }));
+  casillas(0).s.filter(n => n && !tachada(n)).forEach(n => l.push({ n, ho: "*", t: textoDe(n), de: "" }));
+  return l;
+}
+const elPrimero = l => l.filter(x => x.n.ho === x.ho).sort((a, b) => (b.n._m || 0) - (a.n._m || 0))[0];
+function vPrimero() {
+  if (!LIBRE) return ""; const l = enProcesos(); if (!l.length) return ""; const p = elPrimero(l);
+  if (!p) return `<section class="primero solo" aria-label="Lo primero de hoy"><button type="button" data-a="primero">Elegir lo primero de hoy</button></section>`;
+  return `<section class="primero" aria-label="Lo primero de hoy"><div><small>Lo primero de hoy${p.de && p.de !== p.t ? " · " + esc(p.de) : ""}</small><button class="cual" type="button" data-a="primero">${esc(p.t)}</button></div><button class="azul" type="button" data-a="hecha">Hecha</button></section>`;
+}
+let deHoy = [];
+function elegirPrimero() {
+  deHoy = enProcesos(); const h = deHoy.filter(x => x.ho !== "*"), m = deHoy.filter(x => x.ho === "*"), li = x => op("hoy-" + deHoy.indexOf(x), esc(x.t), x.de && x.de !== x.t ? esc(x.de) : "");
+  ventana("Lo primero de hoy", `<div class="cuerpo"><p>¿Qué tarea, una vez hecha, vuelve lo demás más fácil o innecesario?</p></div>${elPrimero(deHoy) ? op("hoy-abre", "Abrir su hoja", "Ver la que ya elegiste") : ""}${h.length ? `<h3 class="lgr">En proceso, de tus hojas</h3>${h.map(li).join("")}` : ""}${m.length ? `<h3 class="lgr">Hazlo ya, de Prioridades</h3>${m.map(li).join("")}` : ""}`);
+}
+const sinHo = id => notas().filter(n => n.ho && n.id !== id).map(n => { const z = clon(n); delete z.ho; return [n.id, z]; });
+function ponerPrimero(x) { dlg.close(); if (x && I.has(x.n.id)) cambiar([...sinHo(x.n.id), ...con(x.n.id, { ho: x.ho })], "Eso es lo primero de hoy"); }
+function hechoPrimero() {
+  const p = elPrimero(enProcesos()); if (!p) return; const n = p.n, z = clon(n); delete z.ho;
+  if (p.ho === "*") { if (espera(n.id)) return; Object.assign(z, { x: true, xd: hoy() }); }
+  else {   // en su hoja, el E/P de ese renglón pasa a Hecho, sin tocar lo demás
+    const t = n.texto.split("\n"), i = t.findIndex(x => ENP.test(x) && sinEP(x) === p.ho), g = /E\/P/g, k = (t.slice(0, i).join("\n").match(g) || []).length + (t[i].slice(0, t[i].search(ENP)).match(g) || []).length, cam = x => { let j = 0; return x.replace(g, y => j++ === k ? "Hecho" : y); }, h = forma(n);
+    if (h && (h.match(g) || []).length !== (n.texto.match(g) || []).length) { ACC.editar(n.id); aviso("Cambia aquí el E/P por Hecho"); return; }
+    z.texto = cam(n.texto); if (h) { z.h = cam(h); z.hk = huellaTexto(z.texto); }
+  }
+  cambiar([[n.id, z]], "¡Bien! Una menos");
+}
+// Grupos: opcionales, uno por hoja. Al volver a abrir Mi Mapa siempre se ven todas.
+const GRU = ["Dinero", "Proyecto", "Gente", "Calma", "Orden", "Me gusta"], grupo = n => GRU.indexOf(n.g), pt = i => `<i class="pt g${i}" aria-hidden="true"></i>`; let gver = -1;
+function vVer(l) {
+  if (!LIBRE || !l.some(n => grupo(n) >= 0)) { gver = -1; return ""; } if (gver >= 0 && !l.some(n => grupo(n) === gver)) gver = -1;
+  return `<button class="ver" type="button" data-a="ver">Ver: ${gver < 0 ? "" : pt(gver)}<b>${gver < 0 ? "Todas" : GRU[gver]}</b>${ic("mas")}</button>`;
+}
+function elegirVer() {
+  const ya = enCasilla(), l = notas().filter(n => !ya.has(n.id) && !tachada(n)), k = c => `${c} ${c === 1 ? "hoja" : "hojas"}`;
+  ventana("¿Qué quieres ver?", op("gr--1", "Todas" + (gver < 0 ? " ✓" : ""), k(l.length)) + GRU.map((t, i) => { const c = l.filter(n => grupo(n) === i).length; return c ? op("gr-" + i, pt(i) + t + (gver === i ? " ✓" : ""), k(c)) : ""; }).join(""));
+}
 const enCasilla = () => new Set(CUA.flatMap((q, i) => casillas(i).s).filter(Boolean).map(n => n.id));
 function vNotas() {
-  const b = plano(q.trim()), ya = enCasilla(), ver = notas().filter(n => !ya.has(n.id) && (!b || plano(n.texto).includes(b) || enPasos(n, b))), mas = b ? vHalla(b) : "";
+  const b = plano(q.trim()), ya = enCasilla(), vv = b ? "" : vVer(notas().filter(n => !ya.has(n.id))), ver = notas().filter(n => !ya.has(n.id) && (b || gver < 0 || grupo(n) === gver) && (!b || plano(n.texto).includes(b) || enPasos(n, b))), mas = b ? vHalla(b) : "";
   const imp = ver.filter(n => n.f && !tachada(n)), res = ver.filter(n => !n.f && !tachada(n)), tac = ver.filter(tachada), ab = tachadasAb || !!b;
   if (!ver.length && !mas) return `<p class="vacio">${b ? "No hay nada con esa palabra." : ya.size ? "Aquí no hay notas. Las que ordenaste están en Prioridades." : (LIBRE && matchMedia("(max-width:699px) and (hover:none)").matches ? "Todavía no hay notas. Toca + para escribir la primera." : "Todavía no hay notas. Escribe la primera arriba.")}</p>`;
   const sec = (t, l) => l.length ? `<section><h2>${t}</h2><ul>${l.map(fila).join("")}</ul></section>` : "";
-  return sec("Importante", imp) + sec("Notas", res) + (tac.length ? `<section><button class="pliega" type="button" data-a="plegar" aria-expanded="${ab}">${LIBRE ? "Terminadas" : "Tachadas"} (${tac.length})${ic("mas")}</button>${ab ? `<ul>${tac.map(fila).join("")}</ul>` : ""}</section>` : "") + mas;
+  return (b ? "" : vPrimero() + vv) + sec("Importante", imp) + sec("Notas", res) + (tac.length ? `<section><button class="pliega" type="button" data-a="plegar" aria-expanded="${ab}">${LIBRE ? "Terminadas" : "Tachadas"} (${tac.length})${ic("mas")}</button>${ab ? `<ul>${tac.map(fila).join("")}</ul>` : ""}</section>` : "") + mas;
 }
 // Lo que la búsqueda encuentra fuera de las notas
 let planTxt = null;
@@ -1243,13 +1296,14 @@ HO.addEventListener("cancel", e => { if (e.target === HO) { e.preventDefault(); 
 HO.addEventListener("close", () => { if (editando && !HO.open) cerrarHoja(); });
 const verMas = si => { HO.classList.toggle("mas", si); const b = HO.querySelector("[data-a=mas]"); if (b) b.setAttribute("aria-expanded", si); };
 HO.addEventListener("click", e => { if (!e.target.closest("[data-a=mas]") && (!e.target.closest(".hmas") || e.target.closest(".hmas button"))) verMas(false); });
-HO.addEventListener("change", e => { if (e.target.id === "repite") verMas(false); });
+HO.addEventListener("change", e => { if (e.target.id === "repite") verMas(false); if (e.target.id === "grupo" && editando) { const g = e.target.value, id = editando; verMas(false); guardarEdicion(); if (enBlancoAun(I.get(id))) { if (g) I.get(id).g = g; else delete I.get(id).g; } else cambiar(con(id, { g: g || undefined }), g ? "Grupo: " + g : "Sin grupo"); } });
 $("#mashoja").onclick = $("#mas-abajo").onclick = () => ACC.otra();
 HO.addEventListener("click", e => { if (e.target === HO && HO._p === HO) cerrarHoja(); else if (e.target.classList.contains("hcue") && !String(getSelection())) alFinal($("#edita")); });   // tocar afuera la cierra; tocar lo vacío, sigue escribiendo
 // Con subtareas pendientes la principal no se marca: se avisa, con un botón para abrirla y ver qué falta
 function espera(id, boton, fn) { const k = faltan(I.get(id)); if (!k) return false; aviso(diceFaltan(k) + (boton ? "" : " para marcar la principal"), false, boton || (editando === id ? "" : "Abrir"), fn || (() => { $("#aviso").textContent = ""; if (I.has(id)) ACC.editar(id); })); return true; }
 const alPapelero = id => { if (editando) { if (editando === id) guardarEdicion(); soltarHoja(); } if (enBlancoAun(I.get(id))) { I.delete(id); pintar(); return; } cambiar(con(id, { del: Date.now() }), dice(I.get(id), 1)); };
 const ACC = {
+  primero: () => elegirPrimero(), hecha: () => hechoPrimero(),
   tachar: id => { const x = !tachada(I.get(id)); if (x && espera(id)) return; cambiar(con(id, { x, xd: x ? hoy() : undefined }), x ? LIBRE ? "Nota terminada" : "Nota tachada" : "La nota volvió a la lista"); },
   estrella: id => { const f = !I.get(id).f; cambiar(con(id, { f }), f ? "Marcada como importante" : "Ya no es importante"); },
   editar: id => {
@@ -1261,7 +1315,8 @@ const ACC = {
   foto: (id, b) => { ventana("Foto", `<img class="grande" data-foto="${esc(b.dataset.f)}" alt="Foto de la nota">`); verFotos(dlg); },
   borrar: id => { if (faltan(I.get(id)) && !tachada(I.get(id))) { espera(id, "Borrar igual", () => { if (I.has(id)) alPapelero(id); }); return; } alPapelero(id); },
   recuperar: id => { const n = clon(I.get(id)); delete n.del; cambiar([[id, n]], dice(n, 2)); },
-  otra: () => { const n = enBlanco(); I.set(n.id, n); ACC.editar(n.id); },
+  ver: () => elegirVer(),
+  otra: () => { const n = enBlanco(); if (LIBRE && gver >= 0 && vista === "notas" && !q.trim()) n.g = GRU[gver]; I.set(n.id, n); ACC.editar(n.id); },
   mas: () => verMas(!HO.classList.contains("mas")),
   listo: () => cerrarEdicion(),
   atras: () => {   // lo último que se hizo: marcar o agregar algo, o escribir
@@ -1654,7 +1709,7 @@ dlg.addEventListener("click", e => {
   if (e.target === dlg) { dlg.close(); return; }
   const b = e.target.closest("[data-m]"); if (!b) return; const m = b.dataset.m;
   if (/^v[eqstx]-/.test(m)) { mandoVoz(m[1], +m.slice(3), m); return; }
-  if (m.startsWith("dia-")) { const c = copias()[+m.slice(4)]; dlg.close(); if (c) traer(c).catch(() => aviso("No pude traer esa copia.")); } else if (m.startsWith("duda-")) respondeDuda(m.slice(5)); else if (m.startsWith("av-")) ponerAvance(+m.slice(3)); else if (m.startsWith("el-")) marcaElige(+m.slice(3), b); else if (m.startsWith("cua-")) { dlg.close(); const n = I.get(ubica); if (n && cuadroDe(n) !== +m.slice(4)) soltar(ubica, +m.slice(4)); } else MEN[m]();
+  if (m.startsWith("dia-")) { const c = copias()[+m.slice(4)]; dlg.close(); if (c) traer(c).catch(() => aviso("No pude traer esa copia.")); } else if (m.startsWith("duda-")) respondeDuda(m.slice(5)); else if (m.startsWith("gr-")) { gver = +m.slice(3); dlg.close(); pintar(); scrollTo(0, 0); } else if (m === "hoy-abre") { const p = elPrimero(enProcesos()); dlg.close(); if (p) ACC.editar(p.n.id); } else if (m.startsWith("hoy-")) ponerPrimero(deHoy[+m.slice(4)]); else if (m.startsWith("av-")) ponerAvance(+m.slice(3)); else if (m.startsWith("el-")) marcaElige(+m.slice(3), b); else if (m.startsWith("cua-")) { dlg.close(); const n = I.get(ubica); if (n && cuadroDe(n) !== +m.slice(4)) soltar(ubica, +m.slice(4)); } else MEN[m]();
 });
 dlg.addEventListener("submit", async e => {
   e.preventDefault(); if (e.target.id === "f-hoja") { conectarHoja(e.target); return; } const c = $("#clave").value.trim(), b = e.target.querySelector("[type=submit]");
