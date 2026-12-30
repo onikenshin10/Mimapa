@@ -373,6 +373,24 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 /* se abre de golpe, sin animación ni fondo oscuro */
 .libre #hoja{animation:none}.libre #hoja::backdrop{background:transparent}
 @media (min-width:700px){.libre #hoja{border:1px solid var(--line);box-shadow:0 14px 44px rgba(10,20,35,.32)}.libre main{max-width:920px}.libre.doble main{max-width:1480px}}
+/* el celular, más ligero */
+#mas-abajo{display:none}
+@media (max-width:699px) and (hover:none){
+ .libre header{padding-top:max(8px,env(safe-area-inset-top))}
+ .libre header::after{display:none}.libre header h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .libre #pest{order:0;margin-right:auto}.libre #volver{order:0;margin-right:auto}
+ .libre #estado:not(.ojo){order:0;margin:0;padding:0;min-width:40px;justify-content:center}.libre #estado:not(.ojo) span{display:none}.libre #estado:not(.ojo) .ic{width:22px;height:22px}
+ .libre header:has(#deshacer:not(:disabled)) #estado:not(.ojo){display:none}
+ .libre #estado.ojo{order:9;flex:1 0 100%;margin:0}
+ .libre main{padding:4px 12px 120px}
+ .libre #nueva:has(#nota.vacia):has(.fotos[hidden]):not(:focus-within){display:none}
+ .libre #lista section{margin-top:12px}.libre #lista section:not(.otra):not(.abajo):not(.bl)>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .libre #lista ul:has(>.nota){padding-top:0}
+ .libre body:not(.fuera):not(.buscando) #mas-abajo{display:flex;align-items:center;justify-content:center;position:fixed;z-index:2;right:max(18px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:62px;height:62px;border-radius:20px;background:var(--nota);color:#16202C;box-shadow:0 6px 18px rgba(10,20,35,.28)}
+ #mas-abajo .ic{width:30px;height:30px}#mas-abajo:active{transform:scale(.95)}
+ .libre body:not(.fuera):not(.buscando)>#aviso{bottom:max(98px,env(safe-area-inset-bottom))}
+}
+@media (max-width:350px) and (hover:none){.libre #pest button{padding:0 6px;font-size:15px}.libre header{padding-left:10px;padding-right:2px;gap:0}}
 </style>
 </head>
 <body>
@@ -421,6 +439,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
  <form class="nueva campo" id="nueva"><div class="ed vacia" id="nota" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escribe una nota" data-pista="Escribe una nota…" enterkeyhint="done"></div><button class="icono" id="mashoja" type="button" title="Nueva hoja, con título" aria-label="Nueva hoja, con título"><svg class="ic" aria-hidden="true"><use href="#s-plus"/></svg></button><button class="icono" id="dictar" data-mic type="button" aria-label="Dictar con la voz" hidden><svg class="ic" aria-hidden="true"><use href="#s-mic"/></svg></button><button class="azul" id="guardar" type="submit" hidden>Guardar</button><div class="fotos" hidden></div><div class="barra" role="toolbar" aria-label="Dar forma al texto" hidden></div></form>
  <div id="lista"></div>
 </main>
+<button id="mas-abajo" type="button" aria-label="Nueva hoja"><svg class="ic" aria-hidden="true"><use href="#s-plus"/></svg></button>
 <div id="aviso" role="status" aria-live="polite"></div>
 <dialog id="hoja"></dialog>
 <dialog id="dlg"></dialog>
@@ -430,7 +449,7 @@ dialog::backdrop{background:rgba(10,16,24,.5)}
 <script>
 "use strict";
 (() => {
-const VERSION = "9.15";
+const VERSION = "9.16";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const ic = n => `<svg class="ic" aria-hidden="true"><use href="#s-${n}"/></svg>`;
@@ -801,7 +820,7 @@ const enCasilla = () => new Set(CUA.flatMap((q, i) => casillas(i).s).filter(Bool
 function vNotas() {
   const b = plano(q.trim()), ya = enCasilla(), ver = notas().filter(n => !ya.has(n.id) && (!b || plano(n.texto).includes(b) || enPasos(n, b))), mas = b ? vHalla(b) : "";
   const imp = ver.filter(n => n.f && !tachada(n)), res = ver.filter(n => !n.f && !tachada(n)), tac = ver.filter(tachada), ab = tachadasAb || !!b;
-  if (!ver.length && !mas) return `<p class="vacio">${b ? "No hay nada con esa palabra." : ya.size ? "Aquí no hay notas. Las que ordenaste están en Prioridades." : "Todavía no hay notas. Escribe la primera arriba."}</p>`;
+  if (!ver.length && !mas) return `<p class="vacio">${b ? "No hay nada con esa palabra." : ya.size ? "Aquí no hay notas. Las que ordenaste están en Prioridades." : (LIBRE && matchMedia("(max-width:699px) and (hover:none)").matches ? "Todavía no hay notas. Toca + para escribir la primera." : "Todavía no hay notas. Escribe la primera arriba.")}</p>`;
   const sec = (t, l) => l.length ? `<section><h2>${t}</h2><ul>${l.map(fila).join("")}</ul></section>` : "";
   return sec("Importante", imp) + sec("Notas", res) + (tac.length ? `<section><button class="pliega" type="button" data-a="plegar" aria-expanded="${ab}">${LIBRE ? "Terminadas" : "Tachadas"} (${tac.length})${ic("mas")}</button>${ab ? `<ul>${tac.map(fila).join("")}</ul>` : ""}</section>` : "") + mas;
 }
@@ -1213,7 +1232,7 @@ HO.addEventListener("close", () => { if (editando && !HO.open) cerrarHoja(); });
 const verMas = si => { HO.classList.toggle("mas", si); const b = HO.querySelector("[data-a=mas]"); if (b) b.setAttribute("aria-expanded", si); };
 HO.addEventListener("click", e => { if (!e.target.closest("[data-a=mas]") && (!e.target.closest(".hmas") || e.target.closest(".hmas button"))) verMas(false); });
 HO.addEventListener("change", e => { if (e.target.id === "repite") verMas(false); });
-$("#mashoja").onclick = () => ACC.otra();
+$("#mashoja").onclick = $("#mas-abajo").onclick = () => ACC.otra();
 HO.addEventListener("click", e => { if (e.target === HO && HO._p === HO) cerrarHoja(); else if (e.target.classList.contains("hcue") && !String(getSelection())) alFinal($("#edita")); });   // tocar afuera la cierra; tocar lo vacío, sigue escribiendo
 // Con subtareas pendientes la principal no se marca: se avisa, con un botón para abrirla y ver qué falta
 function espera(id, boton, fn) { const k = faltan(I.get(id)); if (!k) return false; aviso(diceFaltan(k) + (boton ? "" : " para marcar la principal"), false, boton || (editando === id ? "" : "Abrir"), fn || (() => { $("#aviso").textContent = ""; if (I.has(id)) ACC.editar(id); })); return true; }
